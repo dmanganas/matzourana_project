@@ -16,12 +16,14 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
+    "moschari_ragout",
     "moschari_kokkinisto",
     "moschari_lemonato",
     "psarosoupa",
     "kreatosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
+    "kokoras_hilopites",
+    "kotopoulo_frikase",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
@@ -30,11 +32,9 @@ const currentDailyMenu = [
     "kolokythakia_gemista",
     "giouvarlakia",
     "kotosoupa",
-    "giantes",
     "melitzanes_imam",
     "arakas_lemonatos",
-    "spanakorizo",
-    "fasolada",
+    "revithia",
     "fakes"
 ];
 
@@ -46,7 +46,8 @@ const currentHighlights = [
     "psarosoupa",
     "kreatosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
+    "kokoras_hilopites",
+    "kotopoulo_frikase",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
@@ -55,11 +56,9 @@ const currentHighlights = [
     "kolokythakia_gemista",
     "giouvarlakia",
     "kotosoupa",
-    "giantes",
     "melitzanes_imam",
     "arakas_lemonatos",
-    "spanakorizo",
-    "fasolada",
+    "revithia",
     "fakes"
 ];
 
@@ -96,7 +95,7 @@ const menuCatalog = {
     "bifteki_moscharisia": { category: "meat-cooked", el: "Μπιφτέκια Μοσχαρίσια με πατάτες στον φούρνο <br><br> (Χειροποίητα 300γρ)", en: "Oven-Baked Beef Patties with Potatoes <br><br> (Handmade 300g beef patties)", price: "€10.00" },
     "moschari_stifado": { category: "meat-cooked", el: "Μοσχαράκι Στιφάδο <br><br> (Παραδοσιακό και μοσχομυριστό)", en: "Beef Stifado <br><br> (Traditional and fragrant)", price: "€13.50" },
     "moschari_kokkinisto": { category: "meat-cooked", el: "Μοσχάρι κοκκινιστό <br><br> (Τρυφερό μοσχαράκι χτένι από Κρέατα Αστακού)", en: "Beef in Red Sauce <br><br> (Tender beef shank from Astakou Meats)", price: "€12.00" },
-    "moschari_ragout": { category: "meat-cooked", el: "Μοσχάρι ραγού <br><br> (Τρυφερό μοσχαράκι κοκκινιστό με πατάτες ραγού)", en: "Beef Ragout <br><br> (Tender beef in red sauce with potato ragout)", price: "€10.50" },
+    "moschari_ragout": { category: "meat-cooked", el: "Μοσχάρι ραγού <br><br> (Τρυφερό μοσχαράκι κοκκινιστό με πατάτες ραγού)", en: "Beef Ragout <br><br> (Tender beef in red sauce with potato ragout)", price: "€12.50" },
     "moschari_giouvesti": { category: "meat-cooked", el: "Μοσχάρι Γιουβέτσι <br><br> (Παραδοσιακό μοσχαράκι γιουβέτσι με τριμμένη μυζήθρα)", en: "Beef Giouvetsi <br><br> (Traditional beef giouvetsi with grated myzithra)", price: "€12.00" },
     "moschari_lemonato": { category: "meat-cooked", el: "Μοσχαράκι λεμονάτο <br><br> (Τρυφερό μοσχάρι χτένι λεμονάτο)", en: "Lemony Beef Stew <br><br> (Tender lemony beef shank)", price: "€12.00" },
     "rolo_moscharisio": { category: "meat-cooked", el: "Ρολό μοσχαρίσιου κιμά <br><br> (Ρολό 100% μοσχαρίσιου κιμά γεμιστό με φέτα ΠΟΠ)", en: "Beef Roll <br><br> (100% beef roll stuffed with PDO goat feta)", price: "€11.00" },
@@ -201,7 +200,7 @@ const menuCatalog = {
     "kotosoupa": { category: "soups", el: "Κοτόσουπα <br><br> (Θρεπτική και πολύ νόστιμη)", en: "Chicken Soup <br><br> (Nutritious and very tasty)", price: "€8.50" },
     "kreatosoupa": { category: "soups", el: "Κρεατόσουπα <br><br> (Με μοσχάρι, πατάτα, καρότο και σέλινο)", en: "Meat Soup <br><br> (With beef, potato, carrot and celery)", price: "€10.50" },
     "borscht": { category: "soups", el: "Σούπα Μπορς (Μπόρστ) <br><br> (Με μοσχάρι, λάχανο και παντζάρι)", en: "Borscht Soup <br><br> (With beef, cabbage and beetroot)", price: "€8.00" },
-    "psarosoupa": { category: "soups", el: "Ψαρόσουπα με φρέσκο ψάρι", en: "Fish Soup with Fresh Fish", price: "€10.50" },
+    "psarosoupa": { category: "soups", el: "Ψαρόσουπα με φρέσκο ψάρι", en: "Fish Soup with Fresh Fish", price: "€10.80" },
     "magiritsa": { category: "soups", el: "Μαγειρίτσα <br><br> (Κλασική πασχαλινή σούπα με αρνί και αυγολέμονο)", en: "Magiritsa <br><br> (Classic Easter soup with lamb and egg-lemon sauce)", price: "€10.00" },
     "giouvarlakia": { category: "soups", el: "Γιουβαρλάκια <br><br> (Με 100% μοσχαρίσιο κιμά)", en: "Meatball Egg-Lemon Soup", price: "€9.00" },
     "hortosoupa_trahanas": { category: "soups", el: "Χορτόσουπα με τραχανά", en: "Vegetable Soup with Trahana", price: "€5.50" },
