@@ -1067,8 +1067,11 @@ Side effects: changes the <source> of .logo-video only when it differs from the
           current file (no reload otherwise); then drops the autumn poster and starts the
           new video through playLogoVideoWhenReady (after page load, not for reduced motion).
           Replaces the old #logoVideo code that threw a TypeError on every visit.
+          Also calls applySeasonalDecor() first, so the falling header decor follows the
+          season even when the logo video is missing or reduced motion is on.
 ---------------------*/
 function applySeasonalTheme() {
+    applySeasonalDecor();
     if (typeof seasonalThemes === 'undefined') return;
     const video = document.querySelector('.logo-video');
     const source = video && video.querySelector('source');
@@ -1087,6 +1090,23 @@ function applySeasonalTheme() {
         video.load();
         playLogoVideoWhenReady(video);
     }
+}
+
+/*-------------------
+Purpose: Tag the page with the current seasonal falling-decor set so the CSS can
+         switch the header decorations by itself: winter snow from 1 December to
+         the end of February (Athens time), and the existing autumn leaves otherwise.
+On Input: none. Date getAthensToday() (?testDate= previews).
+On Output: none.
+Side effects: sets document.body dataset.season to 'winter' or 'autumn'. The
+          falling motion itself stays in CSS and is turned off when the visitor
+          asks for reduced motion.
+Used by: applySeasonalTheme().
+---------------------*/
+function applySeasonalDecor() {
+    if (!document.body) return;
+    const month = getAthensToday().getMonth() + 1;
+    document.body.dataset.season = (month === 12 || month === 1 || month === 2) ? 'winter' : 'autumn';
 }
 
 // ===== HOME =====

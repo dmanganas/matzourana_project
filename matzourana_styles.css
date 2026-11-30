@@ -259,6 +259,33 @@ p { font-size: 1em; line-height: 1.4; }
     }
 }
 
+/* ===== Seasonal falling decor (body[data-season] set by applySeasonalDecor) =====
+   Dec–Feb (Athens date) → winter snow from the three light snow-flake PNGs (~60–72KB);
+   the 1MB+ flake/ball files stay unused so the header remains light. Any other
+   season keeps the leaf images above. Higher specificity also beats the mobile
+   (max-width: 768px) leaf overrides. */
+body[data-season="winter"] .leaf {
+    opacity: 0.8;
+    animation-name: snowfall;
+    animation-duration: 9s;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+body[data-season="winter"] .leaf:nth-child(3n+1) { background-image: url('Logos/snow-flake.png'); }
+body[data-season="winter"] .leaf:nth-child(3n+2) { background-image: url('Logos/snow-flake2.png'); }
+body[data-season="winter"] .leaf:nth-child(3n+3) { background-image: url('Logos/snow-flake3.png'); }
+@keyframes snowfall {
+    0%   { transform: translateY(0) translateX(0); opacity: 0.85; }
+    100% { transform: translateY(100vh) translateX(24px); opacity: 0; visibility: hidden; }
+}
+/* Visitors who ask for reduced motion get no falling decor in any season. */
+@media (prefers-reduced-motion: reduce) {
+    #leaves .leaf {
+        animation: none !important;
+        visibility: hidden !important;
+    }
+}
+
 .branch {
     position: absolute;
     background-size: contain;
