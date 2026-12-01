@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261201b'; // bust caches when assets/titles change
+const ASSET_V = '20261201c'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -386,7 +386,8 @@ const DISH_FAQ = {
   glossa_lemonati:                     { q: 'καλή γλώσσα λεμονάτη',                review: /γλώσσα λεμον|glossa|\bsole\b/i },
   giouvarlakia:                        { q: 'καλά γιουβαρλάκια',                   review: /γιουβαρλ|giouvarl|youvarl/i },
   fasolada:                            { q: 'καλή φασολάδα',                       review: /φασολάδ|φασολαδ|fasolad|bean soup/i },
-  fasolada_gavros:                     { q: 'καλή φασολάδα με παστό γαύρο',        review: /φασολάδ.*γαύρ|φασολαδ.*γαυρ|fasolad.*anchov|bean soup.*anchov/i },
+  fasolada_gavros:                     { q: 'καλή φασολάδα με μαριναρισμένο γαύρο', review: /φασολάδ.*γαύρ|φασολαδ.*γαυρ|fasolad.*anchov|bean soup.*anchov/i },
+  revithia_gavros:                     { q: 'καλά ρεβύθια με μαριναρισμένο γαύρο',  review: /ρεβύθ.*γαύρ|ρεβυθ.*γαυρ|revith.*anchov|chickpea.*anchov/i },
   patsas_vrastos:                      { q: 'καλό πατσά',                          review: /πατσά|πατσα|patsas|tripe soup/i },
   spanakorizo:                         { q: 'καλό σπανακόρυζο',                    review: /σπανακόρυζ|σπανακορυζ|spanakoriz|spinach rice/i },
   fasolakia:                           { q: 'καλά φρέσκα φασολάκια',               review: /φασολάκ|φασολακ|fasolak|green beans/i },
@@ -551,7 +552,8 @@ const PUBLIC_INGREDIENTS = {
     ['Σως γιαουρτιού με άνηθο', 'Yogurt-dill dip'], ['Φύλλα πράσινης σαλάτας', 'Green salad leaves']],
   tyrokroketes: [['Τυριά (4 είδη)', 'Four cheeses'], ['Σως μαντζουράνα', 'Marjoram sauce']],
   patsas_vrastos: [['Πατσάς μοσχαρίσιος', 'Beef tripe'], ['Ζωμός μοσχαριού', 'Beef broth'], ['Λεμόνι', 'Lemon']],
-  fasolada_gavros: [['Φασόλια', 'Beans'], ['Ντομάτα', 'Tomato'], ['Φιλέτα παστού γαύρου', 'Salted anchovy fillets'], ['Ελαιόλαδο', 'Olive oil']]
+  fasolada_gavros: [['Φασόλια', 'Beans'], ['Ντομάτα', 'Tomato'], ['Μαριναρισμένος γαύρος', 'Marinated anchovy'], ['Ελαιόλαδο', 'Olive oil']],
+  revithia_gavros: [['Ρεβύθια', 'Chickpeas'], ['Καρότο', 'Carrot'], ['Μαριναρισμένος γαύρος', 'Marinated anchovy'], ['Ελαιόλαδο', 'Olive oil']]
 };
 
 /*-------------------

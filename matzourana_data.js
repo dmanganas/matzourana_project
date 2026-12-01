@@ -204,8 +204,9 @@ const menuCatalog = {
     // ==================== ΟΣΠΡΙΑ ====================
     "fakes": { category: "legumes", el: "Φακές <br><br> (Δυναμωτικές και νόστιμες)", en: "Lentil Soup <br><br> (Energizing and delicious)", price: "€5.00" },
     "fasolada": { category: "legumes", el: "Φασολάδα <br><br> (Χυλωμένη και ασυναγώνιστη)", en: "Fasolada (Bean Soup) <br><br> (Creamy and unrivaled)", price: "€5.50" },
-    "fasolada_gavros": { category: "legumes", el: "Φασολάδα με φιλεταρισμένο παστό γαύρο <br><br> (Η κλασική χυλωμένη φασολάδα, σερβιρισμένη με φιλέτα παστού γαύρου. Περιέχει ψάρι)", en: "Fasolada (Bean Soup) with Filleted Salted Anchovy <br><br> (The classic creamy bean soup, served with salted anchovy fillets. Contains fish)", price: "€7.50" },
+    "fasolada_gavros": { category: "legumes", el: "Φασολάδα με μαριναρισμένο γαύρο <br><br> (Η κλασική χυλωμένη φασολάδα, σερβιρισμένη με μαριναρισμένο γαύρο. Περιέχει ψάρι)", en: "Fasolada (Bean Soup) with Marinated Anchovy <br><br> (The classic creamy bean soup, served with marinated anchovy. Contains fish)", price: "€7.50" },
     "revithia": { category: "legumes", el: "Ρεβύθια <br><br> (Για όσους προσέχουν τη διατροφή τους)", en: "Chickpea Stew", price: "€6.50" },
+    "revithia_gavros": { category: "legumes", el: "Ρεβύθια με μαριναρισμένο γαύρο <br><br> (Τα κλασικά ρεβύθια, σερβιρισμένα με μαριναρισμένο γαύρο. Περιέχει ψάρι)", en: "Chickpea Stew with Marinated Anchovy <br><br> (The classic chickpea stew, served with marinated anchovy. Contains fish)", price: "€8.50" },
     "fava": { category: "legumes", el: "Φάβα <br><br> (Γευστική, δυναμωτική και απολαυστική)", en: "Fava <br><br> (Flavorful, energizing, and delightful)", price: "€5.50" },
     "fakes_kokkines": { category: "legumes", el: "Κόκκινες Φακές <br><br> (Ζεστή, βελούδινη σούπα από κόκκινες φακές, θρεπτική και γεμάτη γεύση)", en: "Red Lentil Soup <br><br> (A warm, velvety red lentil soup, nourishing and full of flavor)", price: "€5.50" },
 
@@ -429,7 +430,11 @@ const dishImageMap = {
     },
     "fasolada_gavros": {
         file: "web/greek-dish-86.webp",
-        alt: "Φασολάδα με φιλεταρισμένο παστό γαύρο - Η κλασική χυλωμένη φασολάδα με φιλέτα παστού γαύρου. Matzourana Καλλιθέα | Fasolada with Filleted Salted Anchovy - The classic creamy bean soup with salted anchovy fillets. Matzourana Kallithea"
+        alt: "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea"
+    },
+    "revithia_gavros": {
+        file: "web/greek-dish-87.webp",
+        alt: "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea"
     },
     // Add more mappings here when you add new photos
 };
@@ -947,8 +952,8 @@ const highlightsCatalog = {
     },
     "fasolada_gavros": {
         icons: ["dish/fasolada.png", "dish/fish.png"],
-        el: "Φασολάδα <br> με παστό γαύρο",
-        en: "Bean Soup <br> with Anchovy"
+        el: "Φασολάδα <br> με μαριναρισμένο γαύρο",
+        en: "Bean Soup <br> with Marinated Anchovy"
     },
     "fakes": {
         icons: ["dish/lentils.png", "dish/girl-soup-tight.png"],
@@ -959,6 +964,11 @@ const highlightsCatalog = {
         icons: ["dish/revithia.png", "dish/girl-soup-tight.png"],
         el: "Ρεβύθια",
         en: "Chickpea <br> Stew"
+    },
+    "revithia_gavros": {
+        icons: ["dish/revithia.png", "dish/fish.png"],
+        el: "Ρεβύθια <br> με μαριναρισμένο γαύρο",
+        en: "Chickpea Stew <br> with Marinated Anchovy"
     },
 
    
@@ -1101,7 +1111,7 @@ const imageList = [
     'DishImages/web/greek-dish-62.webp', 'DishImages/web/greek-dish-63.webp', 'DishImages/web/greek-dish-64.webp',
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
-    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp'
+    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp'
 ];
 
 const dishAlts = {
@@ -1189,7 +1199,8 @@ const dishAlts = {
     'DishImages/web/greek-dish-83.webp': "Γαλέος στο φούρνο - Φρέσκος γαλέος ψημένος στο φούρνο. Matzourana Καλλιθέα | Oven-baked Galeos - Fresh galeos baked in the oven. Matzourana Kallithea",
     'DishImages/web/greek-dish-84.webp': "Μπάμιες στο Φούρνο - Φρέσκες μπάμιες με ντοματούλα και πατάτες, στο φούρνο. Matzourana Καλλιθέα | Baked Okra - Fresh okra with tomato and potatoes, baked in the oven. Matzourana Kallithea",
     'DishImages/web/greek-dish-85.webp': "Πατσάς βραστός - Με μοσχάρι, λεμονάτος. Matzourana Καλλιθέα | Boiled Tripe Soup - With beef, lemony. Matzourana Kallithea",
-    'DishImages/web/greek-dish-86.webp': "Φασολάδα με φιλεταρισμένο παστό γαύρο - Η κλασική χυλωμένη φασολάδα με φιλέτα παστού γαύρου. Matzourana Καλλιθέα | Fasolada with Filleted Salted Anchovy - The classic creamy bean soup with salted anchovy fillets. Matzourana Kallithea"
+    'DishImages/web/greek-dish-86.webp': "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea",
+    'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea"
  
 };
 
