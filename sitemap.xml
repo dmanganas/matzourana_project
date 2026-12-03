@@ -321,6 +321,12 @@
   <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-50.jpg</image:loc></image:image>
 </url>
 <url>
+  <loc>https://www.matzourana.gr/dishes/ampelofasoula/</loc>
+  <lastmod>2026-12-03</lastmod>
+  <priority>0.8</priority>
+  <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-50.jpg</image:loc></image:image>
+</url>
+<url>
   <loc>https://www.matzourana.gr/dishes/bamies-fournou/</loc>
   <lastmod>2026-11-18</lastmod>
   <priority>0.8</priority>
