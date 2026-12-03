@@ -53,6 +53,7 @@ const currentHighlights = [
     "giouvarlakia",
     "kotosoupa",
     "giantes",
+    "ampelofasoula",
     "briam",
     "revithia",
     "fasolada"
@@ -374,7 +375,7 @@ const dishImageMap = {
         alt: "Φρέσκα φασολάκια λαδερά - Με ντοματούλα και πατάτες, Matzourana Καλλιθέα | Fresh Green Beans in Olive Oil - With tomato and potatoes, Matzourana Kallithea"
     },
     "ampelofasoula": {
-        file: "web/greek-dish-50.webp",
+        file: "web/greek-dish-88.webp",
         alt: "Αμπελοφάσουλα λαδερά - Με ντοματούλα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in Olive Oil - With tomato and potatoes, Matzourana Kallithea"
     },
     
@@ -878,6 +879,11 @@ const highlightsCatalog = {
         el: "Φρέσκα <br> Φασολάκια",
         en: "Fresh <br> Green Beans"
     },
+    "ampelofasoula": {
+        icons: ["dish/long-beans.png", "dish/onion.png"],
+        el: "Αμπελοφάσουλα <br> λαδερά",
+        en: "Yard-long <br> Beans"
+    },
     "giantes": {
         icons: ["dish/giants.png", "dish/tomato.png"],
         el: "Γίγαντες <br> Φασόλια",
@@ -1117,7 +1123,7 @@ const imageList = [
     'DishImages/web/greek-dish-62.webp', 'DishImages/web/greek-dish-63.webp', 'DishImages/web/greek-dish-64.webp',
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
-    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp'
+    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp'
 ];
 
 const dishAlts = {
@@ -1206,7 +1212,8 @@ const dishAlts = {
     'DishImages/web/greek-dish-84.webp': "Μπάμιες στο Φούρνο - Φρέσκες μπάμιες με ντοματούλα και πατάτες, στο φούρνο. Matzourana Καλλιθέα | Baked Okra - Fresh okra with tomato and potatoes, baked in the oven. Matzourana Kallithea",
     'DishImages/web/greek-dish-85.webp': "Πατσάς βραστός - Με μοσχάρι, λεμονάτος. Matzourana Καλλιθέα | Boiled Tripe Soup - With beef, lemony. Matzourana Kallithea",
     'DishImages/web/greek-dish-86.webp': "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea",
-    'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea"
+    'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea",
+    'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα λαδερά - Με ντοματούλα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in Olive Oil - With tomato and potatoes, Matzourana Kallithea"
  
 };
 
