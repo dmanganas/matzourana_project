@@ -55,10 +55,10 @@ const seasonalMessages = [
       en: '☀️ Matzourana wishes you a wonderful summer season. 🌊 ✨' },
 
     // ==================== HOLIDAY GREETINGS (header) ====================
-    { id: 'christmas_greeting', occasion: 'Christmas', enabled: false, forceOn: false, slot: 'header', priority: 60,
-      rule: { type: 'fixed', from: '12-20', to: '12-31' }, closesShop: false, theme: 'plain', emoji: '🎄', image: null, youtube: [],
-      el: 'Η Matzourana σας εύχεται καλά Χριστούγεννα!',
-      en: 'Matzourana wishes you a happy Christmas season!' },
+    { id: 'christmas_greeting', occasion: 'Christmas', enabled: true, forceOn: false, slot: 'header', priority: 60,
+      rule: { type: 'fixed', from: '12-01', to: '12-31' }, closesShop: false, theme: 'plain', emoji: '🎄', image: null, youtube: [],
+      el: '🎄 Η Matzourana σας εύχεται καλή χριστουγεννιάτικη περίοδο. ✨',
+      en: '🎄 Matzourana wishes you a happy Christmas season. ✨' },
     { id: 'newyear_greeting', occasion: 'New Year', enabled: false, forceOn: false, slot: 'header', priority: 60,
       rule: { type: 'fixed', from: '01-01', to: '01-06' }, closesShop: false, theme: 'plain', emoji: '🎆', image: null, youtube: [],
       el: 'Η Matzourana σας εύχεται Ευτυχισμένο το {year}!',
