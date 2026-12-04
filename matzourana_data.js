@@ -17,46 +17,48 @@
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
     "moschari_kokkinisto",
-    "kreatosoupa",
+    "galeos_lemonatos",
     "bifteki_moscharisia",
     "kokoras_krasatos",
-    "kotopoulo_frikase",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
+    "keftedakia_tiganita",
     "lachanontolmades",
-    "kolokythakia_gemista",
     "giouvarlakia",
     "kotosoupa",
     "giantes",
-    "ampelofasoula",
-    "briam",
+    "melitzanes_imam",
+    "fasolakia",
+    "spanakorizo",
+    "arakas_lemonatos",
     "revithia",
-    "fasolada"
+    "fasolada",
+    "fakes"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
     "moschari_kokkinisto",
-    "kreatosoupa",
+    "galeos_lemonatos",
     "bifteki_moscharisia",
     "kokoras_krasatos",
-    "kotopoulo_frikase",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
+    "keftedakia_tiganita",
     "lachanontolmades",
-    "kolokythakia_gemista",
     "giouvarlakia",
     "kotosoupa",
     "giantes",
-    "ampelofasoula",
-    "briam",
+    "melitzanes_imam",
+    "fasolakia",
+    "spanakorizo",
+    "arakas_lemonatos",
     "revithia",
-    "fasolada"
+    "fasolada",
+    "fakes"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
@@ -130,7 +132,7 @@ const menuCatalog = {
     "giantes": { category: "veg-cooked", el: "Γίγαντες φασόλια <br><br> (Γίγαντες Πλακί - Στη γάστρα)", en: "Giant Beans <br><br> (Gigantes Plaki - Baked in a clay pot)", price: "€8.00" },
     "melitzanes_yiahni": { category: "veg-cooked", el: "Μελιτζάνες και πατάτες Γιαχνί <br><br> (Μελιτζάνες και πατάτες μαγειρεμένες σε σάλτσα ντομάτας)", en: "Eggplants and Potatoes Yiahni <br><br> (Eggplants and potatoes cooked in tomato sauce)", price: "€6.00" },
     "patates_yiahni": { category: "veg-cooked", el: "Πατάτες Γιαχνί <br><br> (Πατάτες μαγειρεμένες σε σάλτσα ντομάτας)", en: "Potatoes Yiahni <br><br> (Potatoes cooked in tomato sauce)", price: "€5.50" },
-    "melitzanes_imam": { category: "veg-cooked", el: "Μελιτζάνες ιμάμ με φέτα ΠΟΠ <br><br> (Τσακώνικες μελιτζάνες με σάλτσα ντομάτας και τριμμένη φέτα)", en: "Imam Eggplants with PDO Feta <br><br> (Tsakonian eggplants with tomato sauce and grated PDO feta)", price: "€7.00" },
+    "melitzanes_imam": { category: "veg-cooked", el: "Μελιτζάνες ιμάμ με φέτα ΠΟΠ <br><br> (Τσακώνικες μελιτζάνες με σάλτσα ντομάτας και τριμμένη φέτα)", en: "Imam Eggplants with PDO Feta <br><br> (Tsakonian eggplants with tomato sauce and grated PDO feta)", price: "€7.50" },
     "gemista": { category: "veg-cooked", el: "Γεμιστά <br><br> (Ντομάτα και πιπεριά με πλιγούρι, μυρωδικά και πατατούλες)", en: "Stuffed Vegetables <br><br> (Tomato and pepper with bulgur, herbs and potatoes)", price: "€8.00" },
     "gemista_rice": { category: "veg-cooked", el: "Γεμιστά με ρύζι <br><br> (Ντομάτα και πιπεριά με ρύζι, μυρωδικά και πατατούλες)", en: "Stuffed Vegetables with Rice <br><br> (Tomato and pepper with rice, herbs and potatoes)", price: "€7.50" },
     "gemista_superfoods": { category: "veg-cooked", el: "Γεμιστά με superfoods <br><br> (Σταφίδες, κουκουνάρι, κράνμπερι, καρύδια)", en: "Stuffed Vegetables with Superfoods <br><br> (Raisins, pine nuts, cranberries, walnuts)", price: "€8.00" },
@@ -138,7 +140,7 @@ const menuCatalog = {
     "manitaria_frikase": { category: "veg-cooked", el: "Μανιτάρια Φρικασέ <br><br> (Έκρηξη γεύσης με αρωματικά χόρτα)", en: "Mushroom Fricassee <br><br> (An explosion of flavor with aromatic herbs)", price: "€8.50" },
     "revithia_frikase": { category: "veg-cooked", el: "Ρεβύθια Φρικασέ <br><br> (Vegan συνταγή, εύκολη και πολύ υγιεινή)", en: "Chickpea Fricassee <br><br> (Vegan recipe, easy and very healthy)", price: "€7.50" },
     "arakas_lemonatos": { category: "veg-cooked", el: "Αρακάς λεμονάτος <br><br> (Με πατάτες, καρότο και άνιθο)", en: "Lemony Peas <br><br> (With potatoes, carrot and dill)", price: "€6.50" },
-    "fasolakia": { category: "veg-cooked", el: "Φρέσκα Φασολάκια λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Fresh Green Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€6.50" },
+    "fasolakia": { category: "veg-cooked", el: "Φρέσκα Φασολάκια λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Fresh Green Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€7.00" },
     "ampelofasoula": { category: "veg-cooked", el: "Αμπελοφάσουλα λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Yard-long Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€7.00" },
     "bamies_fournou": { category: "veg-cooked", el: "Μπάμιες στο Φούρνο <br><br> (Φρέσκες μπάμιες με ντοματούλα και πατάτες, στο φούρνο)", en: "Baked Okra <br><br> (Fresh okra with tomato and potatoes, baked in the oven)", price: "€8.00" },
     "bamies_yiahni": { category: "veg-cooked", el: "Μπάμιες Γιαχνί <br><br> (Φρέσκες μαγειρεμένες με ντοματούλα)", en: "Okra Stew <br><br> (Fresh slow-cooked with tomato)", price: "€7.50" },
