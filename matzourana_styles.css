@@ -2933,3 +2933,116 @@ body[data-page="home"] #contact-map { width: 750px; }
     }
     .nb-watermark { width: min(78%, 260px); opacity: 0.12; }
 }
+
+/* ===== Christmas trees beside the header logo video (MMB-35) =====
+   Two decorative clusters (.xmas-decor-left / .xmas-decor-right in
+   partials/header.html), each with three cream pencil-sketch trees from
+   Logos/xmas/ (tiers, spruce, ribbon). The clusters are position:absolute,
+   so they do not change the header height, and pointer-events:none so they
+   never intercept the language toggle or the hamburger.
+
+   Bottoms are lined up with the loaded logo video (intrinsic 640×456).
+   Horizontal position is a gap outside the video's half-width, which is
+   computed from the existing .logo-video rules:
+     desktop  (>1200px): video max-width 15%, html zoom 0.75
+     tablets  (769–1200px): video 160×114px
+     phones   (≤768px): video max-width 40%; only the spruce is shown
+
+   This block only adds new rules. It does not use container-type, so the
+   fixed hamburger and nav menu keep the viewport as their containing block.
+
+   Switch off after the season: delete the two .xmas-decor blocks in
+   partials/header.html and run `node tools/build-pages.js`, or add
+   `header .xmas-decor { display: none; }`. */
+header .xmas-decor {
+    position: absolute;
+    top: var(--header-padding);
+    /* Desktop default: video is 15% of the header content box. html { zoom: 0.75 }
+       above 1200px, so 100vw / 0.75 is the header's unzoomed layout width and
+       100% (used in left/right) is already in that same coordinate system. */
+    height: calc(0.15 * (100vw / 0.75 - 2 * var(--header-padding)) * 456 / 640);
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 1;
+}
+header .xmas-decor-left {
+    right: calc(50% + 0.075 * (100% - 2 * var(--header-padding)) + 28px);
+    justify-content: flex-end;
+}
+header .xmas-decor-right {
+    left: calc(50% + 0.075 * (100% - 2 * var(--header-padding)) + 28px);
+    justify-content: flex-start;
+    transform: scaleX(-1); /* mirror the grove so both sides face the video */
+}
+header .xmas-decor .xmas-tree {
+    display: block;
+    flex: 0 0 auto;
+    line-height: 0;
+}
+/* Beat the generic `header img` rules (max-width, box-shadow, fade, radius). */
+header .xmas-decor .xmas-tree img {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+    opacity: 0.94;
+    animation: none;
+    height: 200px; /* spruce; almost as tall as the desktop video (~203px) */
+}
+header .xmas-decor .xmas-tree-spruce img { height: 200px; }
+header .xmas-decor .xmas-tree-ribbon img { height: 164px; }
+header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
+
+/* Tablets / iPads (769–1200px): the logo video is a fixed 160×114px. */
+@media (min-width: 769px) and (max-width: 1200px) {
+    header .xmas-decor {
+        height: 114px;
+        gap: 8px;
+    }
+    header .xmas-decor-left {
+        right: calc(50% + 80px + 18px);
+    }
+    header .xmas-decor-right {
+        left: calc(50% + 80px + 18px);
+    }
+    header .xmas-decor .xmas-tree-spruce img { height: 110px; }
+    header .xmas-decor .xmas-tree-ribbon img { height: 90px; }
+    header .xmas-decor .xmas-tree-tiers  img { height: 80px; }
+}
+
+/* Phones and small tablets (≤768px): the logo video is 40% of the header
+   content box. No html zoom here, so 100vw matches the header width.
+   Only one tree (the spruce) is shown on each side, scaled down. */
+@media (max-width: 768px) {
+    header .xmas-decor {
+        height: calc(0.4 * (100vw - 2 * var(--header-padding)) * 456 / 640);
+        gap: 8px;
+    }
+    header .xmas-decor-left {
+        right: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 8px);
+    }
+    header .xmas-decor-right {
+        left: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 8px);
+    }
+    header .xmas-decor .xmas-tree-tiers,
+    header .xmas-decor .xmas-tree-ribbon { display: none; }
+    header .xmas-decor .xmas-tree-spruce img { height: 84px; }
+}
+
+/* Narrow phones (≤480px): a slightly shorter spruce, so it stays below the
+   EL/EN toggle and clear of the hamburger. */
+@media (max-width: 480px) {
+    header .xmas-decor-left {
+        right: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 6px);
+    }
+    header .xmas-decor-right {
+        left: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 6px);
+    }
+    header .xmas-decor .xmas-tree-spruce img { height: 70px; }
+}
