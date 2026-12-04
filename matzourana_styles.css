@@ -3046,3 +3046,70 @@ header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
     }
     header .xmas-decor .xmas-tree-spruce img { height: 70px; }
 }
+
+/* ===== Christmas trees: follow the logo video on large screens (MMB-35) =====
+   The rules above place the clusters from 100vw / 0.75 (desktop) or 100vw
+   (phones). That matches the logo video while it is 15% of the header, but
+   the video itself stops growing at its 480px width attribute, which is
+   reached at a viewport of 2416px (15% of (2416/0.75 - 20px) = 480px). Past
+   that the clusters keep growing, so the trees drift down into the greeting
+   and onto the white content (see /workspace/xmas-header/bigscreen-bug.jpg).
+
+   Where CSS anchor positioning is available, the clusters are tethered to
+   the video (bottom, and the outer edges with the same gaps as before) so
+   they follow it at any width. Above 1440px the cluster height is the video
+   height and the trees keep the 1440 ratios (spruce 98.5%, ribbon 80.8%,
+   tiers 70.9%). This block only adds rules; it does not use container-type.
+
+   Where anchor positioning is not available (older Safari / Firefox), from
+   2416px the cluster top, height, horizontal offset and tree heights are
+   frozen at the values that match the 480×342px video, so the trees stay
+   beside it, bottoms aligned, just not scaling further. */
+@supports (anchor-name: --mz-logo-video) {
+    header .logo-video { anchor-name: --mz-logo-video; }
+    header .xmas-decor {
+        position-anchor: --mz-logo-video;
+        top: auto;
+        bottom: anchor(bottom);
+        height: auto;
+    }
+    header .xmas-decor-left { right: anchor(left); margin-right: 28px; }
+    header .xmas-decor-right { left: anchor(right); margin-left: 28px; }
+    @media (min-width: 769px) and (max-width: 1200px) {
+        header .xmas-decor-left { margin-right: 18px; }
+        header .xmas-decor-right { margin-left: 18px; }
+    }
+    @media (max-width: 768px) {
+        header .xmas-decor-left { margin-right: 8px; }
+        header .xmas-decor-right { margin-left: 8px; }
+    }
+    @media (max-width: 480px) {
+        header .xmas-decor-left { margin-right: 6px; }
+        header .xmas-decor-right { margin-left: 6px; }
+    }
+}
+@supports (anchor-name: --mz-logo-video) and (height: anchor-size(height)) {
+    @media (min-width: 1441px) {
+        header .xmas-decor { height: anchor-size(--mz-logo-video height); }
+        header .xmas-decor .xmas-tree { height: 100%; display: flex; align-items: flex-end; }
+        header .xmas-decor .xmas-tree-spruce img { height: 98.5%; }
+        header .xmas-decor .xmas-tree-ribbon img { height: 80.8%; }
+        header .xmas-decor .xmas-tree-tiers  img { height: 70.9%; }
+    }
+}
+@supports not (anchor-name: --x) {
+    /* Video max is 480px CSS (360px after html zoom 0.75). Height 480×456/640
+       = 342px. Half-width 240px plus the 28px desktop gap. Tree heights keep
+       the 1440 ratios against that 342px video. */
+    @media (min-width: 2416px) {
+        header .xmas-decor {
+            top: var(--header-padding);
+            height: 342px;
+        }
+        header .xmas-decor-left { right: calc(50% + 240px + 28px); }
+        header .xmas-decor-right { left: calc(50% + 240px + 28px); }
+        header .xmas-decor .xmas-tree-spruce img { height: 337px; }
+        header .xmas-decor .xmas-tree-ribbon img { height: 276px; }
+        header .xmas-decor .xmas-tree-tiers  img { height: 242px; }
+    }
+}
