@@ -17,7 +17,9 @@
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
     "moschari_kokkinisto",
-    "galeos_lemonatos",
+    "moschari_lemonato",
+    "galeos_fournou",
+    "kreatosoupa",
     "psarosoupa",
     "bifteki_moscharisia",
     "kokoras_krasatos",
@@ -29,11 +31,9 @@ const currentDailyMenu = [
     "giouvarlakia",
     "kotosoupa",
     "giantes",
-    "melitzanes_imam",
-    "fasolakia",
-    "spanakorizo",
-    "arakas_lemonatos",
+    "ampelofasoula",
     "revithia",
+    "arakas_lemonatos",
     "fasolada",
     "fakes"
 ];
@@ -42,7 +42,9 @@ const currentDailyMenu = [
 const currentHighlights = [
     "line",
     "moschari_kokkinisto",
-    "galeos_lemonatos",
+    "moschari_lemonato",
+    "galeos_fournou",
+    "kreatosoupa",
     "psarosoupa",
     "bifteki_moscharisia",
     "kokoras_krasatos",
@@ -54,11 +56,9 @@ const currentHighlights = [
     "giouvarlakia",
     "kotosoupa",
     "giantes",
-    "melitzanes_imam",
-    "fasolakia",
-    "spanakorizo",
-    "arakas_lemonatos",
+    "ampelofasoula",
     "revithia",
+    "arakas_lemonatos",
     "fasolada",
     "fakes"
 ];
