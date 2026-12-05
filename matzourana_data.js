@@ -143,7 +143,7 @@ const menuCatalog = {
     "revithia_frikase": { category: "veg-cooked", el: "Ρεβύθια Φρικασέ <br><br> (Vegan συνταγή, εύκολη και πολύ υγιεινή)", en: "Chickpea Fricassee <br><br> (Vegan recipe, easy and very healthy)", price: "€7.50" },
     "arakas_lemonatos": { category: "veg-cooked", el: "Αρακάς λεμονάτος <br><br> (Με πατάτες, καρότο και άνιθο)", en: "Lemony Peas <br><br> (With potatoes, carrot and dill)", price: "€6.50" },
     "fasolakia": { category: "veg-cooked", el: "Φρέσκα Φασολάκια λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Fresh Green Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€7.00" },
-    "ampelofasoula": { category: "veg-cooked", el: "Αμπελοφάσουλα λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Yard-long Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€7.00" },
+    "ampelofasoula": { category: "veg-cooked", el: "Αμπελοφάσουλα γιαχνί <br><br> (Μαγειρεμένα με ντομάτα και πατάτες)", en: "Yard-long Beans in tomato sauce (giachni) <br><br> (Cooked with tomato and potatoes)", price: "€7.00" },
     "bamies_fournou": { category: "veg-cooked", el: "Μπάμιες στο Φούρνο <br><br> (Φρέσκες μπάμιες με ντοματούλα και πατάτες, στο φούρνο)", en: "Baked Okra <br><br> (Fresh okra with tomato and potatoes, baked in the oven)", price: "€8.00" },
     "bamies_yiahni": { category: "veg-cooked", el: "Μπάμιες Γιαχνί <br><br> (Φρέσκες μαγειρεμένες με ντοματούλα)", en: "Okra Stew <br><br> (Fresh slow-cooked with tomato)", price: "€7.50" },
     "spanakorizo": { category: "veg-cooked", el: "Σπανακόρυζο <br><br> (Λεμονάτο με ντομάτα και φρέσκο άνηθο)", en: "Spinach Rice <br><br> (Lemony with tomato and fresh dill)", price: "€6.50" },
@@ -380,7 +380,7 @@ const dishImageMap = {
     },
     "ampelofasoula": {
         file: "web/greek-dish-88.webp",
-        alt: "Αμπελοφάσουλα λαδερά - Με ντοματούλα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in Olive Oil - With tomato and potatoes, Matzourana Kallithea"
+        alt: "Αμπελοφάσουλα γιαχνί - Μαγειρεμένα με ντομάτα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in tomato sauce (giachni) - Cooked with tomato and potatoes, Matzourana Kallithea"
     },
     
     "kreatosoupa": {
@@ -885,7 +885,7 @@ const highlightsCatalog = {
     },
     "ampelofasoula": {
         icons: ["dish/long-beans.png", "dish/onion.png"],
-        el: "Αμπελοφάσουλα <br> λαδερά",
+        el: "Αμπελοφάσουλα <br> γιαχνί",
         en: "Yard-long <br> Beans"
     },
     "giantes": {
@@ -1217,7 +1217,7 @@ const dishAlts = {
     'DishImages/web/greek-dish-85.webp': "Πατσάς βραστός - Με μοσχάρι, λεμονάτος. Matzourana Καλλιθέα | Boiled Tripe Soup - With beef, lemony. Matzourana Kallithea",
     'DishImages/web/greek-dish-86.webp': "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea",
     'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea",
-    'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα λαδερά - Με ντοματούλα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in Olive Oil - With tomato and potatoes, Matzourana Kallithea"
+    'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα γιαχνί - Μαγειρεμένα με ντομάτα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in tomato sauce (giachni) - Cooked with tomato and potatoes, Matzourana Kallithea"
  
 };
 

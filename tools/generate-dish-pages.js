@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261205a'; // bust caches when assets/titles change
+const ASSET_V = '20261205b'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -391,7 +391,7 @@ const DISH_FAQ = {
   patsas_vrastos:                      { q: 'καλό πατσά',                          review: /πατσά|πατσα|patsas|tripe soup/i },
   spanakorizo:                         { q: 'καλό σπανακόρυζο',                    review: /σπανακόρυζ|σπανακορυζ|spanakoriz|spinach rice/i },
   fasolakia:                           { q: 'καλά φρέσκα φασολάκια',               review: /φασολάκ|φασολακ|fasolak|green beans/i },
-  ampelofasoula:                       { q: 'καλά αμπελοφάσουλα λαδερά',            review: /αμπελοφάσουλ|αμπελοφασουλ|αρπελοφάσουλ|ampelofasoul|yard-long beans/i },
+  ampelofasoula:                       { q: 'καλά αμπελοφάσουλα γιαχνί',            review: /αμπελοφάσουλ|αμπελοφασουλ|αρπελοφάσουλ|ampelofasoul|yard-long beans/i },
   kreatosoupa:                         { q: 'καλή κρεατόσουπα',                    review: /κρεατόσουπ|κρεατοσουπ|kreatosoup|meat soup|beef soup/i },
   kotosoupa:                           { q: 'καλή κοτόσουπα',                      review: /κοτόσουπ|κοτοσουπ|kotosoup|chicken soup/i },
   soupies_yiahni:                      { q: 'καλές σουπιές γιαχνί',                review: /σουπιές|σουπιες|soupies|cuttlefish/i },
@@ -733,7 +733,7 @@ On Output: String, the full HTML document. Dishes without a photo get no dish <i
           to their own menu table.
 ---------------------*/
 // Explicit culinary classification, not inferred from vegetarian category.
-const LADERA_PAGES = new Set(['briam', 'fasolakia', 'ampelofasoula', 'melitzanes_imam', 'arakas_lemonatos', 'gemista', 'gemista_superfoods', 'giantes', 'spanakorizo']);
+const LADERA_PAGES = new Set(['briam', 'fasolakia', 'melitzanes_imam', 'arakas_lemonatos', 'gemista', 'gemista_superfoods', 'giantes', 'spanakorizo']);
 // Verified dish-specific press mentions, never scored customer reviews.
 const DISH_PRESS = {
   briam: { el: 'το πολύχρωμο μπριάμ', en: 'the colourful briam' },
