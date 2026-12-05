@@ -2402,7 +2402,7 @@ a.map-btn {
     justify-content: flex-start;
 }
 
-/* ===== Music Stories grid (index.html): 8 Shorts, 3 columns on desktop, 2 per row on tablet and phones =====
+/* ===== Music Stories grid (index.html): 8 visible Shorts, 3 columns on desktop, 2 per row on tablet and phones =====
    Only .yt-grid is touched, so the seasonal-message previews (.yt-previews) stay as they were.
    hqdefault.jpg of a Short is 4:3 with black side bars; a 9:16 box + object-fit:cover crops them. */
 .yt-previews.yt-grid {
