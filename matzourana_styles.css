@@ -274,10 +274,24 @@ body[data-season="winter"] .leaf {
 body[data-season="winter"] .leaf:nth-child(3n+1) { background-image: url('Logos/snow-flake.png'); }
 body[data-season="winter"] .leaf:nth-child(3n+2) { background-image: url('Logos/snow-flake2.png'); }
 body[data-season="winter"] .leaf:nth-child(3n+3) { background-image: url('Logos/snow-flake3.png'); }
+/* Ice-crystal spin: a slow tumble as the flake falls, not a full spin.
+   Direction and duration vary per flake; translate3d stays on the compositor.
+   prefers-reduced-motion (below) still turns the whole decor off. */
 @keyframes snowfall {
-    0%   { transform: translateY(0) translateX(0); opacity: 0.85; }
-    100% { transform: translateY(100vh) translateX(24px); opacity: 0; visibility: hidden; }
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.85; }
+    100% { transform: translate3d(22px, 100vh, 0) rotate(140deg); opacity: 0; visibility: hidden; }
 }
+@keyframes snowfall-ccw {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0.85; }
+    100% { transform: translate3d(-18px, 100vh, 0) rotate(-160deg); opacity: 0; visibility: hidden; }
+}
+body[data-season="winter"] .leaf:nth-child(2n) {
+    animation-name: snowfall-ccw;
+    animation-duration: 10.5s;
+}
+body[data-season="winter"] .leaf:nth-child(3n) { animation-duration: 8s; }
+body[data-season="winter"] .leaf:nth-child(4n) { animation-duration: 12s; }
+body[data-season="winter"] .leaf:nth-child(5n) { animation-duration: 11s; }
 /* Visitors who ask for reduced motion get no falling decor in any season. */
 @media (prefers-reduced-motion: reduce) {
     #leaves .leaf {
@@ -2946,7 +2960,11 @@ body[data-page="home"] #contact-map { width: 750px; }
    computed from the existing .logo-video rules:
      desktop  (>1200px): video max-width 15%, html zoom 0.75
      tablets  (769–1200px): video 160×114px
-     phones   (≤768px): video max-width 40%; only the spruce is shown
+     phones   (≤768px): video max-width 40%; the same three-tree grove as
+                         desktop, scaled to ~67% of the video height so the
+                         triplet fits in the side gutter and keeps the
+                         desktop height ratios (spruce 98.5%, ribbon 80.8%,
+                         tiers 70.9% of the grove)
 
    This block only adds new rules. It does not use container-type, so the
    fixed hamburger and nav menu keep the viewport as their containing block.
@@ -3018,11 +3036,16 @@ header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
 
 /* Phones and small tablets (≤768px): the logo video is 40% of the header
    content box. No html zoom here, so 100vw matches the header width.
-   Only one tree (the spruce) is shown on each side, scaled down. */
+   The full triplet is shown on each side. A grove scale of 0.67 keeps the
+   desktop height ratios (spruce 98.5%, ribbon 80.8%, tiers 70.9% of the
+   grove) while the three trees fit in the side gutter, bottoms aligned
+   with the video, without covering the logo, greeting, EL/EN toggle or
+   hamburger. Tiers (the shortest) sit on the outside, under the controls. */
 @media (max-width: 768px) {
     header .xmas-decor {
         height: calc(0.4 * (100vw - 2 * var(--header-padding)) * 456 / 640);
-        gap: 8px;
+        gap: 4px;
+        --xmas-grove: 0.67;
     }
     header .xmas-decor-left {
         right: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 8px);
@@ -3030,13 +3053,20 @@ header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
     header .xmas-decor-right {
         left: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 8px);
     }
-    header .xmas-decor .xmas-tree-tiers,
-    header .xmas-decor .xmas-tree-ribbon { display: none; }
-    header .xmas-decor .xmas-tree-spruce img { height: 84px; }
+    header .xmas-decor .xmas-tree-spruce img {
+        height: calc(var(--xmas-grove) * 0.985 * 0.4 * (100vw - 2 * var(--header-padding)) * 456 / 640);
+    }
+    header .xmas-decor .xmas-tree-ribbon img {
+        height: calc(var(--xmas-grove) * 0.808 * 0.4 * (100vw - 2 * var(--header-padding)) * 456 / 640);
+    }
+    header .xmas-decor .xmas-tree-tiers img {
+        height: calc(var(--xmas-grove) * 0.709 * 0.4 * (100vw - 2 * var(--header-padding)) * 456 / 640);
+    }
 }
 
-/* Narrow phones (≤480px): a slightly shorter spruce, so it stays below the
-   EL/EN toggle and clear of the hamburger. */
+/* Narrow phones (≤480px): a slightly tighter gap to the video, so the
+   triplet still fits beside the smaller logo and stays below the EL/EN
+   toggle and clear of the hamburger. Heights keep following --xmas-grove. */
 @media (max-width: 480px) {
     header .xmas-decor-left {
         right: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 6px);
@@ -3044,7 +3074,6 @@ header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
     header .xmas-decor-right {
         left: calc(50% + 0.2 * (100% - 2 * var(--header-padding)) + 6px);
     }
-    header .xmas-decor .xmas-tree-spruce img { height: 70px; }
 }
 
 /* ===== Christmas trees: follow the logo video on large screens (MMB-35) =====
