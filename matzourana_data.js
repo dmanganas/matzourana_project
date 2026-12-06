@@ -16,13 +16,10 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
-    "moschari_kokkinisto",
+    "moschari_giouvesti",
     "moschari_lemonato",
-    "galeos_fournou",
     "kreatosoupa",
-    "psarosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
@@ -30,10 +27,10 @@ const currentDailyMenu = [
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
+    "gemista_superfoods",
     "giantes",
-    "ampelofasoula",
-    "revithia",
-    "arakas_lemonatos",
+    "melitzanes_imam",
+    "spanakorizo",
     "fasolada",
     "fakes"
 ];
@@ -41,13 +38,10 @@ const currentDailyMenu = [
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
-    "moschari_kokkinisto",
+    "moschari_giouvesti",
     "moschari_lemonato",
-    "galeos_fournou",
     "kreatosoupa",
-    "psarosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
@@ -55,10 +49,10 @@ const currentHighlights = [
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
+    "gemista_superfoods",
     "giantes",
-    "ampelofasoula",
-    "revithia",
-    "arakas_lemonatos",
+    "melitzanes_imam",
+    "spanakorizo",
     "fasolada",
     "fakes"
 ];
@@ -97,7 +91,7 @@ const menuCatalog = {
     "moschari_stifado": { category: "meat-cooked", el: "Μοσχαράκι Στιφάδο <br><br> (Παραδοσιακό και μοσχομυριστό)", en: "Beef Stifado <br><br> (Traditional and fragrant)", price: "€13.00" },
     "moschari_kokkinisto": { category: "meat-cooked", el: "Μοσχάρι κοκκινιστό <br><br> (Τρυφερό μοσχαράκι χτένι από Κρέατα Αστακού)", en: "Beef in Red Sauce <br><br> (Tender beef shank from Astakou Meats)", price: "€12.00" },
     "moschari_ragout": { category: "meat-cooked", el: "Μοσχάρι ραγού <br><br> (Τρυφερό μοσχαράκι κοκκινιστό με πατάτες ραγού)", en: "Beef Ragout <br><br> (Tender beef in red sauce with potato ragout)", price: "€12.50" },
-    "moschari_giouvesti": { category: "meat-cooked", el: "Μοσχάρι Γιουβέτσι <br><br> (Παραδοσιακό μοσχαράκι γιουβέτσι με τριμμένη μυζήθρα)", en: "Beef Giouvetsi <br><br> (Traditional beef giouvetsi with grated myzithra)", price: "€12.00" },
+    "moschari_giouvesti": { category: "meat-cooked", el: "Μοσχάρι Γιουβέτσι <br><br> (Παραδοσιακό μοσχαράκι γιουβέτσι με τριμμένη μυζήθρα)", en: "Beef Giouvetsi <br><br> (Traditional beef giouvetsi with grated myzithra)", price: "€12.50" },
     "moschari_lemonato": { category: "meat-cooked", el: "Μοσχαράκι λεμονάτο <br><br> (Τρυφερό μοσχάρι χτένι λεμονάτο)", en: "Lemony Beef Stew <br><br> (Tender lemony beef shank)", price: "€12.00" },
     "rolo_moscharisio": { category: "meat-cooked", el: "Ρολό μοσχαρίσιου κιμά <br><br> (Ρολό 100% μοσχαρίσιου κιμά γεμιστό με φέτα ΠΟΠ)", en: "Beef Roll <br><br> (100% beef roll stuffed with PDO goat feta)", price: "€11.00" },
     "rolo_kotopoulo": { category: "meat-cooked", el: "Ρολό κοτόπουλο γεμιστό <br><br> (Με μπέικον, γραβιέρα, πιπεριές και πατάτες φούρνου)", en: "Stuffed Chicken Roll <br><br> (With bacon, graviera, peppers and oven-baked potatoes)", price: "€10.00" },
