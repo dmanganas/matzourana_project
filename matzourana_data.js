@@ -16,21 +16,21 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
-    "moschari_giouvesti",
-    "moschari_lemonato",
+    "moschari_kokkinisto",
     "kreatosoupa",
     "bifteki_moscharisia",
+    "sardeles_fileto_plaki",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "keftedakia_tiganita",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "gemista_superfoods",
-    "giantes",
-    "melitzanes_imam",
+    "hortosoupa_trahanas",
     "spanakorizo",
+    "arakas_lemonatos",
+    "revithia",
     "fasolada",
     "fakes"
 ];
@@ -38,21 +38,19 @@ const currentDailyMenu = [
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
-    "moschari_giouvesti",
-    "moschari_lemonato",
+    "moschari_kokkinisto",
     "kreatosoupa",
     "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "keftedakia_tiganita",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "gemista_superfoods",
-    "giantes",
-    "melitzanes_imam",
     "spanakorizo",
+    "arakas_lemonatos",
+    "revithia",
     "fasolada",
     "fakes"
 ];
@@ -199,7 +197,7 @@ const menuCatalog = {
     "psarosoupa": { category: "soups", el: "Ψαρόσουπα με φρέσκο ψάρι", en: "Fish Soup with Fresh Fish", price: "€10.50" },
     "magiritsa": { category: "soups", el: "Μαγειρίτσα <br><br> (Κλασική πασχαλινή σούπα με αρνί και αυγολέμονο)", en: "Magiritsa <br><br> (Classic Easter soup with lamb and egg-lemon sauce)", price: "€10.00" },
     "giouvarlakia": { category: "soups", el: "Γιουβαρλάκια <br><br> (Με 100% μοσχαρίσιο κιμά)", en: "Meatball Egg-Lemon Soup", price: "€9.00" },
-    "hortosoupa_trahanas": { category: "soups", el: "Χορτόσουπα με τραχανά", en: "Vegetable Soup with Trahana", price: "€5.50" },
+    "hortosoupa_trahanas": { category: "soups", el: "Χορτόσουπα με τραχανά", en: "Vegetable Soup with Trahana", price: "€8.00" },
     "manitarosoupa": { category: "soups", el: "Μανιταρόσουπα <br><br> (Γήινη ζεστή σούπα μανιταριών)", en: "Mushroom Soup <br><br> (Earthy warm mushroom soup)", price: "€8.00" },
 
     // ==================== ΟΣΠΡΙΑ ====================
