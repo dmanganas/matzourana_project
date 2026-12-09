@@ -446,6 +446,10 @@ const dishImageMap = {
         file: "web/greek-dish-87.webp",
         alt: "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea"
     },
+    "krepes_zampon_tyri": {
+        file: "web/greek-dish-89.webp",
+        alt: "Κρέπες ζαμπόν-τυρί - Κρέπες με ζαμπόν και κεφαλοτύρι στο φούρνο. Matzourana Καλλιθέα | Ham-Cheese Crepes - Crepes with ham and kefalotyri baked in the oven. Matzourana Kallithea"
+    },
     // Add more mappings here when you add new photos
 };
 
@@ -1126,7 +1130,7 @@ const imageList = [
     'DishImages/web/greek-dish-62.webp', 'DishImages/web/greek-dish-63.webp', 'DishImages/web/greek-dish-64.webp',
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
-    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp'
+    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp'
 ];
 
 const dishAlts = {
@@ -1216,7 +1220,8 @@ const dishAlts = {
     'DishImages/web/greek-dish-85.webp': "Πατσάς βραστός - Με μοσχάρι, λεμονάτος. Matzourana Καλλιθέα | Boiled Tripe Soup - With beef, lemony. Matzourana Kallithea",
     'DishImages/web/greek-dish-86.webp': "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea",
     'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea",
-    'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα γιαχνί - Μαγειρεμένα με ντομάτα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in tomato sauce (giachni) - Cooked with tomato and potatoes, Matzourana Kallithea"
+    'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα γιαχνί - Μαγειρεμένα με ντομάτα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in tomato sauce (giachni) - Cooked with tomato and potatoes, Matzourana Kallithea",
+    'DishImages/web/greek-dish-89.webp': "Κρέπες ζαμπόν-τυρί - Κρέπες με ζαμπόν και κεφαλοτύρι στο φούρνο. Matzourana Καλλιθέα | Ham-Cheese Crepes - Crepes with ham and kefalotyri baked in the oven. Matzourana Kallithea"
  
 };
 
