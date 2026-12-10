@@ -17,49 +17,44 @@
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
     "moschari_kokkinisto",
-    "galeos_fournou",
-    "kalamarakia_yiahni",
     "kreatosoupa",
-    "psarosoupa",
     "bifteki_moscharisia",
+    "kokoras_krasatos",
     "kotopoulo_bouti",
+    "pastitsio",
+    "makaronia_kima",
     "keftedakia_tiganita",
-    "soutzoukakia",
     "lachanontolmades",
+    "kolokythakia_gemista",
     "giouvarlakia",
-    "krepes_zampon_tyri",
     "kotosoupa",
     "gemista_superfoods",
     "giantes",
     "fasolakia",
     "spanakorizo",
-    "revithia",
-    "fasolada",
-    "fakes"
+    "revithia"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
     "moschari_kokkinisto",
-    "galeos_fournou",
-    "kalamarakia_yiahni",
     "kreatosoupa",
-    "psarosoupa",
     "bifteki_moscharisia",
+    "kokoras_krasatos",
     "kotopoulo_bouti",
+    "pastitsio",
+    "makaronia_kima",
     "keftedakia_tiganita",
-    "soutzoukakia",
     "lachanontolmades",
+    "kolokythakia_gemista",
     "giouvarlakia",
     "kotosoupa",
     "gemista_superfoods",
     "giantes",
     "fasolakia",
     "spanakorizo",
-    "revithia",
-    "fasolada",
-    "fakes"
+    "revithia"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
