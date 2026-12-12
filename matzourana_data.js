@@ -16,47 +16,47 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
-    "perka_fournou",
     "moschari_kokkinisto",
-    "mydopilafo",
-    "psarosoupa",
+    "moschari_lemonato",
+    "kreatosoupa",
     "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
     "keftedakia_tiganita",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "bamies_fournou",
-    "melitzanes_imam",
-    "arakas_lemonatos",
+    "gemista_superfoods",
+    "giantes",
+    "fasolakia",
     "revithia",
-    "fasolada"
+    "fasolada",
+    "fakes"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
-    "perka_fournou",
     "moschari_kokkinisto",
-    "mydopilafo",
-    "psarosoupa",
+    "moschari_lemonato",
+    "kreatosoupa",
     "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
     "keftedakia_tiganita",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "bamies_fournou",
-    "melitzanes_imam",
-    "arakas_lemonatos",
+    "gemista_superfoods",
+    "giantes",
+    "fasolakia",
     "revithia",
-    "fasolada"
+    "fasolada",
+    "fakes"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
@@ -127,7 +127,7 @@ const menuCatalog = {
     // ==================== ΠΙΑΤΑ ΛΑΧΑΝΙΚΩΝ ====================
     "moussakas_nistisimos": { category: "veg-cooked", el: "Μουσακάς Νηστίσιμος <br><br> (Μουσακάς χωρίς κρέας, με κιμά σόγιας, ψητές μελιτζάνες και πατάτες)", en: "Vegan Moussaka <br><br> (Made without meat, using soy mince, roasted eggplants and potatoes)", price: "€8.50" },
     "briam": { category: "veg-cooked", el: "Μπριάμ <br><br> (Με μελιτζάνες, κολοκυθάκια, πολύχρωμες πιπεριές και πατάτες)", en: "Briam <br><br> (With eggplants, courgettes, colorful peppers and potatoes)", price: "€7.00" },
-    "giantes": { category: "veg-cooked", el: "Γίγαντες φασόλια <br><br> (Γίγαντες Πλακί - Στη γάστρα)", en: "Giant Beans <br><br> (Gigantes Plaki - Baked in a clay pot)", price: "€8.00" },
+    "giantes": { category: "veg-cooked", el: "Γίγαντες φασόλια <br><br> (Γίγαντες Πλακί - Στη γάστρα)", en: "Giant Beans <br><br> (Gigantes Plaki - Baked in a clay pot)", price: "€7.50" },
     "melitzanes_yiahni": { category: "veg-cooked", el: "Μελιτζάνες και πατάτες Γιαχνί <br><br> (Μελιτζάνες και πατάτες μαγειρεμένες σε σάλτσα ντομάτας)", en: "Eggplants and Potatoes Yiahni <br><br> (Eggplants and potatoes cooked in tomato sauce)", price: "€6.00" },
     "patates_yiahni": { category: "veg-cooked", el: "Πατάτες Γιαχνί <br><br> (Πατάτες μαγειρεμένες σε σάλτσα ντομάτας)", en: "Potatoes Yiahni <br><br> (Potatoes cooked in tomato sauce)", price: "€5.50" },
     "melitzanes_imam": { category: "veg-cooked", el: "Μελιτζάνες ιμάμ με φέτα ΠΟΠ <br><br> (Τσακώνικες μελιτζάνες με σάλτσα ντομάτας και τριμμένη φέτα)", en: "Imam Eggplants with PDO Feta <br><br> (Tsakonian eggplants with tomato sauce and grated PDO feta)", price: "€7.50" },
