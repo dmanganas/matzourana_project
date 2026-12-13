@@ -484,12 +484,12 @@ const hiddenDishes = [
 
 // ==================== DISH PAGES FOR THE FIXED MENU TABLES ====================
 // Dish pages (dishes/<slug>/) for rows of the fixed price tables on matzourana_menu.html:
-// Ψητά της Ώρας (#grilled-dishes), Σαλάτες (#salads) and the dips of Ορεκτικά (#appetizers).
+// Ψητά της Ώρας (#grilled-dishes), Σαλάτες (#salads), Πατάτες (#potatoes) and the dips of Ορεκτικά (#appetizers).
 // Read only by tools/generate-dish-pages.js. Name, description and price are NOT copied here:
 // the generator reads them from the table row whose data-el is `row`, so the dish page always
 // matches the menu. These keys are never part of currentDailyMenu or the highlights.
 //   table  - id of the menu table          row    - exact data-el of the row (name part)
-//   group  - "grill" | "salads" | "dips"   pageEl/pageEn - optional page title (when the
+//   group  - "grill" | "salads" | "dips" | "potatoes"   pageEl/pageEn - optional page title (when the
 //            row name alone is unclear, e.g. "Ματζουράνα" -> "Σαλάτα Ματζουράνα")
 //   photo  - optional { file, alt } like dishImageMap; without it the page has no dish photo
 //   descEl/descEn - optional page description, used instead of the short menu row text
@@ -560,7 +560,23 @@ const fixedMenuDishPages = {
     "tyrokroketes": { table: "appetizers", group: "dips", row: "Τυροκροκέτες με 4 τυριά",
         descEl: "Χειροποίητες τραγανές κροκέτες με 4 τυριά, σερβιρισμένες με σως μαντζουράνα",
         descEn: "Handmade crispy croquettes with four cheeses, served with marjoram sauce",
-        photo: { file: "web/greek-dish-65.webp", alt: "Τυροκροκέτες με 4 τυριά - Χειροποίητες τραγανές κροκέτες με 4 τυριά και σως μαντζουράνα, Matzourana Καλλιθέα | Four-Cheese Croquettes - Handmade crispy croquettes with four cheeses and marjoram sauce, Matzourana Kallithea" } }
+        photo: { file: "web/greek-dish-65.webp", alt: "Τυροκροκέτες με 4 τυριά - Χειροποίητες τραγανές κροκέτες με 4 τυριά και σως μαντζουράνα, Matzourana Καλλιθέα | Four-Cheese Croquettes - Handmade crispy croquettes with four cheeses and marjoram sauce, Matzourana Kallithea" } },
+    "bouyourdi_feta": { table: "appetizers", group: "dips", row: "Μπουγιουρντί φέτα με μπούκοβο κ’ ντομάτα", pageEl: "Μπουγιουρντί φέτα με μπούκοβο και ντομάτα", pageEn: "Bouyourdi Feta with Chili Flakes and Tomato",
+        descEl: "Φέτα ψημένη στο φούρνο με μπούκοβο και ντομάτα",
+        descEn: "Feta baked in the oven with chili flakes and tomato",
+        photo: { file: "web/greek-dish-90.webp", alt: "Μπουγιουρντί φέτα με μπούκοβο και ντομάτα - Φέτα ψημένη στο φούρνο με μπούκοβο και ντομάτα. Matzourana Καλλιθέα | Bouyourdi Feta with Chili Flakes and Tomato - Feta baked in the oven with chili flakes and tomato. Matzourana Kallithea" } },
+    "patates_tiganites": { table: "potatoes", group: "potatoes", row: "Πατάτες τηγανητές", pageEl: "Πατάτες τηγανητές κομμένες στο χέρι", pageEn: "Hand-cut French Fries",
+        descEl: "Φρεσκοκομμένες πατάτες, κομμένες στο χέρι και τηγανητές",
+        descEn: "Fresh potatoes, cut by hand and fried",
+        photo: { file: "web/greek-dish-91.webp", alt: "Πατάτες τηγανητές κομμένες στο χέρι - Φρεσκοκομμένες πατάτες, κομμένες στο χέρι και τηγανητές. Matzourana Καλλιθέα | Hand-cut French Fries - Fresh potatoes, cut by hand and fried. Matzourana Kallithea" } },
+    "piperies_feta": { table: "appetizers", group: "dips", row: "Πιπεριές με φέτα στο φούρνο",
+        descEl: "Ψημένες πιπεριές με φέτα",
+        descEn: "Baked peppers with feta",
+        photo: { file: "web/greek-dish-93.webp", alt: "Πιπεριές με φέτα στο φούρνο - Ψημένες πιπεριές με φέτα. Matzourana Καλλιθέα | Baked Peppers with Feta - Baked peppers with feta. Matzourana Kallithea" } },
+    "patates_tiganites_kefalotyri": { table: "potatoes", group: "potatoes", row: "Πατάτες τηγανητές (με sauce Ματζουράνα και τριμμένο κεφαλοτύρι)", pageEl: "Πατάτες τηγανητές με κεφαλοτύρι και σως γιαουρτιού", pageEn: "French Fries with Kefalotyri and Yogurt Sauce",
+        descEl: "Με τριμμένο κεφαλοτύρι και σως γιαουρτιού",
+        descEn: "With grated kefalotyri cheese and yogurt sauce",
+        photo: { file: "web/greek-dish-92.webp", alt: "Πατάτες τηγανητές με κεφαλοτύρι και σως γιαουρτιού - Με τριμμένο κεφαλοτύρι και σως γιαουρτιού. Matzourana Καλλιθέα | French Fries with Kefalotyri and Yogurt Sauce - With grated kefalotyri cheese and yogurt sauce. Matzourana Kallithea" } }
 };
 
 // ==================== DISH VIDEOS ====================
@@ -1140,7 +1156,8 @@ const imageList = [
     'DishImages/web/greek-dish-62.webp', 'DishImages/web/greek-dish-63.webp', 'DishImages/web/greek-dish-64.webp',
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
-    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp'
+    'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp',
+    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp'
 ];
 
 const dishAlts = {
@@ -1231,7 +1248,11 @@ const dishAlts = {
     'DishImages/web/greek-dish-86.webp': "Φασολάδα με μαριναρισμένο γαύρο - Η κλασική χυλωμένη φασολάδα με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Fasolada (Bean Soup) with Marinated Anchovy - The classic creamy bean soup with marinated anchovy. Matzourana Kallithea",
     'DishImages/web/greek-dish-87.webp': "Ρεβύθια με μαριναρισμένο γαύρο - Τα κλασικά ρεβύθια με μαριναρισμένο γαύρο. Matzourana Καλλιθέα | Chickpea Stew with Marinated Anchovy - The classic chickpea stew with marinated anchovy. Matzourana Kallithea",
     'DishImages/web/greek-dish-88.webp': "Αμπελοφάσουλα γιαχνί - Μαγειρεμένα με ντομάτα και πατάτες, Matzourana Καλλιθέα | Yard-long Beans in tomato sauce (giachni) - Cooked with tomato and potatoes, Matzourana Kallithea",
-    'DishImages/web/greek-dish-89.webp': "Κρέπες ζαμπόν-τυρί - Κρέπες με ζαμπόν και κεφαλοτύρι στο φούρνο. Matzourana Καλλιθέα | Ham-Cheese Crepes - Crepes with ham and kefalotyri baked in the oven. Matzourana Kallithea"
+    'DishImages/web/greek-dish-89.webp': "Κρέπες ζαμπόν-τυρί - Κρέπες με ζαμπόν και κεφαλοτύρι στο φούρνο. Matzourana Καλλιθέα | Ham-Cheese Crepes - Crepes with ham and kefalotyri baked in the oven. Matzourana Kallithea",
+    'DishImages/web/greek-dish-90.webp': "Μπουγιουρντί φέτα με μπούκοβο και ντομάτα - Φέτα ψημένη στο φούρνο με μπούκοβο και ντομάτα. Matzourana Καλλιθέα | Bouyourdi Feta with Chili Flakes and Tomato - Feta baked in the oven with chili flakes and tomato. Matzourana Kallithea",
+    'DishImages/web/greek-dish-91.webp': "Πατάτες τηγανητές κομμένες στο χέρι - Φρεσκοκομμένες πατάτες, κομμένες στο χέρι και τηγανητές. Matzourana Καλλιθέα | Hand-cut French Fries - Fresh potatoes, cut by hand and fried. Matzourana Kallithea",
+    'DishImages/web/greek-dish-92.webp': "Πατάτες τηγανητές με κεφαλοτύρι και σως γιαουρτιού - Με τριμμένο κεφαλοτύρι και σως γιαουρτιού. Matzourana Καλλιθέα | French Fries with Kefalotyri and Yogurt Sauce - With grated kefalotyri cheese and yogurt sauce. Matzourana Kallithea",
+    'DishImages/web/greek-dish-93.webp': "Πιπεριές με φέτα στο φούρνο - Ψημένες πιπεριές με φέτα. Matzourana Καλλιθέα | Baked Peppers with Feta - Baked peppers with feta. Matzourana Kallithea"
  
 };
 

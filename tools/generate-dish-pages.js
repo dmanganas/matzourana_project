@@ -4,7 +4,7 @@
  * ----------------------------------------
  * Reads menuCatalog + dishImageMap from matzourana_data.js and writes one small static,
  * crawlable page per dish:  dishes/<slug>/index.html  (URL: https://www.matzourana.gr/dishes/<slug>/)
- * Also writes pages for the fixed menu tables (Ψητά της Ώρας, Σαλάτες, dips): the keys come
+ * Also writes pages for the fixed menu tables (Ψητά της Ώρας, Σαλάτες, dips, Πατάτες): the keys come
  * from fixedMenuDishPages (matzourana_data.js), name / description / price from the table rows
  * of matzourana_menu.html. With --all it also links those table rows to their pages and
  * rewrites the grouped "Τα πιάτα μας" list (between <!-- @dish-index --> markers) in
@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261213b'; // bust caches when assets/titles change
+const ASSET_V = '20261213c'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -184,12 +184,12 @@ const hiddenDishes = readHiddenDishes();
 const CATEGORY = {
   'freshly-cooked': 'Φρεσκομαγειρεμένα', 'meat-cooked': 'Πιάτα Κρεατικών', 'veg-cooked': 'Πιάτα Λαχανικών',
   'seafood': 'Πιάτα Θαλασσινών', 'soups': 'Σούπες', 'legumes': 'Όσπρια/Σούπες', 'sweets': 'Γλυκά',
-  'grill': 'Ψητά της Ώρας', 'salads': 'Σαλάτες', 'dips': 'Ορεκτικά'
+  'grill': 'Ψητά της Ώρας', 'salads': 'Σαλάτες', 'dips': 'Ορεκτικά', 'potatoes': 'Πατάτες'
 };
 const CATEGORY_EN = {
   'freshly-cooked': 'Freshly cooked', 'meat-cooked': 'Meat dishes', 'veg-cooked': 'Vegetable dishes',
   'seafood': 'Seafood', 'soups': 'Soups', 'legumes': 'Legumes / soups', 'sweets': 'Sweets',
-  'grill': 'Grilled dishes', 'salads': 'Salads', 'dips': 'Appetizers'
+  'grill': 'Grilled dishes', 'salads': 'Salads', 'dips': 'Appetizers', 'potatoes': 'Potatoes'
 };
 
 /*-------------------
@@ -207,7 +207,8 @@ const LINK_GROUPS = [
   { cats: ['freshly-cooked'], el: 'Φρεσκομαγειρεμένα', en: 'Freshly Cooked Dishes' },
   { cats: ['sweets'], el: 'Γλυκά', en: 'Sweets' },
   { cats: ['grill'], el: 'Ψητά της Ώρας', en: 'Grilled Dishes' },
-  { cats: ['salads', 'dips'], el: 'Σαλάτες & Dips', en: 'Salads & Dips' }
+  { cats: ['salads', 'dips'], el: 'Σαλάτες & Dips', en: 'Salads & Dips' },
+  { cats: ['potatoes'], el: 'Πατάτες', en: 'Potatoes' }
 ];
 
 /*-------------------
@@ -219,7 +220,8 @@ On Output: Object { [group]: { hash, menuEl, menuEn, ctaEl } }.
 const FIXED_INFO = {
   grill:  { hash: 'grilled-dishes', menuEl: 'στα Ψητά της Ώρας', menuEn: 'Grilled Dishes', ctaEl: 'Δείτε τα Ψητά της Ώρας στο μενού' },
   salads: { hash: 'salads',         menuEl: 'στις Σαλάτες',      menuEn: 'Salads',         ctaEl: 'Δείτε τις Σαλάτες στο μενού' },
-  dips:   { hash: 'appetizers',     menuEl: 'στα Ορεκτικά',      menuEn: 'Appetizers',     ctaEl: 'Δείτε τα Ορεκτικά στο μενού' }
+  dips:   { hash: 'appetizers',     menuEl: 'στα Ορεκτικά',      menuEn: 'Appetizers',     ctaEl: 'Δείτε τα Ορεκτικά στο μενού' },
+  potatoes: { hash: 'potatoes',     menuEl: 'στις Πατάτες',      menuEn: 'Potatoes',       ctaEl: 'Δείτε τις Πατάτες στο μενού' }
 };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -252,7 +254,7 @@ const MENU_FILE = path.join(ROOT, 'matzourana_menu.html');
 
 /*-------------------
 Purpose: Read the active (not commented out) rows of one fixed price table on the menu page.
-On Input: tableId - String id of the .menu-content box (e.g. 'grilled-dishes', 'salads').
+On Input: tableId - String id of the .menu-content box (e.g. 'grilled-dishes', 'salads', 'potatoes').
 On Output: Array<{ el: String, en: String, price: String }> - the row's data-el / data-en
           (exact text, may contain "<br><br> (description)") and its price cell ("€9.50").
 ---------------------*/
@@ -272,7 +274,7 @@ function readMenuTableRows(tableId) {
 }
 
 /*-------------------
-Purpose: Build the catalog entries of the fixed-menu dish pages (grill, salads, dips):
+Purpose: Build the catalog entries of the fixed-menu dish pages (grill, salads, dips, potatoes):
          keys + photo from fixedMenuDishPages, name / description / price from the menu table row.
          Keys listed in hiddenDishes are skipped (their menu row is commented out, no page).
 On Input: none (matzourana_data.js source + matzourana_menu.html).
@@ -409,7 +411,7 @@ const DISH_FAQ = {
   kotosoupa:                           { q: 'καλή κοτόσουπα',                      review: /κοτόσουπ|κοτοσουπ|kotosoup|chicken soup/i },
   soupies_yiahni:                      { q: 'καλές σουπιές γιαχνί',                review: /σουπιές|σουπιες|soupies|cuttlefish/i },
   bifteki_moscharisia:                 { q: 'καλά μπιφτέκια φούρνου',              review: /μπιφτέκ|μπιφτεκ|bifteki|beef patt|burger/i },
-  // fixed menu: Ψητά της Ώρας, Σαλάτες, dips
+  // fixed menu: Ψητά της Ώρας, Σαλάτες, dips, Πατάτες
   fileto_kotopoulo:                    { q: 'καλό φιλέτο κοτόπουλο ψητό',          review: /φιλέτο κοτόπουλ|φιλετο κοτοπουλ|chicken fillet/i },
   bifteki_scharas:                     { q: 'καλό μπιφτέκι μοσχαρίσιο ψητό',       review: /μπιφτέκ|μπιφτεκ|bifteki|beef patt|burger/i },
   brizola_choirini:                    { q: 'καλή χοιρινή μπριζόλα ψητή',          review: /μπριζόλ|μπριζολ|brizol|pork chop/i },
@@ -484,7 +486,7 @@ Purpose: Build the dish page FAQ once, so the visible <dl> and the FAQPage JSON-
          rendered from the same question/answer text (they always match).
 On Input: key - String catalog key; el, en - { name, desc } from split() / dishNames().
 On Output: Array<{ q: String, a: String, lang: 'el'|'en' }> plain-text Q&A, in page order.
-          Fixed-menu dishes (grill, salads, dips) say they are on the fixed menu every
+          Fixed-menu dishes (grill, salads, dips, potatoes) say they are on the fixed menu every
           opening day instead of "when it is on the daily menu".
 ---------------------*/
 function dishFaq(key, el, en) {
@@ -608,6 +610,7 @@ function publicIngredients(descEl, descEn, category) {
     else if (category === 'grill') pushPairs([['Φρέσκο κρέας', 'Fresh meat']]);
     else if (category === 'salads') pushPairs([['Φρέσκα λαχανικά', 'Fresh vegetables']]);
     else if (category === 'dips') pushPairs([['Φρέσκα υλικά', 'Fresh ingredients']]);
+    else if (category === 'potatoes') pushPairs([['Φρέσκες πατάτες', 'Fresh potatoes']]);
     else pushPairs([['Φρέσκα υλικά ημέρας', 'Fresh ingredients of the day'], ['Έξτρα παρθένο ελαιόλαδο', 'Extra-virgin olive oil']]);
   }
   return { el, en };
@@ -742,7 +745,7 @@ Purpose: Render one full static HTML dish page (bilingual EL/EN, JSON-LD, girl l
 On Input: key - String catalog key; allKeys - String[] of keys being generated (related links).
 On Output: String, the full HTML document. Dishes without a photo get no dish <img>
           (og:image / JSON-LD image fall back to the site OG image). Fixed-menu dishes (grill,
-          salads, dips) never say "when it is on the daily menu"; their note and button point
+          salads, dips, potatoes) never say "when it is on the daily menu"; their note and button point
           to their own menu table.
 ---------------------*/
 // Explicit culinary classification, not inferred from vegetarian category.
@@ -1152,7 +1155,7 @@ On Input: none (menuCatalog, dishImageMap, dishPagesNoPhoto, hiddenDishes).
 On Output: String[] keys, in menuCatalog order: every dish with a dishImageMap photo
           (even when its name has no "(description)"), plus every dishPagesNoPhoto key
           (e.g. choirines_brizoles, kept while waiting for its own photo); then every fixedMenuDishPages key
-          (grill, salads, dips - with or without a photo).
+          (grill, salads, dips, potatoes - with or without a photo).
 ---------------------*/
 function selectDishPageKeys() {
   return Object.keys(menuCatalog).filter(k => menuCatalog[k].el && !hiddenDishes.includes(k) &&
