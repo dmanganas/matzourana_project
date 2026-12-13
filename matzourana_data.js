@@ -471,6 +471,17 @@ const dishPageAlias = {
     "ksifias_fournou_patates": "ksifias_lemonatos"   // Ξιφίας στο φούρνο με πατάτες -> ξιφίας λεμονάτος photo/page (2026-11-27)
 };
 
+// ==================== HIDDEN DISHES ====================
+// Dishes that are kept in the data (catalog / fixedMenuDishPages entry, photos) but are NOT shown
+// to customers: no dish page, no sitemap entry, no link in the "Τα πιάτα μας" lists or in the
+// "Άλλα πιάτα" lists of other dish pages. Read only by tools/generate-dish-pages.js.
+// To HIDE a fixed-menu dish: add its key here AND comment out its row in the menu table of
+// matzourana_menu.html, then run: node tools/generate-dish-pages.js --all --sitemap
+// To SHOW it again: remove the key here, uncomment the row, run the same command.
+const hiddenDishes = [
+    "loukaniko_choriatiko"        // Λουκάνικο Χωριάτικο Χοιρινό - hidden 2026-12-13 (Dimitris)
+];
+
 // ==================== DISH PAGES FOR THE FIXED MENU TABLES ====================
 // Dish pages (dishes/<slug>/) for rows of the fixed price tables on matzourana_menu.html:
 // Ψητά της Ώρας (#grilled-dishes), Σαλάτες (#salads) and the dips of Ορεκτικά (#appetizers).

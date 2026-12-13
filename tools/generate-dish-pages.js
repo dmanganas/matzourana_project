@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261213'; // bust caches when assets/titles change
+const ASSET_V = '20261213b'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -170,6 +170,17 @@ function readDishPageAlias() {
 }
 const dishPageAlias = readDishPageAlias();
 
+/*-------------------
+Purpose: Read the optional hiddenDishes list (dishes kept in the data but hidden from customers:
+         no dish page, no sitemap entry, no links). To show a dish again, remove its key there.
+On Input: none (matzourana_data.js source already loaded in `html`).
+On Output: String[] catalog / fixed-menu keys; [] when the list is not defined in the data file.
+---------------------*/
+function readHiddenDishes() {
+  return html.indexOf('const hiddenDishes =') >= 0 ? extractObject('hiddenDishes') : [];
+}
+const hiddenDishes = readHiddenDishes();
+
 const CATEGORY = {
   'freshly-cooked': 'Φρεσκομαγειρεμένα', 'meat-cooked': 'Πιάτα Κρεατικών', 'veg-cooked': 'Πιάτα Λαχανικών',
   'seafood': 'Πιάτα Θαλασσινών', 'soups': 'Σούπες', 'legumes': 'Όσπρια/Σούπες', 'sweets': 'Γλυκά',
@@ -263,6 +274,7 @@ function readMenuTableRows(tableId) {
 /*-------------------
 Purpose: Build the catalog entries of the fixed-menu dish pages (grill, salads, dips):
          keys + photo from fixedMenuDishPages, name / description / price from the menu table row.
+         Keys listed in hiddenDishes are skipped (their menu row is commented out, no page).
 On Input: none (matzourana_data.js source + matzourana_menu.html).
 On Output: Object { [key]: { category, el, en, price, fixed: true, table, pageEl, pageEn, descEl, descEn, photo } }.
           Exits with an error when a configured row is missing from its table (menu changed)
@@ -273,6 +285,7 @@ function readFixedDishes() {
   const conf = extractObject('fixedMenuDishPages');
   const cache = {}, out = {};
   for (const [key, c] of Object.entries(conf)) {
+    if (hiddenDishes.includes(key)) continue;   // hidden: no row to read, no page
     if (menuCatalog[key]) { console.error('fixedMenuDishPages key is also a menuCatalog key: ' + key); process.exit(1); }
     const rows = cache[c.table] = cache[c.table] || readMenuTableRows(c.table);
     const row = rows.find(r => clean(r.el) === c.row || split(r.el).name === c.row);
@@ -1022,6 +1035,7 @@ Purpose: Rewrite sitemap.xml: keep the static page <url>s (and their lastmod), a
 On Input: keys - String[] dish catalog keys that have a dish page; today - String YYYY-MM-DD
           (lastmod for dish pages that are new to the sitemap).
 On Output: { urls: Number, images: Number, skipped: String[] }. Side effect: writes sitemap.xml.
+          The <url> of every hiddenDishes key is dropped from the sitemap.
 ---------------------*/
 function writeSitemap(keys, today) {
   const file = path.join(ROOT, 'sitemap.xml');
@@ -1041,10 +1055,12 @@ function writeSitemap(keys, today) {
   };
   const dishPrefix = SITE + 'dishes/';
   const wanted = new Set(keys.map(k => dishPrefix + slugOf(k) + '/'));
+  const hiddenLocs = new Set(hiddenDishes.map(k => dishPrefix + slugOf(k) + '/'));
   const out = [];
   for (const b of blocks) {
     const loc = locOf(b);
     if (wanted.has(loc)) continue;                       // regenerated below
+    if (hiddenLocs.has(loc)) continue;                   // hidden dish: no sitemap entry
     const imgs = pageImages[loc] ? imageTags(pageImages[loc], skipped) : '';
     out.push(imgs ? b.replace('</url>', imgs + '\n</url>') : b);
   }
@@ -1131,22 +1147,43 @@ const wantSitemap = args.includes('--sitemap');
 let keys = args.filter(a => !a.startsWith('--'));
 
 /*-------------------
-Purpose: Choose which catalog dishes get a dish page with --all.
-On Input: none (menuCatalog, dishImageMap, dishPagesNoPhoto).
+Purpose: Choose which catalog dishes get a dish page with --all (never a hiddenDishes key).
+On Input: none (menuCatalog, dishImageMap, dishPagesNoPhoto, hiddenDishes).
 On Output: String[] keys, in menuCatalog order: every dish with a dishImageMap photo
           (even when its name has no "(description)"), plus every dishPagesNoPhoto key
           (e.g. choirines_brizoles, kept while waiting for its own photo); then every fixedMenuDishPages key
           (grill, salads, dips - with or without a photo).
 ---------------------*/
 function selectDishPageKeys() {
-  return Object.keys(menuCatalog).filter(k => menuCatalog[k].el &&
+  return Object.keys(menuCatalog).filter(k => menuCatalog[k].el && !hiddenDishes.includes(k) &&
     (dishImageMap[k] || dishPagesNoPhoto.includes(k)))
     .concat(Object.keys(FIXED));
 }
+
+/*-------------------
+Purpose: Delete the dish page folder (dishes/<slug>/) of every hiddenDishes key, so a hidden
+         dish is not reachable any more (the URL answers 404). The page is fully generated,
+         so removing the key from hiddenDishes and re-running --all brings it back.
+On Input: none (hiddenDishes, ROOT).
+On Output: String[] slugs whose folder was removed ([] when nothing was there).
+---------------------*/
+function removeHiddenDishPages() {
+  const removed = [];
+  for (const k of hiddenDishes) {
+    const dir = path.join(ROOT, 'dishes', slugOf(k));
+    if (fs.existsSync(dir)) { fs.rmSync(dir, { recursive: true, force: true }); removed.push(slugOf(k)); }
+  }
+  return removed;
+}
 if (args.includes('--all')) keys = selectDishPageKeys();
+if (args.includes('--all') && hiddenDishes.length) {
+  const gone = removeHiddenDishPages();
+  console.log('hidden dishes (' + hiddenDishes.join(', ') + '): no page' + (gone.length ? ', removed dishes/' + gone.join(', dishes/') : ''));
+}
 const noFaq = keys.filter(k => !DISH_FAQ[k]);
 if (noFaq.length) console.warn('No DISH_FAQ question phrase for: ' + noFaq.join(', '));
 if (!keys.length) { console.error('Give catalog keys (e.g. pastitsio) or --all'); process.exit(1); }
+for (const k of keys) if (hiddenDishes.includes(k)) { console.error('Dish is hidden (hiddenDishes in matzourana_data.js): ' + k); process.exit(1); }
 for (const k of keys) if (!DISHES[k] || !DISHES[k].el) { console.error('Unknown dish key: ' + k); process.exit(1); }
 
 const today = new Date().toISOString().slice(0, 10);
