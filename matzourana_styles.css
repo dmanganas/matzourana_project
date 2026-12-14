@@ -3148,3 +3148,76 @@ header .xmas-decor .xmas-tree-tiers  img { height: 144px; }
         header .xmas-decor .xmas-tree-tiers  img { height: 242px; }
     }
 }
+
+/* ===== Cookie consent banner (MMB-57) ===== */
+#mz-cookie-banner {
+    display: none;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 99990;                 /* below the lightbox (99999), above page content */
+    padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    font-family: 'Open Sans', sans-serif;
+}
+#mz-cookie-banner.is-open { display: block; }
+#mz-cookie-banner .mz-cookie-box {
+    pointer-events: auto;
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #fffdf7;
+    color: #333;
+    border: 1px solid #e3dcc4;
+    border-top: 3px solid #f4c430;  /* gold line as on the footer */
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+    padding: 12px 18px;
+}
+#mz-cookie-banner .mz-cookie-text { flex: 1 1 auto; }
+#mz-cookie-banner p { margin: 0; text-align: left; }
+#mz-cookie-banner .mz-cookie-el { font-size: 0.92rem; line-height: 1.4; color: #2f3d2f; }
+#mz-cookie-banner .mz-cookie-en { font-size: 0.78rem; line-height: 1.35; color: #666; font-style: italic; margin-top: 3px; }
+#mz-cookie-banner .mz-cookie-policy { color: #4A5D4A; text-decoration: underline; white-space: nowrap; }
+#mz-cookie-banner .mz-cookie-actions { flex: 0 0 auto; display: flex; gap: 10px; }
+#mz-cookie-banner .mz-cookie-btn {   /* both buttons identical: equal prominence */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    padding: 9px 20px;
+    min-width: 150px;
+    color: #4A5D4A;
+    background: #fff;
+    border: 2px solid #4A5D4A;
+    border-radius: 25px;
+    cursor: pointer;
+}
+#mz-cookie-banner .mz-cookie-btn span { font-family: 'Open Sans', sans-serif; font-size: 0.78rem; }
+#mz-cookie-banner .mz-cookie-btn:hover,
+#mz-cookie-banner .mz-cookie-btn:focus-visible { background: #4A5D4A; color: #fff; }
+@media (max-width: 760px) {
+    #mz-cookie-banner { padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+    #mz-cookie-banner .mz-cookie-box { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; border-radius: 14px; }
+    #mz-cookie-banner .mz-cookie-el { font-size: 0.84rem; }
+    #mz-cookie-banner .mz-cookie-en { font-size: 0.72rem; }
+    #mz-cookie-banner .mz-cookie-actions { gap: 8px; }
+    #mz-cookie-banner .mz-cookie-btn { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 0.9rem; }
+}
+/* footer links */
+footer .footer-cookie-links { font-size: 0.72em; opacity: 0.85; margin: -6px 0 10px; }
+footer .footer-cookie-links a { color: #fff; text-decoration: underline; }
+/* Cookie policy section (contact page, #politiki-cookies) */
+.cookie-policy {
+    max-width: 860px;
+    margin: 30px auto 10px;
+    padding: 18px 22px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 16px;
+    color: #333;
+    scroll-margin-top: 380px;
+}
+.cookie-policy h2 { font-family: 'Montserrat', sans-serif; color: #4A5D4A; margin: 0 0 10px; font-size: 1.3rem; }
+.cookie-policy ul { margin: 0; padding-left: 1.2em; }
+.cookie-policy li { margin: 0 0 8px; line-height: 1.45; }
+.cookie-policy code { font-size: 0.9em; background: #eef2ea; padding: 0 4px; border-radius: 4px; }
+.cookie-policy .cookie-policy-en { color: #555; font-style: italic; font-size: 0.85em; line-height: 1.45; margin: 10px 0 0; }

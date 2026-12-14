@@ -41,6 +41,61 @@
     .en { color: #555; font-style: italic; }
     .privacy-note { font-size: 0.75rem; color: #777; text-align: center; margin: 2.2em 0 0; }
     .privacy-note .en { display: block; color: #888; }
+    .cookie-links a { color: #4A5D4A; }
+      /* ===== Cookie consent banner (MMB-57) ===== */
+      #mz-cookie-banner {
+          display: none;
+          position: fixed;
+          left: 0; right: 0; bottom: 0;
+          z-index: 99990;                 /* below the lightbox (99999), above page content */
+          padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px));
+          pointer-events: none;
+          font-family: 'Open Sans', sans-serif;
+      }
+      #mz-cookie-banner.is-open { display: block; }
+      #mz-cookie-banner .mz-cookie-box {
+          pointer-events: auto;
+          max-width: 980px;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          gap: 18px;
+          background: #fffdf7;
+          color: #333;
+          border: 1px solid #e3dcc4;
+          border-top: 3px solid #f4c430;  /* gold line as on the footer */
+          border-radius: 16px;
+          box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+          padding: 12px 18px;
+      }
+      #mz-cookie-banner .mz-cookie-text { flex: 1 1 auto; }
+      #mz-cookie-banner p { margin: 0; text-align: left; }
+      #mz-cookie-banner .mz-cookie-el { font-size: 0.92rem; line-height: 1.4; color: #2f3d2f; }
+      #mz-cookie-banner .mz-cookie-en { font-size: 0.78rem; line-height: 1.35; color: #666; font-style: italic; margin-top: 3px; }
+      #mz-cookie-banner .mz-cookie-policy { color: #4A5D4A; text-decoration: underline; white-space: nowrap; }
+      #mz-cookie-banner .mz-cookie-actions { flex: 0 0 auto; display: flex; gap: 10px; }
+      #mz-cookie-banner .mz-cookie-btn {   /* both buttons identical: equal prominence */
+          font-family: 'Montserrat', sans-serif;
+          font-size: 0.95rem;
+          padding: 9px 20px;
+          min-width: 150px;
+          color: #4A5D4A;
+          background: #fff;
+          border: 2px solid #4A5D4A;
+          border-radius: 25px;
+          cursor: pointer;
+      }
+      #mz-cookie-banner .mz-cookie-btn span { font-family: 'Open Sans', sans-serif; font-size: 0.78rem; }
+      #mz-cookie-banner .mz-cookie-btn:hover,
+      #mz-cookie-banner .mz-cookie-btn:focus-visible { background: #4A5D4A; color: #fff; }
+      @media (max-width: 760px) {
+          #mz-cookie-banner { padding: 0 8px calc(8px + env(safe-area-inset-bottom, 0px)); }
+          #mz-cookie-banner .mz-cookie-box { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 12px; border-radius: 14px; }
+          #mz-cookie-banner .mz-cookie-el { font-size: 0.84rem; }
+          #mz-cookie-banner .mz-cookie-en { font-size: 0.72rem; }
+          #mz-cookie-banner .mz-cookie-actions { gap: 8px; }
+          #mz-cookie-banner .mz-cookie-btn { flex: 1 1 0; min-width: 0; padding: 8px 6px; font-size: 0.9rem; }
+      }
     .info { background: #fffefd; border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.4em; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .info .info-text { flex: 1 1 260px; }
     .info .brand-img { flex: 0 1 300px; max-width: 100%; }
@@ -196,6 +251,7 @@
   ]
 }
   </script>
+  <script src="../../js/mz-consent.js?v=20261214b"></script>
 </head>
 <body>
   <header><a href="https://www.matzourana.gr/">Matzourana Eatery – Μαγειρείο Καλλιθέα</a></header>
@@ -396,6 +452,7 @@
         </div>
     </section>
     <p class="privacy-note">Μετράμε ανώνυμα τις επισκέψεις, χωρίς cookies και προσωπικά στοιχεία <span class="en" lang="en">/ We count visits anonymously, without cookies or personal data</span></p>
+    <p class="privacy-note cookie-links"><a href="#" data-cookie-settings>Ρυθμίσεις cookies</a> · <a href="../../matzourana_contact.html#politiki-cookies">Πολιτική cookies</a></p>
   </main>
   <script>
   (function (c) {
@@ -437,6 +494,6 @@
     if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   })({"db":"https://matzouranaeatery-ratings-default-rtdb.europe-west1.firebasedatabase.app","key":"bamies_fournou","min":10,"font":"https://fonts.googleapis.com/css2?family=Mynerve&display=swap&text=0123456789.%CF%80%CF%81%CE%BF%CE%B2%CE%BF%CE%BB%CE%AD%CF%82"});
   </script>
-  <script defer src="../../js/mz-analytics.js?v=20261214a"></script>
+  <script defer src="../../js/mz-analytics.js?v=20261214b"></script>
 </body>
 </html>
