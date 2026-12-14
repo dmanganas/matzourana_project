@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Matzourana · Στατιστικά επισκεπτών</title>
+<!--
+  admin/stats.html – anonymous visitor statistics of matzourana.gr (MMB-56).
+  Data: Firebase RTDB matzourana_analytics/s/<Athens day>/<visit id> written by js/mz-analytics.js
+  (create-only, no personal data). Readable only by the owner's account (database rules).
+  Sign-in: same Firebase email/password gate and owner UID as admin/index.html.
+  Local test mode (never on www.matzourana.gr): stats.html?test=emulator&db=http://127.0.0.1:9000&ns=<ns>
+  reads a local Firebase emulator and shows a TEST DATA banner.
+-->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="../matzourana_data.js?v=20261214a"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCQym9rOl6nX4kD_vs0dR3LyxsrD_aQfKA",
+    authDomain: "matzouranaeatery-ratings.firebaseapp.com",
+    databaseURL: "https://matzouranaeatery-ratings-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "matzouranaeatery-ratings",
+    storageBucket: "matzouranaeatery-ratings.firebasestorage.app",
+    messagingSenderId: "396072691292",
+    appId: "1:396072691292:web:39c93ba4db33ff5991e899"
+  };
+  if (typeof firebase !== "undefined" && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  window.ADMIN_OWNER_UID = "2zTPrE21d7SDBSJAXgxCXX0GtRI3";
+</script>
+<style>
+:root {
+  --bg: #f3f6f4; --card: #fff; --ink: #1c2a22; --muted: #6a7b71; --line: #e3eae5;
+  --green: #3c6b4c; --green-dark: #2b4d38; --green-soft: #e7f2ea;
+  --amber: #c17a16; --amber-soft: #fff5e8; --red: #b42318; --red-soft: #fdeceb;
+  --blue: #1f6feb; --shadow: 0 12px 32px rgba(28,42,34,.07); --radius: 16px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: var(--ink);
+  background: radial-gradient(circle at top left, #eaf5ee 0%, transparent 42%), linear-gradient(180deg, #f8fbf9 0%, var(--bg) 100%); }
+.topbar { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(255,255,255,.9);
+  border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--green), #6eaa7d);
+  color: #fff; font-weight: 800; display: grid; place-items: center; }
+.brand h1 { margin: 0; font-size: 1.05rem; } .brand p { margin: 0; color: var(--muted); font-size: .8rem; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button, .btn { border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 650; cursor: pointer; font: inherit; text-decoration: none; }
+.btn-secondary { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.btn-danger { background: var(--red-soft); color: var(--red); }
+.seg { display: inline-flex; background: var(--green-soft); border-radius: 12px; padding: 3px; }
+.seg button { background: transparent; color: var(--green); padding: 7px 12px; }
+.seg button.on { background: var(--green); color: #fff; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 40px; }
+.test-banner { display: none; background: repeating-linear-gradient(45deg, #fff5e8, #fff5e8 12px, #ffe9c7 12px, #ffe9c7 24px);
+  border: 2px dashed var(--amber); color: #7a4a06; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-weight: 700; text-align: center; }
+body.test-mode .test-banner { display: block; }
+.meta { color: var(--muted); font-size: .82rem; margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.kpi { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
+.kpi .lbl { color: var(--muted); font-size: .78rem; } .kpi .val { font-size: 1.55rem; font-weight: 800; margin-top: 2px; }
+.kpi .sub { color: var(--muted); font-size: .75rem; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.card h2 { font-size: .98rem; margin: 0 0 10px; } .card .hint { color: var(--muted); font-size: .75rem; margin: -6px 0 8px; }
+.card.wide { grid-column: 1 / -1; }
+.chart-box { position: relative; height: 240px; }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+th, td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: .76rem; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.bar { height: 6px; background: var(--green-soft); border-radius: 4px; margin-top: 3px; }
+.bar i { display: block; height: 100%; background: var(--green); border-radius: 4px; }
+.empty { color: var(--muted); font-size: .85rem; padding: 8px 0; }
+.err { display: none; background: var(--red-soft); color: var(--red); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+.optout { font-size: .8rem; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; } .topbar { padding: 10px 12px; } .wrap { padding: 12px 10px 32px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi .val { font-size: 1.3rem; }
+}
+/* sign-in gate (same look as admin/index.html) */
+body.admin-locked .topbar, body.admin-locked .wrap { display: none; }
+#admin-gate { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: linear-gradient(135deg, #eaf5ee, #f8fbf9); z-index: 100; padding: 16px; }
+#admin-gate .box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; width: 100%; max-width: 360px; box-shadow: var(--shadow); }
+#admin-gate h1 { margin: 0 0 6px; font-size: 1.2rem; } #admin-gate p { margin: 0 0 14px; color: var(--muted); font-size: .88rem; }
+#admin-gate input { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; font: inherit; }
+#admin-gate button { width: 100%; background: var(--green); color: #fff; } #admin-gate button:hover { background: var(--green-dark); }
+#admin-gate .err { display: none; } #admin-gate button[disabled] { opacity: .65; cursor: wait; }
+</style>
+</head>
+<body class="admin-locked">
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">M</div>
+    <div><h1>Στατιστικά επισκεπτών</h1><p>matzourana.gr · ανώνυμα, χωρίς cookies · ημέρες ώρας Ελλάδας</p></div>
+  </div>
+  <div class="actions">
+    <div class="seg" id="range-seg" role="tablist">
+      <button type="button" data-days="1">Σήμερα</button>
+      <button type="button" data-days="7" class="on">7 ημέρες</button>
+      <button type="button" data-days="30">30 ημέρες</button>
+    </div>
+    <button class="btn-secondary" type="button" onclick="loadStats(true)">Ανανέωση</button>
+    <a class="btn btn-secondary" href="index.html">← Admin</a>
+    <button class="btn-danger" type="button" onclick="statsSignOut()">Αποσύνδεση</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="test-banner" id="test-banner">ΔΟΚΙΜΑΣΤΙΚΑ ΔΕΔΟΜΕΝΑ · TEST DATA – τοπικός emulator, όχι πραγματικοί επισκέπτες</div>
+  <div class="err" id="load-err"></div>
+  <p class="meta" id="range-meta">—</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card wide"><h2>Επισκέψεις ανά ημέρα</h2><div class="chart-box"><canvas id="ch-visits"></canvas></div></div>
+    <div class="card wide"><h2>Κλικ τηλέφωνο · efood · Wolt ανά ημέρα</h2><div class="chart-box"><canvas id="ch-clicks"></canvas></div></div>
+    <div class="card"><h2>Από πού ήρθαν</h2><div class="chart-box"><canvas id="ch-ref"></canvas></div></div>
+    <div class="card"><h2>Συσκευή</h2><div class="chart-box"><canvas id="ch-dev"></canvas></div></div>
+    <div class="card"><h2>Κορυφαίες σελίδες</h2><p class="hint">Προβολές · επισκέψεις που την είδαν</p><div id="tbl-pages"></div></div>
+    <div class="card"><h2>Κορυφαία πιάτα (σελίδες πιάτων)</h2><p class="hint">Προβολές · επισκέψεις που το άνοιξαν</p><div id="tbl-dishes"></div></div>
+    <div class="card"><h2>Video</h2><p class="hint">Πατήματα play και χρόνος που έπαιξε πραγματικά (λεπτά:δευτ.)</p><div id="tbl-videos"></div>
+      <h2 style="margin-top:14px">YouTube Shorts</h2><p class="hint">Κλικ στα Shorts (ο χρόνος προβολής μετριέται μόνο στο YouTube)</p><div id="tbl-youtube"></div></div>
+    <div class="card"><h2>Πού πατάνε τηλέφωνο / efood / Wolt</h2><p class="hint">Σελίδα · σημείο της σελίδας</p><div id="tbl-places"></div></div>
+  </div>
+  <p class="optout"><label><input type="checkbox" id="optout"> Να μη μετράνε οι επισκέψεις από αυτή τη συσκευή (π.χ. το κινητό/PC του καταστήματος)</label></p>
+</div>
+
+<div id="admin-gate">
+  <form class="box" id="gate-form" autocomplete="on" novalidate>
+    <h1>Matzourana Admin</h1>
+    <p>Στατιστικά επισκεπτών · Σύνδεση ιδιοκτήτη</p>
+    <div class="err" id="gate-err" role="alert" aria-live="polite"></div>
+    <input id="gate-email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="gate-pass" type="password" placeholder="Κωδικός πρόσβασης" autocomplete="current-password" required>
+    <button type="submit" id="gate-btn">Είσοδος</button>
+  </form>
+</div>
+
+<script>
+/* ============================================================
+   Statistics: load, aggregate (pure), render.
+   ============================================================ */
+const STATS_PATH = "matzourana_analytics/s";
+const PAGE_LABELS = { home: "Αρχική", menu: "Μενού", gallery: "Γκαλερί", reviews: "Κριτικές", about: "Σχετικά", contact: "Επικοινωνία" };
+const REF_LABELS = { google: "Google", instagram: "Instagram", facebook: "Facebook", direct: "Απευθείας", internal: "Εσωτερικό", other: "Άλλο" };
+const DEV_LABELS = { mobile: "Κινητό", tablet: "Tablet", desktop: "Υπολογιστής" };
+const PLACE_LABELS = { footer: "κάτω μέρος", header: "πάνω μέρος", "call-btn": "κουμπί Κλήση", contact: "στοιχεία επικοινωνίας", home: "κεντρικό τμήμα", body: "κείμενο σελίδας" };
+let statsRange = 7;
+let statsCache = null;     // { loadedAt, data } for the last 30 days
+let statsCharts = {};
+
+/*-------------------
+Purpose: Tell whether the page runs on the real website.
+On Input: none (reads location.hostname).
+On Output: Boolean.
+---------------------*/
+function statsIsLive() {
+  return /(^|\.)matzourana\.gr$/.test(location.hostname);
+}
+
+/*-------------------
+Purpose: Local test mode settings (only off the live site): ?test=emulator&db=…&ns=….
+On Input: none (reads location.search).
+On Output: { db: String, ns: String } or null.
+---------------------*/
+function statsTestMode() {
+  if (statsIsLive()) return null;
+  const q = new URLSearchParams(location.search);
+  if (q.get("test") !== "emulator") return null;
+  const db = q.get("db") || "http://127.0.0.1:9000";
+  if (!/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(db)) return null;
+  return { db, ns: q.get("ns") || "" };
+}
+
+/*-------------------
+Purpose: Escape text for HTML.
+On Input: v - any value.
+On Output: String safe for innerHTML.
+---------------------*/
+function stEsc(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/*-------------------
+Purpose: Athens calendar day of a Date, shifted by a number of days.
+On Input: offset - Number of days (0 = today, -6 = six days ago).
+On Output: String 'YYYY-MM-DD'.
+---------------------*/
+function athensDayOffset(offset) {
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Athens" });
+  const d = new Date(today + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + offset);
+  return d.toISOString().slice(0, 10);
+}
+
+/*-------------------
+Purpose: List all days from..to (inclusive).
+On Input: from, to - 'YYYY-MM-DD'.
+On Output: String[] of days.
+---------------------*/
+function dayList(from, to) {
+  const out = [], d = new Date(from + "T12:00:00Z"), end = new Date(to + "T12:00:00Z");
+  while (d <= end && out.length < 400) { out.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+  return out;
+}
+
+/*-------------------
+Purpose: Readable name of a dish page slug from matzourana_data.js (menuCatalog / fixedMenuDishPages).
+On Input: slug - String, e.g. 'moschari-kokkinisto'.
+On Output: String dish name in Greek (the slug when unknown).
+---------------------*/
+function dishName(slug) {
+  const key = String(slug).replace(/-/g, "_");
+  const strip = t => String(t || "").split(/<br\s*\/?>/i)[0].replace(/<[^>]*>/g, "").trim();
+  try {
+    if (typeof menuCatalog !== "undefined" && menuCatalog[key]) return strip(menuCatalog[key].el);
+    if (typeof fixedMenuDishPages !== "undefined" && fixedMenuDishPages[key]) return strip(fixedMenuDishPages[key].pageEl || fixedMenuDishPages[key].row);
+  } catch (e) {}
+  return slug;
+}
+
+/*-------------------
+Purpose: Readable name of a page id written by js/mz-analytics.js.
+On Input: p - String page id ('home', 'menu', 'dish/feta', …).
+On Output: String.
+---------------------*/
+function pageLabel(p) {
+  if (/^dish\//.test(p)) return "Πιάτο: " + dishName(p.slice(5));
+  return PAGE_LABELS[p] || p;
+}
+
+/*-------------------
+Purpose: Turn the raw visits of a day range into all the numbers the page shows
+         (pure: no DOM, no Firebase).
+On Input: data - Object { day: { visitId: { m: {ref, dev, land}, e: { k0001: {t, p, x, c, n} } } } };
+          days - String[] of the days to include (in order).
+On Output: { days, perDay: { day: {visits, views, tel, efood, wolt} }, visits, views, clicks:{tel,efood,wolt},
+           clickVisits, clickVisitsBy:{tel,efood,wolt}, pages:[{p,views,visits}], dishes:[…],
+           videos:[{x, plays, secs, autoSecs}], youtube:[{x, n}], youtubeClicks, instagramClicks,
+           ref:{}, dev:{}, places:[{type,p,x,n}] }.
+---------------------*/
+function aggregateStats(data, days) {
+  const r = { days, perDay: {}, visits: 0, views: 0, clicks: { tel: 0, efood: 0, wolt: 0 }, clickVisits: 0,
+              clickVisitsBy: { tel: 0, efood: 0, wolt: 0 }, ref: {}, dev: {}, videoPlays: 0, videoSecs: 0,
+              youtubeClicks: 0, instagramClicks: 0 };
+  const pages = {}, vids = {}, places = {}, yt = {};
+  days.forEach(day => {
+    const pd = r.perDay[day] = { visits: 0, views: 0, tel: 0, efood: 0, wolt: 0 };
+    const visits = (data && data[day]) || {};
+    Object.keys(visits).forEach(id => {
+      const v = visits[id] || {}, evs = v.e ? Object.values(v.e) : [];
+      if (!evs.length && !v.m) return;
+      pd.visits++; r.visits++;
+      const m = v.m || {};
+      r.ref[m.ref || "other"] = (r.ref[m.ref || "other"] || 0) + 1;
+      r.dev[m.dev || "desktop"] = (r.dev[m.dev || "desktop"] || 0) + 1;
+      const seenPages = new Set(), clicked = new Set();
+      evs.forEach(e => {
+        if (!e || !e.t) return;
+        if (e.t === "page") {
+          pd.views++; r.views++;
+          const pg = pages[e.p] || (pages[e.p] = { p: e.p, views: 0, visits: 0 });
+          pg.views++;
+          if (!seenPages.has(e.p)) { seenPages.add(e.p); pg.visits++; }
+        } else if (e.t === "tel" || e.t === "efood" || e.t === "wolt") {
+          pd[e.t]++; r.clicks[e.t]++; clicked.add(e.t);
+          const k = e.t + "|" + e.p + "|" + (e.x || "");
+          (places[k] || (places[k] = { type: e.t, p: e.p, x: e.x || "", n: 0 })).n++;
+        } else if (e.t === "youtube") {
+          r.youtubeClicks++; yt[e.x] = (yt[e.x] || 0) + 1;
+        } else if (e.t === "instagram") {
+          r.instagramClicks++;
+        } else if (e.t === "video_play") {
+          const vd = vids[e.x] || (vids[e.x] = { x: e.x, plays: 0, secs: 0, autoSecs: 0 });
+          vd.plays++; r.videoPlays++;
+        } else if (e.t === "video_time") {
+          const vd = vids[e.x] || (vids[e.x] = { x: e.x, plays: 0, secs: 0, autoSecs: 0 });
+          const n = Number(e.n) || 0;
+          if (e.c === "reviews-auto") vd.autoSecs += n; else { vd.secs += n; r.videoSecs += n; }
+        }
+      });
+      if (clicked.size) r.clickVisits++;
+      clicked.forEach(t => r.clickVisitsBy[t]++);
+    });
+  });
+  const all = Object.values(pages).sort((a, b) => b.views - a.views);
+  r.pages = all.filter(x => !/^dish\//.test(x.p));
+  const dishTotal = all.filter(x => /^dish\//.test(x.p)).reduce((s, x) => s + x.views, 0);
+  if (dishTotal) r.pages.push({ p: "dish/*", views: dishTotal, visits: null });
+  r.pages.sort((a, b) => b.views - a.views);
+  r.dishes = all.filter(x => /^dish\//.test(x.p));
+  r.videos = Object.values(vids).sort((a, b) => (b.plays - a.plays) || (b.secs - a.secs));
+  r.places = Object.values(places).sort((a, b) => b.n - a.n);
+  r.youtube = Object.keys(yt).map(x => ({ x, n: yt[x] })).sort((a, b) => b.n - a.n);
+  return r;
+}
+
+/*-------------------
+Purpose: Read the visits of the last 30 Athens days (cached; one request).
+On Input: force - Boolean, ignore the cache.
+On Output: Promise<Object> raw data { day: { visitId: … } }.
+---------------------*/
+async function fetchStatsData(force) {
+  if (statsCache && !force && Date.now() - statsCache.loadedAt < 5 * 60 * 1000) return statsCache.data;
+  const from = athensDayOffset(-29), to = athensDayOffset(0);
+  let data;
+  const test = statsTestMode();
+  if (test) {
+    const q = "?orderBy=" + encodeURIComponent('"$key"') + "&startAt=" + encodeURIComponent('"' + from + '"') +
+              "&endAt=" + encodeURIComponent('"' + to + '"') + (test.ns ? "&ns=" + encodeURIComponent(test.ns) : "");
+    // Emulator only: "Bearer owner" is the emulator's admin token (never valid on Firebase).
+    const res = await fetch(test.db + "/" + STATS_PATH + ".json" + q, { headers: { Authorization: "Bearer owner" } });
+    if (!res.ok) throw new Error("emulator " + res.status);
+    data = await res.json();
+  } else {
+    const snap = await firebase.database().ref(STATS_PATH).orderByKey().startAt(from).endAt(to).once("value");
+    data = snap.val();
+  }
+  statsCache = { loadedAt: Date.now(), data: data || {} };
+  return statsCache.data;
+}
+
+/*-------------------
+Purpose: Seconds as m:ss (or h:mm:ss).
+On Input: s - Number of seconds.
+On Output: String.
+---------------------*/
+function fmtSecs(s) {
+  s = Math.round(Number(s) || 0);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = String(s % 60).padStart(2, "0");
+  return h ? h + ":" + String(m).padStart(2, "0") + ":" + ss : m + ":" + ss;
+}
+
+/*-------------------
+Purpose: Percentage text.
+On Input: a, b - Numbers (a of b).
+On Output: String like '12%' or '—'.
+---------------------*/
+function pct(a, b) {
+  return b ? Math.round((a / b) * 100) + "%" : "—";
+}
+
+/*-------------------
+Purpose: A small HTML table with an optional bar for the first number column.
+On Input: head - String[] column titles; rows - Array of String[] cells (already escaped);
+          bars - Number[] (0..1) per row or null; numCols - Set of column indexes aligned right.
+On Output: String HTML ('no data' note when there are no rows).
+---------------------*/
+function tableHtml(head, rows, bars, numCols) {
+  if (!rows.length) return '<div class="empty">Δεν υπάρχουν ακόμη δεδομένα για αυτό το διάστημα.</div>';
+  return "<table><thead><tr>" + head.map((h, i) => `<th class="${numCols.has(i) ? "num" : ""}">${h}</th>`).join("") + "</tr></thead><tbody>" +
+    rows.map((r, ri) => "<tr>" + r.map((c, i) => `<td class="${numCols.has(i) ? "num" : ""}">${c}${i === 0 && bars ? `<div class="bar"><i style="width:${Math.round(bars[ri] * 100)}%"></i></div>` : ""}</td>`).join("") + "</tr>").join("") +
+    "</tbody></table>";
+}
+
+/*-------------------
+Purpose: Create or replace one Chart.js chart.
+On Input: id - canvas id; cfg - Chart.js config.
+On Output: none. Side effects: statsCharts[id].
+---------------------*/
+function drawChart(id, cfg) {
+  if (typeof Chart === "undefined") return;
+  if (statsCharts[id]) statsCharts[id].destroy();
+  cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } } }, cfg.options || {});
+  statsCharts[id] = new Chart(document.getElementById(id), cfg);
+}
+
+/*-------------------
+Purpose: Draw everything for the chosen range.
+On Input: r - aggregateStats() result.
+On Output: none. Side effects: fills KPI cards, charts and tables.
+---------------------*/
+function renderStats(r) {
+  const d0 = r.days[0], d1 = r.days[r.days.length - 1];
+  document.getElementById("range-meta").textContent = (d0 === d1 ? d0 : d0 + " → " + d1) +
+    " · ημέρες ώρας Ελλάδας · ενημέρωση " + new Date().toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit" });
+  const clicks = r.clicks.tel + r.clicks.efood + r.clicks.wolt;
+  const k = [
+    ["Επισκέψεις", r.visits, ""],
+    ["Προβολές σελίδων", r.views, r.visits ? (r.views / r.visits).toFixed(1) + " σελίδες / επίσκεψη" : ""],
+    ["Κλικ τηλέφωνο", r.clicks.tel, pct(r.clickVisitsBy.tel, r.visits) + " των επισκέψεων"],
+    ["Κλικ efood", r.clicks.efood, pct(r.clickVisitsBy.efood, r.visits) + " των επισκέψεων"],
+    ["Κλικ Wolt", r.clicks.wolt, pct(r.clickVisitsBy.wolt, r.visits) + " των επισκέψεων"],
+    ["Επισκέψεις με παραγγελία-κλικ", pct(r.clickVisits, r.visits), r.clickVisits + " επισκέψεις · " + clicks + " κλικ συνολικά"],
+    ["Video play", r.videoPlays, fmtSecs(r.videoSecs) + " χρόνος προβολής"],
+    ["YouTube Shorts κλικ", r.youtubeClicks, "Instagram κλικ: " + r.instagramClicks]
+  ];
+  document.getElementById("kpis").innerHTML = k.map(x =>
+    `<div class="kpi"><div class="lbl">${stEsc(x[0])}</div><div class="val">${stEsc(x[1])}</div><div class="sub">${stEsc(x[2])}</div></div>`).join("");
+
+  const labels = r.days.map(d => d.slice(8, 10) + "/" + d.slice(5, 7));
+  drawChart("ch-visits", { type: "bar", data: { labels, datasets: [
+    { label: "Επισκέψεις", data: r.days.map(d => r.perDay[d].visits), backgroundColor: "#3c6b4c" },
+    { label: "Προβολές σελίδων", data: r.days.map(d => r.perDay[d].views), backgroundColor: "#a9cdb4" }] },
+    options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } });
+  drawChart("ch-clicks", { type: "bar", data: { labels, datasets: [
+    { label: "Τηλέφωνο", data: r.days.map(d => r.perDay[d].tel), backgroundColor: "#3c6b4c" },
+    { label: "efood", data: r.days.map(d => r.perDay[d].efood), backgroundColor: "#e2353a" },
+    { label: "Wolt", data: r.days.map(d => r.perDay[d].wolt), backgroundColor: "#00a6d6" }] },
+    options: { scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } } });
+  /*-------------------
+  Purpose: Draw one doughnut chart of a split (referrer or device), shares of all visits.
+  On Input: id - canvas id; obj - { key: count }; names - { key: label }; colors - { key: colour }.
+  On Output: none.
+  ---------------------*/
+  function pie(id, obj, names, colors) {
+    const keys = Object.keys(obj).sort((a, b) => obj[b] - obj[a]);
+    drawChart(id, { type: "doughnut", data: { labels: keys.map(x => (names[x] || x) + " " + pct(obj[x], r.visits)),
+      datasets: [{ data: keys.map(x => obj[x]), backgroundColor: keys.map(x => colors[x] || "#9aa8a0") }] },
+      options: { plugins: { legend: { position: "right", labels: { boxWidth: 12 } } } } });
+  }
+  pie("ch-ref", r.ref, REF_LABELS, { google: "#4285f4", instagram: "#c13584", facebook: "#1877f2", direct: "#3c6b4c", internal: "#a9cdb4", other: "#c17a16" });
+  pie("ch-dev", r.dev, DEV_LABELS, { mobile: "#3c6b4c", tablet: "#c17a16", desktop: "#1f6feb" });
+
+  const maxP = Math.max(1, ...r.pages.map(x => x.views));
+  document.getElementById("tbl-pages").innerHTML = tableHtml(["Σελίδα", "Προβολές", "Επισκέψεις"],
+    r.pages.slice(0, 12).map(x => [stEsc(x.p === "dish/*" ? "Σελίδες πιάτων (όλες)" : pageLabel(x.p)), String(x.views), x.visits == null ? "—" : String(x.visits)]),
+    r.pages.slice(0, 12).map(x => x.views / maxP), new Set([1, 2]));
+  const maxD = Math.max(1, ...r.dishes.map(x => x.views));
+  document.getElementById("tbl-dishes").innerHTML = tableHtml(["Πιάτο", "Προβολές", "Επισκέψεις"],
+    r.dishes.slice(0, 15).map(x => [stEsc(dishName(x.p.slice(5))), String(x.views), String(x.visits)]),
+    r.dishes.slice(0, 15).map(x => x.views / maxD), new Set([1, 2]));
+  document.getElementById("tbl-videos").innerHTML = tableHtml(["Video", "Play", "Χρόνος", "Μ.Ο./play", "Αυτόματα (κριτικές)"],
+    r.videos.slice(0, 15).map(x => [stEsc(String(x.x).replace(/\.mp4$/, "")), String(x.plays), fmtSecs(x.secs),
+      x.plays ? fmtSecs(x.secs / x.plays) : "—", x.autoSecs ? fmtSecs(x.autoSecs) : "—"]), null, new Set([1, 2, 3, 4]));
+  document.getElementById("tbl-youtube").innerHTML = tableHtml(["YouTube Short", "Κλικ"],
+    r.youtube.slice(0, 12).map(x => [`<a href="https://youtube.com/shorts/${encodeURIComponent(x.x)}" target="_blank" rel="noopener">${stEsc(x.x)}</a>`, String(x.n)]),
+    null, new Set([1]));
+  const tName = { tel: "Τηλέφωνο", efood: "efood", wolt: "Wolt" };
+  document.getElementById("tbl-places").innerHTML = tableHtml(["Κλικ", "Σελίδα", "Σημείο", "Φορές"],
+    r.places.slice(0, 15).map(x => [tName[x.type], stEsc(pageLabel(x.p)), stEsc(PLACE_LABELS[x.x] || x.x), String(x.n)]), null, new Set([3]));
+}
+
+/*-------------------
+Purpose: Load (cached) data and render the selected range.
+On Input: force - Boolean, reload from the database.
+On Output: Promise<void>. Errors are shown in the red line.
+---------------------*/
+async function loadStats(force) {
+  const err = document.getElementById("load-err");
+  err.style.display = "none";
+  try {
+    const data = await fetchStatsData(force);
+    const days = dayList(athensDayOffset(-(statsRange - 1)), athensDayOffset(0));
+    renderStats(aggregateStats(data, days));
+  } catch (e) {
+    err.textContent = "Δεν φορτώθηκαν τα στατιστικά: " + (e && e.message || e);
+    err.style.display = "block";
+  }
+}
+
+/*-------------------
+Purpose: Switch the range (Σήμερα / 7 / 30 ημέρες) and redraw from the cache.
+On Input: days - Number 1, 7 or 30.
+On Output: none.
+---------------------*/
+function setRange(days) {
+  statsRange = days;
+  document.querySelectorAll("#range-seg button").forEach(b => b.classList.toggle("on", Number(b.dataset.days) === days));
+  loadStats(false);
+}
+
+/*-------------------
+Purpose: The "do not count this device" checkbox (localStorage mz_analytics_off, read by
+         js/mz-analytics.js on the same site).
+On Input: none.
+On Output: none. Side effects: binds the checkbox.
+---------------------*/
+function initOptOut() {
+  const box = document.getElementById("optout");
+  try { box.checked = localStorage.getItem("mz_analytics_off") === "1"; } catch (e) {}
+  box.addEventListener("change", () => {
+    try { box.checked ? localStorage.setItem("mz_analytics_off", "1") : localStorage.removeItem("mz_analytics_off"); } catch (e) {}
+  });
+}
+
+/*-------------------
+Purpose: Sign out and reload (no numbers stay on screen).
+On Input: none.
+On Output: Promise<void>.
+---------------------*/
+function statsSignOut() {
+  if (statsTestMode() || typeof firebase === "undefined") { location.reload(); return Promise.resolve(); }
+  return firebase.auth().signOut().finally(() => location.reload());
+}
+
+document.querySelectorAll("#range-seg button").forEach(b => b.addEventListener("click", () => setRange(Number(b.dataset.days))));
+initOptOut();
+</script>
+
+<script>
+/* ===== SIGN-IN GATE (same pattern as admin/index.html: Firebase email/password, owner UID only,
+   session persistence for this tab) ===== */
+(function () {
+  const gate = document.getElementById("admin-gate"), form = document.getElementById("gate-form");
+  const email = document.getElementById("gate-email"), pass = document.getElementById("gate-pass");
+  const err = document.getElementById("gate-err"), btn = document.getElementById("gate-btn");
+  let unlocked = false;
+
+  /*-------------------
+  Purpose: Turn a Firebase Auth error into a short message.
+  On Input: e - Error with e.code.
+  On Output: String.
+  ---------------------*/
+  function authErrorText(e) {
+    const code = (e && e.code) || "";
+    if (/invalid-credential|invalid-login-credentials|wrong-password|user-not-found/.test(code)) return "Λάθος email ή κωδικός";
+    if (code === "auth/too-many-requests") return "Πολλές προσπάθειες. Δοκιμάστε ξανά σε λίγο";
+    if (code === "auth/network-request-failed") return "Δεν υπάρχει σύνδεση στο internet";
+    if (code === "not-owner") return "Αυτός ο λογαριασμός δεν έχει πρόσβαση";
+    return "Η σύνδεση απέτυχε";
+  }
+
+  /*-------------------
+  Purpose: Show or hide the gate error line.
+  On Input: text - String ('' hides it).
+  On Output: none.
+  ---------------------*/
+  function showError(text) { err.textContent = text || ""; err.style.display = text ? "block" : "none"; }
+
+  /*-------------------
+  Purpose: Show the sign-in screen.
+  On Input: none.
+  On Output: none.
+  ---------------------*/
+  function lock() { document.body.classList.add("admin-locked"); gate.style.display = "flex"; }
+
+  /*-------------------
+  Purpose: Open the statistics for the owner and load them once.
+  On Input: none.
+  On Output: none.
+  ---------------------*/
+  function unlock() {
+    document.body.classList.remove("admin-locked");
+    gate.style.display = "none"; pass.value = ""; showError("");
+    if (!unlocked) { unlocked = true; loadStats(false); }
+  }
+
+  /*-------------------
+  Purpose: Sign in with the typed email and password.
+  On Input: ev - submit Event.
+  On Output: none (onAuthStateChanged continues).
+  ---------------------*/
+  function tryLogin(ev) {
+    ev.preventDefault(); showError(""); btn.disabled = true;
+    firebase.auth().signInWithEmailAndPassword(email.value.trim(), pass.value)
+      .catch(e => { showError(authErrorText(e)); pass.value = ""; })
+      .finally(() => { btn.disabled = false; });
+  }
+
+  /*-------------------
+  Purpose: Only the owner's account opens the page; others are signed out.
+  On Input: user - firebase.User or null.
+  On Output: none.
+  ---------------------*/
+  function onAuthChanged(user) {
+    if (user && user.uid === window.ADMIN_OWNER_UID) { unlock(); return; }
+    if (user) { showError(authErrorText({ code: "not-owner" })); firebase.auth().signOut(); }
+    lock();
+  }
+
+  if (statsTestMode()) {             // local emulator test: no sign-in, TEST DATA banner
+    document.body.classList.add("test-mode");
+    unlock();
+    return;
+  }
+  form.addEventListener("submit", tryLogin);
+  lock();
+  if (typeof firebase === "undefined") { showError("Δεν φορτώθηκε το Firebase"); return; }
+  firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION)
+    .catch(() => {})
+    .finally(() => firebase.auth().onAuthStateChanged(onAuthChanged));
+})();
+</script>
+</body>
+</html>

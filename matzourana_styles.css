@@ -1022,6 +1022,12 @@ footer {
 footer p {
     font-size: 1em;
 }
+/* Anonymous-statistics note (MMB-56): small and unobtrusive */
+footer p.footer-privacy {
+    font-size: 0.72em;
+    opacity: 0.75;
+    margin: 2px 0 10px;
+}
 /* Matzourana girl-with-logo picture, shown in the footer of every page */
 footer .footer-brand {
     display: block;

@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261213c'; // bust caches when assets/titles change
+const ASSET_V = '20261214a'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -746,7 +746,8 @@ On Input: key - String catalog key; allKeys - String[] of keys being generated (
 On Output: String, the full HTML document. Dishes without a photo get no dish <img>
           (og:image / JSON-LD image fall back to the site OG image). Fixed-menu dishes (grill,
           salads, dips, potatoes) never say "when it is on the daily menu"; their note and button point
-          to their own menu table.
+          to their own menu table. Every page loads ../../js/mz-analytics.js (anonymous visit
+          statistics: page view as dish/<slug>, tel: taps).
 ---------------------*/
 // Explicit culinary classification, not inferred from vegetarian category.
 const LADERA_PAGES = new Set(['briam', 'fasolakia', 'melitzanes_imam', 'arakas_lemonatos', 'gemista', 'gemista_superfoods', 'giantes', 'spanakorizo']);
@@ -880,6 +881,8 @@ function page(key, allKeys) {
     .views-note .vn-num.vn-long { font-size: 22px; }
     @media (max-width: 600px) { .views-note { width: 156px; } .views-note .vn-num { font-size: 27px; } .views-note .vn-word { font-size: 14px; } .views-note .vn-num.vn-long { font-size: 20px; } }
     .en { color: #555; font-style: italic; }
+    .privacy-note { font-size: 0.75rem; color: #777; text-align: center; margin: 2.2em 0 0; }
+    .privacy-note .en { display: block; color: #888; }
     .info { background: #fffefd; border-radius: 12px; padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-top: 1.4em; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
     .info .info-text { flex: 1 1 260px; }
     .info .brand-img { flex: 0 1 300px; max-width: 100%; }
@@ -985,8 +988,10 @@ ${DISH_PRESS[key] ? `
       </div>
     </section>
     ${others ? `<section class="related" aria-labelledby="related-title"><h2 id="related-title">Άλλα πιάτα της Ματζουράνας <span class="en" lang="en">/ More dishes</span></h2>\n        ${others}\n    </section>` : ''}
+    <p class="privacy-note">Μετράμε ανώνυμα τις επισκέψεις, χωρίς cookies και προσωπικά στοιχεία <span class="en" lang="en">/ We count visits anonymously, without cookies or personal data</span></p>
   </main>
   ${viewsScript(key)}
+  <script defer src="../../js/mz-analytics.js?v=${ASSET_V}"></script>
 </body>
 </html>
 `;
