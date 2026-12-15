@@ -1066,6 +1066,8 @@ On Output: none.
 Side effects: changes the <source> of .logo-video only when it differs from the
           current file (no reload otherwise); then drops the autumn poster and starts the
           new video through playLogoVideoWhenReady (after page load, not for reduced motion).
+          If the theme lists logoPosters (same order as logoVideos), the poster of the chosen
+          video is set; otherwise the poster is removed as before.
           Replaces the old #logoVideo code that threw a TypeError on every visit.
           Also calls applySeasonalDecor() first, so the falling header decor follows the
           season even when the logo video is missing or reduced motion is on.
@@ -1083,13 +1085,48 @@ function applySeasonalTheme() {
         .sort((a, b) => (b.t.priority - a.t.priority) || ((a.r.to - a.r.from) - (b.r.to - b.r.from)));
     if (!live.length) return;
     const theme = live[0].t;
-    const file = theme.rotateByWeekday ? theme.logoVideos[today.getDay() % theme.logoVideos.length] : theme.logoVideos[0];
+    const index = theme.rotateByWeekday ? today.getDay() % theme.logoVideos.length : 0;
+    const file = theme.logoVideos[index];
     if (source.getAttribute('src') !== file) {
         source.setAttribute('src', file);
-        video.removeAttribute('poster');
+        // A theme may give a still poster per video (theme_xmas: first frame of each xmas video),
+        // shown before the video starts and kept for visitors who ask for reduced motion.
+        const poster = theme.logoPosters && theme.logoPosters[index];
+        if (poster) video.setAttribute('poster', poster);
+        else video.removeAttribute('poster');
         video.load();
         playLogoVideoWhenReady(video);
     }
+}
+
+/*-------------------
+Purpose: Find the logo theme that is live today (the same choice as applySeasonalTheme).
+On Input: none. Data: seasonalThemes (matzourana_messages.js); date getAthensToday().
+On Output: Object|null - the winning seasonalThemes entry, or null when none is live.
+Used by: isXmasDecorLive().
+---------------------*/
+function getLiveLogoTheme() {
+    if (typeof seasonalThemes === 'undefined') return null;
+    const today = getAthensToday();
+    const live = seasonalThemes
+        .map(t => ({ t, r: getLiveWindow(t, today) }))
+        .filter(x => x.r && x.t.logoVideos && x.t.logoVideos.length)
+        .sort((a, b) => (b.t.priority - a.t.priority) || ((a.r.to - a.r.from) - (b.r.to - b.r.from)));
+    return live.length ? live[0].t : null;
+}
+
+/*-------------------
+Purpose: Say whether the Christmas page decor (body.mz-xmas: garland, greeting, gentle
+         greeting, title touches; the existing winter snow stays) should be on. It is on exactly when the xmas logo
+         theme is the live header theme, so theme_xmas in matzourana_messages.js
+         (enabled / dates) is the single switch for videos and decor.
+On Input: none.
+On Output: Boolean - true when the live logo theme is theme_xmas.
+Used by: applySeasonalDecor(); js/mz-xmas.js on the dish pages (its own copy).
+---------------------*/
+function isXmasDecorLive() {
+    const theme = getLiveLogoTheme();
+    return !!theme && theme.id === 'theme_xmas';
 }
 
 /*-------------------
@@ -1101,12 +1138,15 @@ On Output: none.
 Side effects: sets document.body dataset.season to 'winter' or 'autumn'. The
           falling motion itself stays in CSS and is turned off when the visitor
           asks for reduced motion.
+          Also adds / removes the class mz-xmas on <body> (Christmas decor, see
+          isXmasDecorLive), so the decor follows the same switch as the xmas videos.
 Used by: applySeasonalTheme().
 ---------------------*/
 function applySeasonalDecor() {
     if (!document.body) return;
     const month = getAthensToday().getMonth() + 1;
     document.body.dataset.season = (month === 12 || month === 1 || month === 2) ? 'winter' : 'autumn';
+    document.body.classList.toggle('mz-xmas', isXmasDecorLive());
 }
 
 // ===== HOME =====

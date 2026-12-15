@@ -69,3 +69,26 @@ We offer **food delivery in Kallithea** and nearby areas. Enjoy traditional Gree
 - `sitemap.xml` lists the 6 pages and the dish pages; `tools/generate-dish-pages.js
   --sitemap` only prints dish entries to paste, it does not rewrite the file.
 
+
+### SEASON-SWITCH: Christmas 2026 (xmas header videos + Christmas decor)
+
+Since 15/12/2026 the header plays the seven Christmas videos
+(`MatzouranaImages/matzourana-xmas-movie-logo.mp4`, `…logo2.mp4` … `…logo7.mp4`),
+one per weekday (Sunday = first file), each with its own poster
+(`…-poster.webp`). The six main pages and the dish pages also show the
+Christmas decor: cream garland with gold lights under the green header, a small
+«Καλά Χριστούγεννα» line with a pencil-sketch tree, thin gold lines under the
+titles. All of it only applies while `<body>` has the class `mz-xmas`.
+
+To switch it off after the season (after 06/01):
+
+1. Six main pages + header videos: in `matzourana_messages.js`, set
+   `theme_xmas` to `enabled: false` (next December set `from: '12-20'` or the
+   wanted start date again). The December winter videos come back until 31/12.
+2. Dish pages: in `js/mz-xmas.js`, set `MZ_XMAS.enabled = false` (keep
+   `from` / `to` the same as `theme_xmas`). Then run
+   `node tools/generate-dish-pages.js --all` only if the generator changed.
+3. Bump the `?v=` cache number as usual.
+
+Preview another date with `?testDate=YYYY-MM-DD`. The pencil-sketch trees
+beside the header video and the winter snow are older, separate decorations.

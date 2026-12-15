@@ -224,7 +224,15 @@ const seasonalThemes = [
                    'MatzouranaImages/matzourana-summer_2026-movie-logo4.mp4', 'MatzouranaImages/matzourana-summer_2026-movie-logo8.mp4',
                    'MatzouranaImages/matzourana-summer_2026-movie-logo9.mp4', 'MatzouranaImages/matzourana-summer_2026-movie-logo10.mp4',
                    'MatzouranaImages/matzourana-summer_2026-movie-logo11.mp4'] },
-    { id: 'theme_xmas', enabled: false, priority: 60, rule: { type: 'fixed', from: '12-20', to: '01-06' }, rotateByWeekday: true,
+    // XMAS 2026 (15/12, Dimitris): switched on now. The dates start on 12-15 so the xmas videos play from today;
+    // theme_xmas is also the single switch for the Christmas page decor (body.mz-xmas, see applySeasonalDecor in
+    // matzourana_tools.js). Posters: first frame of each video (reduced motion / before the video starts).
+    // Switch off after the season: enabled: false (and put back from: '12-20' for next year).
+    { id: 'theme_xmas', enabled: true, priority: 60, rule: { type: 'fixed', from: '12-15', to: '01-06' }, rotateByWeekday: true,
+      logoPosters: ['MatzouranaImages/matzourana-xmas-movie-logo-poster.webp', 'MatzouranaImages/matzourana-xmas-movie-logo2-poster.webp',
+                   'MatzouranaImages/matzourana-xmas-movie-logo3-poster.webp', 'MatzouranaImages/matzourana-xmas-movie-logo4-poster.webp',
+                   'MatzouranaImages/matzourana-xmas-movie-logo5-poster.webp', 'MatzouranaImages/matzourana-xmas-movie-logo6-poster.webp',
+                   'MatzouranaImages/matzourana-xmas-movie-logo7-poster.webp'],
       logoVideos: ['MatzouranaImages/matzourana-xmas-movie-logo.mp4', 'MatzouranaImages/matzourana-xmas-movie-logo2.mp4',
                    'MatzouranaImages/matzourana-xmas-movie-logo3.mp4', 'MatzouranaImages/matzourana-xmas-movie-logo4.mp4',
                    'MatzouranaImages/matzourana-xmas-movie-logo5.mp4', 'MatzouranaImages/matzourana-xmas-movie-logo6.mp4',

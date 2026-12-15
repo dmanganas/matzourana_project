@@ -3221,3 +3221,112 @@ footer .footer-cookie-links a { color: #fff; text-decoration: underline; }
 .cookie-policy li { margin: 0 0 8px; line-height: 1.45; }
 .cookie-policy code { font-size: 0.9em; background: #eef2ea; padding: 0 4px; border-radius: 4px; }
 .cookie-policy .cookie-policy-en { color: #555; font-style: italic; font-size: 0.85em; line-height: 1.45; margin: 10px 0 0; }
+
+/* ===== XMAS 2026: Christmas atmosphere on the six main pages (15/12/2026) =====
+   SEASON-SWITCH
+   -------------
+   Everything in this block only applies while <body> has the class mz-xmas.
+   mz-xmas is added by applySeasonalDecor() (matzourana_tools.js) exactly when
+   theme_xmas is the live header logo theme. So ONE switch controls the xmas
+   header videos and all the Christmas decor on these pages:
+       matzourana_messages.js → seasonalThemes → theme_xmas
+         enabled: false        → xmas videos off (December winter videos return) and decor off
+         rule from / to        → season dates (now 12-15 → 01-06, Athens calendar)
+   Dish pages (dishes/<slug>/) do not load that file: their switch is
+   MZ_XMAS in js/mz-xmas.js (keep enabled / from / to the same as theme_xmas).
+   Preview another date: add ?testDate=YYYY-MM-DD to the URL.
+   The pencil-sketch trees beside the video (.xmas-decor) and the winter snow
+   (body[data-season="winter"]) are older, separate decorations; see their blocks.
+
+   Decor in this block:
+   - cream pencil-sketch garland with small gold lights along the bottom edge of
+     the green header (inline SVG, no extra download);
+   - small «Καλά Χριστούγεννα» / "Merry Christmas" line in Mynerve (the site's
+     handwritten font; Great Vibes has almost no Greek letters) with the pencil-sketch tree Logos/xmas/xmas-tree-tiers-art.webp,
+     under the seasonal greeting, following EL/EN (html[lang]);
+   - thin gold underline under the page titles and the menu table headings;
+   The gentle snowfall is the existing winter snow (#leaves), not a new layer.
+   All decor is static (no animation), pointer-events none where overlaid, and
+   does not change text contrast. */
+body.mz-xmas header {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='24'%20viewBox='0%200%20180%2024'%3E%3Cdefs%3E%3Cg%20id='s'%20fill='none'%20stroke='%23EFE4C6'%20stroke-width='1.1'%20stroke-linecap='round'%20opacity='.92'%3E%3Cpath%20d='M0%202%20C45%2020%20135%2020%20180%202'/%3E%3Cpath%20d='M0%204.5%20C45%2022.5%20135%2022.5%20180%204.5'%20stroke-width='.6'%20opacity='.55'/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href='%23s'/%3E%3Cg%20stroke='%23DCCBA4'%20stroke-width='1'%20stroke-linecap='round'%20opacity='.85'%3E%3Cpath%20d='M30%2011.4%20l-3.2%204.2%20M30%2011.4%20l3.2%204.2%20M60%2014.6%20l-3.4%204.4%20M60%2014.6%20l3.4%204.4%20M120%2014.6%20l-3.4%204.4%20M120%2014.6%20l3.4%204.4%20M150%2011.4%20l-3.2%204.2%20M150%2011.4%20l3.2%204.2'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='2.5'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='2.7'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='2.5'/%3E%3C/g%3E%3Cg%20fill='%23FFF7E0'%20opacity='.95'%3E%3Ccircle%20cx='44.3'%20cy='12.9'%20r='.9'/%3E%3Ccircle%20cx='89.3'%20cy='15.2'%20r='1'/%3E%3Ccircle%20cx='134.3'%20cy='12.9'%20r='.9'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%20opacity='.45'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='4.2'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='4.5'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='4.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center bottom 1px;
+    background-size: 180px 24px;
+    padding-bottom: calc(var(--header-padding) + 16px);
+}
+body.mz-xmas header .logo-container::after {
+    content: "Καλά Χριστούγεννα";
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 2px auto 0;
+    padding-left: 40px;
+    font-family: 'Mynerve', 'Open Sans', cursive;
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.25;
+    color: #F1E3BC;                 /* cream-gold on the green header */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    background: url('Logos/xmas/xmas-tree-tiers-art.webp') left center / auto 92% no-repeat;
+    pointer-events: none;
+}
+html[lang="en"] body.mz-xmas header .logo-container::after { content: "Merry Christmas"; }
+@media (min-width: 1201px) {
+    /* Desktop pages are zoomed to 0.75, so the greeting is set larger to stay readable. */
+    body.mz-xmas header .logo-container::after { font-size: 3rem; padding-left: 52px; }
+}
+body.mz-xmas h1.page-title::after,
+body.mz-xmas .hero h1::after,
+body.mz-xmas h2::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 1px;
+    margin: 8px auto 0;
+    background: linear-gradient(90deg, transparent, #C2A04E 18%, #E6C57A 50%, #C2A04E 82%, transparent);
+}
+body.mz-xmas .text-panel h1::after,
+body.mz-xmas .text-panel h2::after { margin-left: 0; }
+body.mz-xmas .menu-catalogue th { border-bottom: 1px solid #D9C48A; }
+
+/* XMAS 2026: trees beside the square xmas videos.
+   The xmas videos logo2..logo7 are square (560×560; logo1 on Sundays is 528×440),
+   while the trees were sized for the 640×456 winter videos. The bottoms stay
+   lined up with the video (anchor positioning above). From 769px the trees now
+   take the same share of the real video height as before (spruce 98.5%,
+   ribbon 80.8%, tiers 70.9%), through anchor-size, at iPad, desktop and very
+   wide sizes. On phones (≤768px) the trees already fill the side gutter, so
+   their size and --xmas-grove: 0.67 stay as they are. */
+@supports (anchor-name: --mz-logo-video) and (height: anchor-size(height)) {
+    @media (min-width: 769px) {
+        body.mz-xmas header .xmas-decor { height: anchor-size(--mz-logo-video height); }
+        body.mz-xmas header .xmas-decor .xmas-tree { height: 100%; display: flex; align-items: flex-end; }
+        body.mz-xmas header .xmas-decor .xmas-tree-spruce img { height: 98.5%; }
+        body.mz-xmas header .xmas-decor .xmas-tree-ribbon img { height: 80.8%; }
+        body.mz-xmas header .xmas-decor .xmas-tree-tiers  img { height: 70.9%; }
+    }
+}
+/* Browsers without anchor positioning: scale the fixed tree sizes by the square
+   video height over the old 640×456 height (560/560 ÷ 456/640 ≈ 1.404; logo1
+   440/528 ÷ 456/640 ≈ 1.17). Very wide screens (>2416px) use the frozen values. */
+@supports not (anchor-name: --mz-logo-video) {
+    @media (min-width: 1201px) {
+        body.mz-xmas header .xmas-decor { height: calc(0.15 * (100vw / 0.75 - 2 * var(--header-padding))); }
+        body.mz-xmas header .xmas-decor .xmas-tree-spruce img { height: 281px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-ribbon img { height: 230px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-tiers  img { height: 202px; }
+    }
+    @media (min-width: 769px) and (max-width: 1200px) {
+        body.mz-xmas header .xmas-decor { height: 160px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-spruce img { height: 154px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-ribbon img { height: 126px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-tiers  img { height: 112px; }
+    }
+    @media (min-width: 2416px) {
+        body.mz-xmas header .xmas-decor { height: 480px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-spruce img { height: 473px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-ribbon img { height: 388px; }
+        body.mz-xmas header .xmas-decor .xmas-tree-tiers  img { height: 340px; }
+    }
+}

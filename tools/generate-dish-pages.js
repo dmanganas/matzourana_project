@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261215a'; // bust caches when assets/titles change
+const ASSET_V = '20261215b'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -747,7 +747,9 @@ On Output: String, the full HTML document. Dishes without a photo get no dish <i
           (og:image / JSON-LD image fall back to the site OG image). Fixed-menu dishes (grill,
           salads, dips, potatoes) never say "when it is on the daily menu"; their note and button point
           to their own menu table. Every page loads ../../js/mz-analytics.js (anonymous visit
-          statistics: page view as dish/<slug>, tel: taps).
+          statistics: page view as dish/<slug>, tel: taps). Every page also loads
+          ../../js/mz-xmas.js and carries the Christmas decor CSS, which is visible only while
+          that script sets body.mz-xmas (Christmas season 15/12-06/01; SEASON-SWITCH: MZ_XMAS in js/mz-xmas.js).
 ---------------------*/
 // Explicit culinary classification, not inferred from vegetarian category.
 const LADERA_PAGES = new Set(['briam', 'fasolakia', 'melitzanes_imam', 'arakas_lemonatos', 'gemista', 'gemista_superfoods', 'giantes', 'spanakorizo']);
@@ -758,6 +760,53 @@ const DISH_PRESS = {
   kokoras_krasatos: { el: 'έναν κόκορα κρασάτο', en: 'a rooster cooked in wine' }
 };
 const DISH_PRESS_URL = 'https://www.iefimerida.gr/poli/ta-pio-nostima-ladera-tis-athinas';
+
+/*-------------------
+Purpose: CSS of the Christmas decor on the dish pages (dishes/<slug>/). Every rule is gated by
+         body.mz-xmas, which js/mz-xmas.js sets during the Christmas season, so the pages look
+         as before when it is off. Same look as the six main pages (matzourana_styles.css):
+         pencil-sketch cream garland with small gold lights under the green header, a cream/gold
+         «Καλά Χριστούγεννα» line with the small pencil-sketch tree (Logos/xmas/xmas-tree-tiers-art.webp),
+         and a restrained gold underline under the headings. The garland is an inline SVG (no extra download).
+On Input: none (constant).
+On Output: String, CSS rules, inserted into the <style> of every dish page.
+---------------------*/
+const XMAS_CSS = `/* ===== Christmas decor on dish pages (15/12/2026). Switch: MZ_XMAS in js/mz-xmas.js ===== */
+      .mz-xmas-greeting { display: none; }
+      body.mz-xmas > header {
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='24'%20viewBox='0%200%20180%2024'%3E%3Cdefs%3E%3Cg%20id='s'%20fill='none'%20stroke='%23EFE4C6'%20stroke-width='1.1'%20stroke-linecap='round'%20opacity='.92'%3E%3Cpath%20d='M0%202%20C45%2020%20135%2020%20180%202'/%3E%3Cpath%20d='M0%204.5%20C45%2022.5%20135%2022.5%20180%204.5'%20stroke-width='.6'%20opacity='.55'/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href='%23s'/%3E%3Cg%20stroke='%23DCCBA4'%20stroke-width='1'%20stroke-linecap='round'%20opacity='.85'%3E%3Cpath%20d='M30%2011.4%20l-3.2%204.2%20M30%2011.4%20l3.2%204.2%20M60%2014.6%20l-3.4%204.4%20M60%2014.6%20l3.4%204.4%20M120%2014.6%20l-3.4%204.4%20M120%2014.6%20l3.4%204.4%20M150%2011.4%20l-3.2%204.2%20M150%2011.4%20l3.2%204.2'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='2.5'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='2.7'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='2.5'/%3E%3C/g%3E%3Cg%20fill='%23FFF7E0'%20opacity='.95'%3E%3Ccircle%20cx='44.3'%20cy='12.9'%20r='.9'/%3E%3Ccircle%20cx='89.3'%20cy='15.2'%20r='1'/%3E%3Ccircle%20cx='134.3'%20cy='12.9'%20r='.9'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%20opacity='.45'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='4.2'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='4.5'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='4.2'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+        background-position: center bottom 2px;
+        background-size: 180px 24px;
+        padding-bottom: 30px;
+      }
+      body.mz-xmas .mz-xmas-greeting {
+        display: block;
+        text-align: center;
+        margin: 14px 0 0;
+        font-family: 'Mynerve', 'Open Sans', cursive;
+        font-size: 2rem;
+        line-height: 1.2;
+        color: #6B5A2E;
+      }
+      body.mz-xmas .mz-xmas-greeting::before {
+        content: "";
+        display: inline-block;
+        width: 22px; height: 28px;
+        margin-right: 8px;
+        vertical-align: -4px;
+        background: url("../../Logos/xmas/xmas-tree-tiers-art.webp") center / contain no-repeat;
+      }
+      body.mz-xmas .mz-xmas-greeting .en { display: block; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; letter-spacing: .06em; color: #8A7748; margin-top: 2px; }
+      body.mz-xmas h1::after, body.mz-xmas h2::after {
+        content: "";
+        display: block;
+        width: 64px; height: 1px;
+        margin: 8px auto 0;
+        background: linear-gradient(90deg, transparent, #C9A85A, transparent);
+      }
+      body.mz-xmas .related h2::after { margin-left: 0; }
+`;
 
 function page(key, allKeys) {
   const d = DISHES[key];
@@ -861,7 +910,7 @@ function page(key, allKeys) {
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mynerve&family=Montserrat:wght@700&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Open Sans', sans-serif; margin: 0; color: #333; background: linear-gradient(135deg, #f9f9f9 0%, #e8e1c8 100%); }
     header { background: hsl(120, 10%, 21%); color: #fff; text-align: center; padding: 14px; }
@@ -885,6 +934,7 @@ function page(key, allKeys) {
     .privacy-note .en { display: block; color: #888; }
     .cookie-links a { color: #4A5D4A; }
       /* ===== Cookie consent banner (MMB-57) ===== */
+      ${XMAS_CSS}
       #mz-cookie-banner {
           display: none;
           position: fixed;
@@ -1049,6 +1099,7 @@ ${DISH_PRESS[key] ? `
   </main>
   ${viewsScript(key)}
   <script defer src="../../js/mz-analytics.js?v=${ASSET_V}"></script>
+  <script defer src="../../js/mz-xmas.js?v=${ASSET_V}"></script>
 </body>
 </html>
 `;
