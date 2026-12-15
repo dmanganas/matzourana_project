@@ -3262,7 +3262,8 @@ body.mz-xmas header {
 @media (max-width: 768px) {
     body.mz-xmas header {
         background-size: auto 42px;
-        padding-bottom: calc(var(--header-padding) + 18px);
+        /* Phones (15/12/2026, Dimitris 10:14): less space under the wish so the green header is shorter. */
+        padding-bottom: calc(var(--header-padding) + 14px);
     }
 }
 /* The seasonal header message (#seasonal-header, e.g. «Η Matzourana σας εύχεται καλή
@@ -3292,7 +3293,14 @@ body.mz-xmas header #seasonal-header .mz-xmas-wish-tree {
     animation: none;
 }
 @media (max-width: 768px) {
-    body.mz-xmas header #seasonal-header.mz-xmas-wish { font-size: 1.55rem; }
+    /* Phones (15/12/2026, Dimitris 10:14): smaller wish, tighter line height and gaps, so it
+       fits on 2 lines at 390/430 width (3 at 360) and the green header is shorter. */
+    body.mz-xmas header #seasonal-header.mz-xmas-wish {
+        font-size: 1.3rem;
+        line-height: 1.2;
+        margin-top: 8px;
+        margin-bottom: 0.45em;
+    }
 }
 @media (min-width: 1201px) {
     /* Desktop pages are zoomed to 0.75, so the wish is set a little larger. */
