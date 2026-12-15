@@ -53,8 +53,11 @@
 
   /*-------------------
   Purpose: Add the class mz-xmas to <body> of a dish page while the Christmas decor is on,
-           and add the small «Καλά Χριστούγεννα» line with a tiny sketched tree
-           under the dish page header.
+           and add the Christmas wish under the dish page header, in the same style as the
+           seasonal header message of the six main pages: the small pencil-sketch tree
+           (Logos/xmas/xmas-tree-tiers-art.webp) and «Η Matzourana σας εύχεται καλή
+           χριστουγεννιάτικη περίοδο.» in Mynerve, with the English wish below.
+           (15/12/2026: replaces the earlier «Καλά Χριστούγεννα · Merry Christmas» line.)
   On Input: none. Reads MZ_XMAS.
   On Output: none.
   Side effects: toggles body.mz-xmas; inserts one <p class="mz-xmas-greeting"> after <header>
@@ -68,7 +71,8 @@
     if (!on || !header || document.querySelector('.mz-xmas-greeting')) return;
     var p = document.createElement('p');
     p.className = 'mz-xmas-greeting';
-    p.innerHTML = '<span lang="el">Καλά Χριστούγεννα</span> <span class="en" lang="en">· Merry Christmas</span>';
+    p.innerHTML = '<span lang="el">Η Matzourana σας εύχεται καλή χριστουγεννιάτικη περίοδο.</span>' +
+      '<span class="en" lang="en">Matzourana wishes you a happy Christmas season.</span>';
     header.parentNode.insertBefore(p, header.nextSibling);
   }
 

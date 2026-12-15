@@ -3239,42 +3239,64 @@ footer .footer-cookie-links a { color: #fff; text-decoration: underline; }
    (body[data-season="winter"]) are older, separate decorations; see their blocks.
 
    Decor in this block:
-   - cream pencil-sketch garland with small gold lights along the bottom edge of
-     the green header (inline SVG, no extra download);
-   - small «Καλά Χριστούγεννα» / "Merry Christmas" line in Mynerve (the site's
-     handwritten font; Great Vibes has almost no Greek letters) with the pencil-sketch tree Logos/xmas/xmas-tree-tiers-art.webp,
-     under the seasonal greeting, following EL/EN (html[lang]);
+   - gold continuous-line city drawing along the bottom edge of the green header
+     (inline SVG, no extra download; see the city line comment below);
+   - the seasonal header message in the Mynerve handwritten style with the small
+     pencil-sketch tree Logos/xmas/xmas-tree-tiers-art.webp (see below);
    - thin gold underline under the page titles and the menu table headings;
    The gentle snowfall is the existing winter snow (#leaves), not a new layer.
    All decor is static (no animation), pointer-events none where overlaid, and
    does not change text contrast. */
+/* City line (option A, chosen by Dimitris 15/12 09:51): one continuous gold line in the
+   Matzourana pencil style, Kallithea-style low houses, a small church with dome and the
+   restaurant facade with its awning. Inline SVG, repeats sideways, nothing downloaded.
+   It replaces the garland, and like the garland it overrides the header background image
+   Logos/heart_decor-logo.webp (the cloudy band with hearts and stars). */
 body.mz-xmas header {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='180'%20height='24'%20viewBox='0%200%20180%2024'%3E%3Cdefs%3E%3Cg%20id='s'%20fill='none'%20stroke='%23EFE4C6'%20stroke-width='1.1'%20stroke-linecap='round'%20opacity='.92'%3E%3Cpath%20d='M0%202%20C45%2020%20135%2020%20180%202'/%3E%3Cpath%20d='M0%204.5%20C45%2022.5%20135%2022.5%20180%204.5'%20stroke-width='.6'%20opacity='.55'/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href='%23s'/%3E%3Cg%20stroke='%23DCCBA4'%20stroke-width='1'%20stroke-linecap='round'%20opacity='.85'%3E%3Cpath%20d='M30%2011.4%20l-3.2%204.2%20M30%2011.4%20l3.2%204.2%20M60%2014.6%20l-3.4%204.4%20M60%2014.6%20l3.4%204.4%20M120%2014.6%20l-3.4%204.4%20M120%2014.6%20l3.4%204.4%20M150%2011.4%20l-3.2%204.2%20M150%2011.4%20l3.2%204.2'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='2.5'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='2.7'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='2.5'/%3E%3C/g%3E%3Cg%20fill='%23FFF7E0'%20opacity='.95'%3E%3Ccircle%20cx='44.3'%20cy='12.9'%20r='.9'/%3E%3Ccircle%20cx='89.3'%20cy='15.2'%20r='1'/%3E%3Ccircle%20cx='134.3'%20cy='12.9'%20r='.9'/%3E%3C/g%3E%3Cg%20fill='%23E6C57A'%20opacity='.45'%3E%3Ccircle%20cx='45'%20cy='13.6'%20r='4.2'/%3E%3Ccircle%20cx='90'%20cy='16'%20r='4.5'/%3E%3Ccircle%20cx='135'%20cy='13.6'%20r='4.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='640'%20height='64'%20viewBox='0%200%20640%2064'%3E%20%3Cg%20fill='none'%20stroke='%23E9C878'%20stroke-width='1.7'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%20%3Cpath%20d='M0%2052%20C14%2051.4%2026%2052.4%2040%2052%20L40%2037%20L47%2037%20L47%2030%20L64%2020.5%20L81%2030%20L81%2052%20C90%2052.4%2098%2051.6%20108%2052%20L108%2033%20L112%2033%20L112%2027%20L139%2026.4%20L139%2033%20L143%2033%20L143%2052%20C150%2051.6%20156%2052.3%20162%2052%20L162%2036%20L184%2025%20L206%2036%20L206%2052%20C214%2052.3%20220%2051.7%20226%2052%20L226%2041%20L236%2041%20L236%2031%20C236%2021%20256%2021%20256%2031%20L256%2041%20L266%2041%20L266%2052%20L266%2031%20L269%2028%20L269%2023%20M269%2023%20L269%2019%20M266.8%2021%20L271.2%2021%20M266%2052%20C276%2051.7%20284%2052.3%20292%2052%20L292%2034%20L312%2024.5%20L332%2034%20L332%2052%20C340%2052.2%20346%2051.8%20352%2052%20L352%2030%20L356%2026.5%20L394%2026.5%20L398%2030%20L398%2034%20L352%2034%20M360%2034%20L360%2052%20M390%2034%20L390%2052%20M368%2039%20L368%2052%20L382%2052%20L382%2039%20M398%2052%20C406%2052.3%20412%2051.7%20420%2052%20L420%2038%20L424%2038%20L424%2032%20L446%2022%20L468%2032%20L468%2038%20L472%2038%20L472%2052%20C482%2051.6%20490%2052.4%20500%2052%20L500%2035%20L526%2025.5%20L552%2035%20L552%2052%20C560%2052.2%20566%2051.8%20572%2052%20L572%2040%20L600%2039.6%20L600%2052%20C614%2052.4%20628%2051.6%20640%2052'/%3E%20%3Cpath%20d='M52%2052%20L52%2042%20L58%2042%20L58%2052'%20stroke-width='1.3'/%3E%20%3Cpath%20d='M118%2035%20L130%2035%20M118%2041%20L130%2041'%20stroke-width='1.2'/%3E%20%3Cpath%20d='M176%2052%20L176%2043%20C176%2039.5%20192%2039.5%20192%2043%20L192%2052'%20stroke-width='1.3'/%3E%20%3Cpath%20d='M246%2027.5%20a2.6%202.6%200%201%200%20.1%200'%20stroke-width='1.2'/%3E%20%3Cpath%20d='M303%2052%20L303%2042%20L321%2042%20L321%2052%20M312%2042%20L312%2052'%20stroke-width='1.2'/%3E%20%3Cpath%20d='M356%2029.5%20L394%2029.5'%20stroke-width='1'/%3E%20%3Cpath%20d='M434%2052%20L434%2041%20L440%2041%20L440%2052%20M452%2039%20L460%2039%20L460%2045%20L452%2045%20Z'%20stroke-width='1.2'/%3E%20%3Cpath%20d='M514%2052%20L514%2042%20L521%2042%20L521%2052%20M532%2041%20L541%2041%20L541%2047%20L532%2047%20Z'%20stroke-width='1.2'/%3E%20%3Cpath%20d='M580%2044%20L592%2044'%20stroke-width='1.2'/%3E%20%3C/g%3E%20%3Cg%20fill='none'%20stroke='%23E9C878'%20stroke-width='1'%20opacity='.55'%20stroke-linecap='round'%3E%20%3Cpath%20d='M0%2056.5%20C160%2055.6%20320%2057.2%20480%2056.2%20C540%2055.9%20590%2056.8%20640%2056.4'/%3E%20%3C/g%3E%20%3C/svg%3E");
     background-repeat: repeat-x;
-    background-position: center bottom 1px;
-    background-size: 180px 24px;
-    padding-bottom: calc(var(--header-padding) + 16px);
+    background-position: center bottom 2px;
+    background-size: auto 50px;
+    padding-bottom: calc(var(--header-padding) + 24px);
 }
-body.mz-xmas header .logo-container::after {
-    content: "Καλά Χριστούγεννα";
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    margin: 2px auto 0;
-    padding-left: 40px;
+@media (max-width: 768px) {
+    body.mz-xmas header {
+        background-size: auto 42px;
+        padding-bottom: calc(var(--header-padding) + 18px);
+    }
+}
+/* The seasonal header message (#seasonal-header, e.g. «Η Matzourana σας εύχεται καλή
+   χριστουγεννιάτικη περίοδο.») takes the style of the removed «Καλά Χριστούγεννα»
+   line while mz-xmas is live: Mynerve handwriting, cream-gold colour, and the small
+   pencil-sketch tree in place of the 🎄 emoji (done by styleXmasHeaderWish in
+   matzourana_tools.js). The separate «Καλά Χριστούγεννα» line was removed. */
+body.mz-xmas header #seasonal-header.mz-xmas-wish {
     font-family: 'Mynerve', 'Open Sans', cursive;
     font-weight: 400;
-    font-size: 2.1rem;
-    line-height: 1.25;
-    color: #F1E3BC;                 /* cream-gold on the green header */
+    font-size: 1.75rem;
+    line-height: 1.3;
+    color: #F1E3BC;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-    background: url('Logos/xmas/xmas-tree-tiers-art.webp') left center / auto 92% no-repeat;
-    pointer-events: none;
 }
-html[lang="en"] body.mz-xmas header .logo-container::after { content: "Merry Christmas"; }
+body.mz-xmas header #seasonal-header .mz-xmas-wish-tree {
+    display: inline-block;
+    width: auto;
+    height: 1.45em;
+    max-width: none;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.35em;
+    border-radius: 0;
+    box-shadow: none;
+    filter: none;
+    opacity: 1;
+    animation: none;
+}
+@media (max-width: 768px) {
+    body.mz-xmas header #seasonal-header.mz-xmas-wish { font-size: 1.55rem; }
+}
 @media (min-width: 1201px) {
-    /* Desktop pages are zoomed to 0.75, so the greeting is set larger to stay readable. */
-    body.mz-xmas header .logo-container::after { font-size: 3rem; padding-left: 52px; }
+    /* Desktop pages are zoomed to 0.75, so the wish is set a little larger. */
+    body.mz-xmas header #seasonal-header.mz-xmas-wish { font-size: 2.1rem; }
 }
 body.mz-xmas h1.page-title::after,
 body.mz-xmas .hero h1::after,

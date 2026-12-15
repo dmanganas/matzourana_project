@@ -985,6 +985,8 @@ Side effects: fills #seasonal-header, #seasonal-notice, #seasonal-specials and t
           (placeholders already filled), plus optional image / YouTube thumbnails;
           empties a slot when nothing is live; the specials line stays empty on closed
           days (Mondays, holiday closures). Missing slots on a page are skipped.
+          At the end it calls styleXmasHeaderWish(), so the header message gets the
+          Christmas wish style (and the pencil tree) while body.mz-xmas is live.
 Used by: initPage() on every page, and the 'languageChange' event.
 ---------------------*/
 function renderSeasonalMessages() {
@@ -1031,6 +1033,8 @@ function renderSeasonalMessages() {
         title.setAttribute('data-en', texts.en);
         title.innerHTML = '<strong>' + (lang === 'en' ? texts.en : texts.el) + '</strong>';
     }
+    styleXmasHeaderWish();
+
 }
 
 /*-------------------
@@ -1130,6 +1134,43 @@ function isXmasDecorLive() {
 }
 
 /*-------------------
+Purpose: Give the seasonal header message (#seasonal-header) the Christmas wish style
+         while the Christmas decor is live (body.mz-xmas): class mz-xmas-wish (Mynerve,
+         cream-gold, see matzourana_styles.css), the leading 🎄 emoji replaced by the small
+         pencil-sketch tree Logos/xmas/xmas-tree-tiers-art.webp, and the trailing ✨ removed.
+         Works for the Greek and the English text. When mz-xmas is not live, the class and
+         the tree are removed and the message text is put back from data-el / data-en.
+On Input: none. Reads #seasonal-header (data-el / data-en set by renderSeasonalMessages)
+          and body.mz-xmas (set by applySeasonalDecor).
+On Output: none.
+Side effects: changes #seasonal-header innerHTML and class list.
+Used by: renderSeasonalMessages(), applySeasonalDecor().
+---------------------*/
+function styleXmasHeaderWish() {
+    const header = document.getElementById('seasonal-header');
+    if (!header || !document.body) return;
+    const on = document.body.classList.contains('mz-xmas');
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'el';
+    const text = header.getAttribute('data-' + lang);
+    header.classList.toggle('mz-xmas-wish', on);
+    if (text === null) return;
+    if (!on) {
+        if (header.innerHTML !== text) header.innerHTML = text;
+        return;
+    }
+    const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    let t = text.trim().replace(/\s*✨\s*$/u, '');
+    let html;
+    if (t.startsWith('🎄')) {
+        t = t.replace(/^🎄\uFE0F?\s*/u, '');
+        html = '<img class="mz-xmas-wish-tree" src="Logos/xmas/xmas-tree-tiers-art.webp" alt="" width="199" height="400" decoding="async"> ' + esc(t);
+    } else {
+        html = esc(t);
+    }
+    if (header.innerHTML !== html) header.innerHTML = html;
+}
+
+/*-------------------
 Purpose: Tag the page with the current seasonal falling-decor set so the CSS can
          switch the header decorations by itself: winter snow from 1 December to
          the end of February (Athens time), and the existing autumn leaves otherwise.
@@ -1140,6 +1181,7 @@ Side effects: sets document.body dataset.season to 'winter' or 'autumn'. The
           asks for reduced motion.
           Also adds / removes the class mz-xmas on <body> (Christmas decor, see
           isXmasDecorLive), so the decor follows the same switch as the xmas videos.
+          Then calls styleXmasHeaderWish() so the header message style follows mz-xmas.
 Used by: applySeasonalTheme().
 ---------------------*/
 function applySeasonalDecor() {
@@ -1147,6 +1189,8 @@ function applySeasonalDecor() {
     const month = getAthensToday().getMonth() + 1;
     document.body.dataset.season = (month === 12 || month === 1 || month === 2) ? 'winter' : 'autumn';
     document.body.classList.toggle('mz-xmas', isXmasDecorLive());
+    styleXmasHeaderWish();
+
 }
 
 // ===== HOME =====
