@@ -83,6 +83,35 @@
         background: linear-gradient(90deg, transparent, #C9A85A, transparent);
       }
       body.mz-xmas .related h2::after { margin-left: 0; }
+      /* Stars above the city line, version B (16/12/2026, Dimitris 01:44: «Δώσε μια δεύτερη εκδοχή πιο πυκνά πιο φωτεινά»).
+         Same band and same line style as version A, but about twice as many 4-point sparkles and dots,
+         a few larger stars, a lighter warm gold/cream (#F6DEA0), a slightly thicker stroke, a soft glow,
+         and higher opacity (twinkle between .8 and 1). Two inline-SVG strips in the header's
+         ::before (left half) and ::after (right half), only while body.mz-xmas is set; still with prefers-reduced-motion. */
+      body.mz-xmas header::before,       body.mz-xmas header::after {
+        content: ""; position: absolute; bottom: 40px; width: min(600px, 46%); height: 60px;
+        background-repeat: no-repeat; background-size: contain; background-position: center bottom; pointer-events: none; z-index: 0;
+        filter: drop-shadow(0 0 2px rgba(246, 222, 160, .55));
+      }
+      body.mz-xmas header::before { left: 1.5%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cg fill='none' stroke='%23F6DEA0' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(40 42) rotate(10) scale(0.75)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(120 18) rotate(-8) scale(1.3)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(200 44) rotate(15) scale(0.6)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(270 20) rotate(5) scale(0.95)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(345 42) rotate(-12) scale(0.7)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(420 16) rotate(8) scale(1.2)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(495 42) rotate(-6) scale(0.6)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(565 22) rotate(12) scale(0.9)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(160 34) rotate(20) scale(0.45)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(460 30) rotate(-18) scale(0.45)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Ccircle cx='80' cy='14' r='1.2' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='160' cy='50' r='1.0' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='235' cy='30' r='1.1' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='305' cy='50' r='1.0' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='385' cy='30' r='1.2' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='455' cy='50' r='0.9' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='530' cy='12' r='1.1' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='590' cy='46' r='0.9' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='100' cy='48' r='0.8' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='330' cy='12' r='0.8' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E"); animation: mzStarTwinkleA 6s ease-in-out infinite; }
+      body.mz-xmas header::after { right: 1.5%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='60' viewBox='0 0 600 60'%3E%3Cg fill='none' stroke='%23F6DEA0' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg transform='translate(35 20) rotate(-6) scale(0.95)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(110 44) rotate(12) scale(0.65)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(185 16) rotate(6) scale(1.3)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(255 42) rotate(-5) scale(0.75)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(325 22) rotate(10) scale(0.85)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(395 44) rotate(-14) scale(0.6)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(465 16) rotate(-8) scale(1.2)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(540 40) rotate(6) scale(0.75)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(145 30) rotate(-20) scale(0.45)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Cg transform='translate(505 24) rotate(18) scale(0.45)'%3E%3Cpath d='M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z'/%3E%3C/g%3E%3Ccircle cx='72' cy='48' r='1.0' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='150' cy='12' r='1.2' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='220' cy='50' r='0.9' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='290' cy='14' r='1.1' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='360' cy='50' r='1.0' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='430' cy='12' r='0.9' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='500' cy='50' r='1.2' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='580' cy='14' r='1.0' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='255' cy='12' r='0.8' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3Ccircle cx='435' cy='44' r='0.8' fill='%23F6DEA0' stroke='none' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E"); animation: mzStarTwinkleB 7s ease-in-out infinite; }
+      @keyframes mzStarTwinkleA { 0%,100% { opacity: .8; } 50% { opacity: 1; } }
+      @keyframes mzStarTwinkleB { 0%,100% { opacity: 1; } 50% { opacity: .8; } }
+      @media (max-width: 768px) {
+        body.mz-xmas header::before, body.mz-xmas header::after { width: min(240px, 49%); height: 30px; bottom: 32px; }
+        body.mz-xmas header::before { left: 0.5%; }
+        body.mz-xmas header::after { right: 0.5%; }
+      }
+      /* Dish pages: the header is not sticky, so it needs to be the positioning box for the stars.
+         The dish header has no wish in the header, so the band above the city line is a little higher. */
+      body.mz-xmas > header { position: relative; }
+      @media (min-width: 769px) {
+        body.mz-xmas > header::before, body.mz-xmas > header::after { height: 40px; bottom: 42px; }
+      }
+      @media (max-width: 768px) {
+        body.mz-xmas > header::before, body.mz-xmas > header::after { bottom: 38px; }
+      }
+      @media (prefers-reduced-motion: reduce) { body.mz-xmas header::before, body.mz-xmas header::after { animation: none; opacity: .92; } }
 
       #mz-cookie-banner {
           display: none;
@@ -308,7 +337,7 @@
   ]
 }
   </script>
-  <script src="../../js/mz-consent.js?v=20261215e"></script>
+  <script src="../../js/mz-consent.js?v=20261216a"></script>
 </head>
 <body>
   <header><a href="https://www.matzourana.gr/">Matzourana Eatery – Μαγειρείο Καλλιθέα</a></header>
@@ -556,7 +585,7 @@
     if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   })({"db":"https://matzouranaeatery-ratings-default-rtdb.europe-west1.firebasedatabase.app","key":"spanakorizo","min":10,"font":"https://fonts.googleapis.com/css2?family=Mynerve&display=swap&text=0123456789.%CF%80%CF%81%CE%BF%CE%B2%CE%BF%CE%BB%CE%AD%CF%82"});
   </script>
-  <script defer src="../../js/mz-analytics.js?v=20261215e"></script>
-  <script defer src="../../js/mz-xmas.js?v=20261215e"></script>
+  <script defer src="../../js/mz-analytics.js?v=20261216a"></script>
+  <script defer src="../../js/mz-xmas.js?v=20261216a"></script>
 </body>
 </html>
