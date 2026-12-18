@@ -3385,3 +3385,17 @@ body.mz-xmas header::after { right: 1.5%; background-image: url("data:image/svg+
   body.mz-xmas header::before, body.mz-xmas header::after { height: 44px; bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { body.mz-xmas header::before, body.mz-xmas header::after { animation: none; opacity: .92; } }
+
+/* Desktop / laptop Christmas header, shorter (18/12/2026, Dimitris 13:16: «in desktop laptop the header is still wide we can strimk it more for better visibility»).
+   Only on screens wider than 1200px (the zoomed desktop layout) and only while body.mz-xmas is set:
+   the logo video goes from 15% to 11% of the header width, the trees beside it shrink with it
+   (they follow the video height), the wish is a little smaller with tighter gaps, the top padding
+   is 6px instead of 10px, and the space under the wish above the city line is reduced.
+   Tablets/iPads (769-1200px) and phones (<=768px) keep their current header. */
+@media (min-width: 1201px) {
+    body.mz-xmas header { padding-top: 6px; padding-bottom: calc(var(--header-padding) + 16px); }
+    body.mz-xmas header .logo-video { max-width: 11%; }
+    body.mz-xmas header #seasonal-header.mz-xmas-wish { font-size: 1.8rem; line-height: 1.25; margin-top: 0.35em; margin-bottom: 0.3em; }
+    /* Stars version B: the band between the wish and the city line is shallower now. */
+    body.mz-xmas header::before, body.mz-xmas header::after { height: 34px; bottom: 38px; }
+}
