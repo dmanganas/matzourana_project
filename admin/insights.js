@@ -118,8 +118,11 @@ Purpose: One row of statistics for a saved day, recomputed with withVatProfit (s
          fields of old records are not trusted).
 On Input: rec - matzourana_days record; sheet - matzourana_sales/days record of the date or null.
 On Output: { date, wd, portions, sales, food, comm, fixed, before, vatDue, after, legacy,
-             ch: {local,efood,wolt}|null, recorded, recordedConfirmed, recordedFrom, gap, gapPct }.
+             ch: {local,efood,wolt}|null, recorded, recordedConfirmed, recordedFrom, gap, gapPct,
+             afterB, beforeB }.
            legacy = no commissions stored → profit fields null.
+           afterB / beforeB = stored Method B profit after / before VAT (profitB_after / profitB_before),
+           null when the day has no Method B profit (18/12/2026: days after 21/11 have only Method B).
 ---------------------*/
 function insDayStat(rec, sheet){
   const date = String(rec.date).slice(0, 10);
@@ -137,7 +140,9 @@ function insDayStat(rec, sheet){
   return { date, wd: insWeekday(date), portions: Number(rec.portions != null ? rec.portions : rec.qty || 0),
     sales, food, comm, fixed, before: x ? x.profitBefore : null, vatDue: x ? x.vatDue : null,
     after: x ? x.profitAfter : null, legacy, ch: chs.has ? chs.tot : null,
-    recorded, recordedConfirmed: conf, recordedFrom: from, gap, gapPct: gap != null && sales ? gap / sales : null };
+    recorded, recordedConfirmed: conf, recordedFrom: from, gap, gapPct: gap != null && sales ? gap / sales : null,
+    afterB: rec.profitB_after != null && isFinite(Number(rec.profitB_after)) ? Number(rec.profitB_after) : null,
+    beforeB: rec.profitB_before != null && isFinite(Number(rec.profitB_before)) ? Number(rec.profitB_before) : null };
 }
 
 /*-------------------
@@ -186,7 +191,27 @@ function insTrend(rows){
 }
 
 /*-------------------
-Purpose: Draw (or redraw) a profit-after-VAT chart: bars per day, 7-saved-day rolling mean, floor.
+Purpose: Rolling mean over the last n saved days that have a value for one method (by count of
+         those days). Days without a value for that method stay null, so the line only has points
+         on the days of its own method.
+On Input: vals - Array of Number|null, one per chart day; n - window.
+On Output: Array (same length) of Number|null.
+---------------------*/
+function insRollingMethod(vals, n){
+  const idx = [], v = [];
+  vals.forEach((x, i) => { if (x != null && isFinite(x)) { idx.push(i); v.push(x); } });
+  const r = insRolling(v, n);
+  const out = vals.map(() => null);
+  idx.forEach((i, j) => { out[i] = r[j] == null ? null : Math.round(r[j] * 100) / 100; });
+  return out;
+}
+
+/*-------------------
+Purpose: Draw (or redraw) a profit-after-VAT chart: Method A bars and Method B bars per day,
+         a 7-saved-day rolling mean for each method, and the salary floor.
+         Every day with a Method A or Method B profit is shown, so days saved only with Method B
+         (all days after 21/11) appear too. Used by the Στατιστικά chart and the Μισθός & σχέδιο
+         ημέρας trend chart (18/12/2026, approved by Dimitris).
 On Input: canvasId - String; rows - insDayStat rows.
 On Output: none.
 ---------------------*/
@@ -194,16 +219,18 @@ function insDrawTrend(canvasId, rows){
   const cv = document.getElementById(canvasId);
   if (!cv || typeof Chart === "undefined") return;
   if (insCharts[canvasId]) insCharts[canvasId].destroy();
-  const r = rows.filter(x => x.after != null);
-  const after = r.map(x => Math.round(x.after * 100) / 100);
-  const roll = insRolling(after, 7).map(v => v == null ? null : Math.round(v * 100) / 100);
+  const r = rows.filter(x => x.after != null || x.afterB != null);
+  const after = r.map(x => x.after == null ? null : Math.round(x.after * 100) / 100);
+  const afterB = r.map(x => x.afterB == null ? null : Math.round(x.afterB * 100) / 100);
   const floor = r.map(x => salaryFloorFor(x.date));
   const ds = [
-    { type: "bar", label: "Καθαρό μετά ΦΠΑ", data: after, backgroundColor: after.map(v => v >= 0 ? "#6eaa7d" : "#e58a82") },
-    { type: "line", label: "Μέσος 7 αποθηκευμένων ημερών", data: roll, borderColor: "#1f5fbf", backgroundColor: "#1f5fbf", tension: .25, pointRadius: 2 }
+    { type: "bar", label: "Μέθοδος Α, μετά ΦΠΑ", data: after, backgroundColor: after.map(v => v != null && v >= 0 ? "#6eaa7d" : "#e58a82") },
+    { type: "bar", label: "Μέθοδος Β, μετά ΦΠΑ", data: afterB, backgroundColor: afterB.map(v => v != null && v >= 0 ? "#4f83c2" : "#d99a4e") },
+    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Α", data: insRollingMethod(after, 7), borderColor: "#2f6b3f", backgroundColor: "#2f6b3f", tension: .25, pointRadius: 2, spanGaps: true },
+    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Β", data: insRollingMethod(afterB, 7), borderColor: "#1f5fbf", backgroundColor: "#1f5fbf", tension: .25, pointRadius: 2, spanGaps: true }
   ];
   if (floor.some(v => v != null)) ds.push({ type: "line", label: "Μισθός (κατώτατο)", data: floor, borderColor: "#b42318", borderDash: [6, 4], pointRadius: 0 });
-  insCharts[canvasId] = new Chart(cv, { data: { labels: r.map(x => x.date.slice(5)), datasets: ds },
+  insCharts[canvasId] = new Chart(cv, { data: { labels: r.map(x => x.date.slice(8, 10) + "/" + x.date.slice(5, 7)), datasets: ds },
     options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } } } } });
 }
 
@@ -232,11 +259,13 @@ async function renderStatsTab(){
 
   const floorNow = salaryFloorFor(localTodayISO());
   const hit = full.filter(r => { const f = salaryFloorFor(r.date); return f != null && r.after >= f; }).length;
+  const fullB = rows.filter(r => r.afterB != null);
+  const hitB = fullB.filter(r => { const f = salaryFloorFor(r.date); return f != null && r.afterB >= f; }).length;
   const k = document.getElementById("statKpis");
   if (k) k.innerHTML = [
     ["Μέσες πωλήσεις / ημέρα", insEur(insMean(rows.map(r => r.sales))), rows.length + " ημέρες · υπολογισμένες από μερίδες"],
     ["Μέσο καθαρό μετά ΦΠΑ", insEur(insMean(full.map(r => r.after))), full.length + " ημέρες με προμήθειες"],
-    ["Ημέρες ≥ μισθού", floorNow == null ? "—" : hit + " / " + full.length, floorNow == null ? "όρισε μισθό στο Στόχος → Μισθός" : "μισθός σήμερα " + insEur(floorNow)],
+    ["Ημέρες ≥ μισθού", floorNow == null ? "—" : "Α: " + hit + " / " + full.length + " · Β: " + hitB + " / " + fullB.length, floorNow == null ? "όρισε μισθό στο Στόχος → Μισθός" : "μισθός σήμερα " + insEur(floorNow) + " · Μέθοδος Α και Μέθοδος Β"],
     ["Είσπραξη − υπολογισμένες", withRec.length ? insGap(insMean(withRec.map(r => r.gap))) : "—", withRec.length ? "μέσος όρος " + withRec.length + " ημερών" : "καμία πραγματική είσπραξη ακόμη"]
   ].map(([l, v, s]) => '<div class="kpi"><div class="label">' + l + '</div><div class="value">' + v + '</div><div class="sub">' + insEsc(s) + "</div></div>").join("");
 
@@ -263,9 +292,9 @@ async function renderStatsTab(){
       const gap = r.gap == null ? "—" : '<span class="' + (r.gap >= 0 ? "gap-pos" : "gap-neg") + '">' + insGap(r.gap) + "</span> (" + (r.gapPct * 100).toFixed(1) + "%)";
       const vs = (r.after == null || f == null) ? "—" : '<span class="' + (r.after >= f ? "gap-pos" : "gap-neg") + '">' + insGap(r.after - f) + "</span>";
       return "<tr><td>" + r.date + "</td><td>" + INS_WEEKDAYS[r.wd].slice(0, 3) + "</td><td>" + r.portions + "</td><td>" + ch + "</td><td>" + insEur(r.sales) + "</td><td>" + rec + "</td><td>" + gap +
-        "</td><td>" + insEur(r.food) + "</td><td>" + insEur(r.comm) + "</td><td>" + insEur(r.fixed) + "</td><td>" + insEur(r.before) + "</td><td>" + insEur(r.vatDue) + "</td><td><b>" + insEur(r.after) + "</b></td><td>" + vs + "</td></tr>";
+        "</td><td>" + insEur(r.food) + "</td><td>" + insEur(r.comm) + "</td><td>" + insEur(r.fixed) + "</td><td>" + insEur(r.before) + "</td><td>" + insEur(r.vatDue) + "</td><td><b>" + insEur(r.after) + "</b></td><td><b>" + insEur(r.afterB) + "</b></td><td>" + vs + "</td></tr>";
     }).join("");
-    t.innerHTML = "<table><thead><tr><th>Ημέρα</th><th></th><th>Μερίδες</th><th>Κατ. / e-food / Wolt</th><th>Υπολογισμένες</th><th>Πραγματική είσπραξη</th><th>Διαφορά</th><th>Food</th><th>Προμήθειες</th><th>Σταθερά</th><th>Προ ΦΠΑ</th><th>ΦΠΑ</th><th>Μετά ΦΠΑ</th><th>vs μισθός</th></tr></thead><tbody>" + body + "</tbody></table>";
+    t.innerHTML = "<table><thead><tr><th>Ημέρα</th><th></th><th>Μερίδες</th><th>Κατ. / e-food / Wolt</th><th>Υπολογισμένες</th><th>Πραγματική είσπραξη</th><th>Διαφορά</th><th>Food</th><th>Προμήθειες</th><th>Σταθερά</th><th>Προ ΦΠΑ</th><th>ΦΠΑ</th><th>Μετά ΦΠΑ (Α)</th><th>Μετά ΦΠΑ (Β)</th><th>vs μισθός</th></tr></thead><tbody>" + body + "</tbody></table>";
   }
 
   const sb = document.getElementById("statSheets");
@@ -967,18 +996,25 @@ function goalRenderSuggest(hist, mix, wd, floor){
 }
 
 /*-------------------
-Purpose: Note under the trend chart: rolling mean, trend slope and the latest days vs the salary.
+Purpose: Note under the trend chart: rolling mean, trend slope and the latest days vs the salary,
+         computed from Method B (profitB_after), which covers the days after 21/11 (18/12/2026).
+         If no day has Method B, it falls back to Method A.
 On Input: none.
 On Output: none.
 ---------------------*/
 function goalRenderTrendNote(){
   const box = document.getElementById("goalTrendNote");
   if (!box) return;
-  const rows = insAllDayStats().filter(r => r.after != null);
+  const all = insAllDayStats();
+  const useB = all.some(r => r.afterB != null);
+  const rows = all.filter(r => (useB ? r.afterB : r.after) != null).map(r => ({ date: r.date, after: useB ? r.afterB : r.after }));
+  const method = useB ? "Μεθόδου Β" : "Μεθόδου Α";
+  const dm = d => d.slice(8, 10) + "/" + d.slice(5, 7);
   const last = rows.slice(-7);
   const avg = insMean(last.map(r => r.after)), tr = insTrend(rows.slice(-14).map(r => ({ date: r.date, y: r.after })));
   const f = salaryFloorFor(localTodayISO());
-  box.innerHTML = `<p class="ins-note">Μέσος τελευταίων ${last.length} αποθηκευμένων ημερών: <b>${insEur(avg)}</b>${f == null || avg == null ? "" : ' (<span class="' + (avg >= f ? "gap-pos" : "gap-neg") + '">' + insGap(avg - f) + "</span> vs μισθός)"} ·
+  const span = last.length ? " (" + dm(last[0].date) + "–" + dm(last[last.length - 1].date) + ")" : "";
+  box.innerHTML = `<p class="ins-note">Μέσος τελευταίων ${last.length} αποθηκευμένων ημερών ${method}${span}: <b>${insEur(avg)}</b>${f == null || avg == null ? "" : ' (<span class="' + (avg >= f ? "gap-pos" : "gap-neg") + '">' + insGap(avg - f) + "</span> vs μισθός " + insEur(f) + ")"} ·
     τάση ${tr ? (tr.slope >= 0 ? "+" : "−") + "€" + Math.abs(tr.slope).toFixed(2) + " / ημέρα (" + tr.n + " ημέρες)" : "— (χρειάζονται ≥3 ημέρες)"}.
     ${rows.length < INS_LOW_DAYS ? "Λίγες ημέρες με κενά μεταξύ τους: η τάση είναι ενδεικτική." : ""}</p>`;
 }
