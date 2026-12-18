@@ -191,6 +191,81 @@ function insTrend(rows){
 }
 
 /*-------------------
+Purpose: Date range chosen for one trend chart (from / to date inputs). Empty means no limit
+         on that side. Kept in memory while the admin page stays open.
+On Input: canvasId - String.
+On Output: { from: "YYYY-MM-DD"|"", to: "YYYY-MM-DD"|"" }.
+---------------------*/
+const insTrendRange = {};
+function insRangeOf(canvasId){
+  if (!insTrendRange[canvasId]) {
+    // Default: the current month, so the chart starts with few enough days to stay readable.
+    const today = (typeof localTodayISO === "function") ? localTodayISO() : new Date().toISOString().slice(0, 10);
+    insTrendRange[canvasId] = { from: today.slice(0, 7) + "-01", to: today };
+  }
+  return insTrendRange[canvasId];
+}
+
+/*-------------------
+Purpose: HTML of the «Από / Έως» date pickers and the «Όλες οι ημέρες» button above a trend chart.
+On Input: canvasId - String.
+On Output: String of HTML.
+---------------------*/
+function insRangeControls(canvasId){
+  const r = insRangeOf(canvasId);
+  return '<div class="ins-range" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px;font-size:13px">' +
+    '<label>Από <input type="date" value="' + r.from + '" onchange="insSetRange(\'' + canvasId + '\', \'from\', this.value)"></label>' +
+    '<label>Έως <input type="date" value="' + r.to + '" onchange="insSetRange(\'' + canvasId + '\', \'to\', this.value)"></label>' +
+    '<button type="button" class="btn-ghost" onclick="insSetRange(\'' + canvasId + '\', \'all\')">Όλες οι ημέρες</button>' +
+    '<button type="button" class="btn-ghost" onclick="insSetRange(\'' + canvasId + '\', \'month\')">Τρέχων μήνας</button>' +
+    '<span class="ins-note" id="' + canvasId + '-rangeInfo"></span></div>';
+}
+
+/*-------------------
+Purpose: Put the date-range controls above a trend chart once.
+On Input: canvasId - String.
+On Output: none.
+---------------------*/
+function insEnsureRangeControls(canvasId){
+  const cv = document.getElementById(canvasId);
+  if (!cv || document.getElementById(canvasId + "-range")) return;
+  const box = cv.parentElement;
+  const div = document.createElement("div");
+  div.id = canvasId + "-range";
+  div.innerHTML = insRangeControls(canvasId);
+  box.parentElement.insertBefore(div, box);
+}
+
+/*-------------------
+Purpose: Change the date range of one trend chart and redraw it.
+On Input: canvasId - String; field - "from" | "to" | "all" | "month"; val - "YYYY-MM-DD" for from/to.
+On Output: none.
+---------------------*/
+function insSetRange(canvasId, field, val){
+  const r = insRangeOf(canvasId);
+  if (field === "all") { r.from = ""; r.to = ""; }
+  else if (field === "month") {
+    const today = (typeof localTodayISO === "function") ? localTodayISO() : new Date().toISOString().slice(0, 10);
+    r.from = today.slice(0, 7) + "-01"; r.to = today;
+  } else r[field] = val || "";
+  const box = document.getElementById(canvasId + "-range");
+  if (box) box.innerHTML = insRangeControls(canvasId);
+  const rows = insAllDayStats();
+  insDrawTrend(canvasId, rows);
+  if (canvasId === "goalTrendChart" && typeof goalRenderTrendNote === "function") goalRenderTrendNote();
+}
+
+/*-------------------
+Purpose: Days of a trend chart inside its chosen date range.
+On Input: canvasId - String; rows - insDayStat rows.
+On Output: Array of insDayStat rows with date between from and to (inclusive).
+---------------------*/
+function insRowsInRange(canvasId, rows){
+  const r = insRangeOf(canvasId);
+  return rows.filter(x => (!r.from || x.date >= r.from) && (!r.to || x.date <= r.to));
+}
+
+/*-------------------
 Purpose: Rolling mean over the last n saved days that have a value for one method (by count of
          those days). Days without a value for that method stay null, so the line only has points
          on the days of its own method.
@@ -219,15 +294,26 @@ function insDrawTrend(canvasId, rows){
   const cv = document.getElementById(canvasId);
   if (!cv || typeof Chart === "undefined") return;
   if (insCharts[canvasId]) insCharts[canvasId].destroy();
-  const r = rows.filter(x => x.after != null || x.afterB != null);
+  insEnsureRangeControls(canvasId);
+  // Rolling means use the days before the range too, so the first points of the range are correct.
+  const allShown = rows.filter(x => x.after != null || x.afterB != null);
+  const r = insRowsInRange(canvasId, allShown);
+  const info = document.getElementById(canvasId + "-rangeInfo");
+  if (info) info.textContent = r.length ? r.length + " ημέρες · " + r[0].date.slice(8, 10) + "/" + r[0].date.slice(5, 7) + " – " + r[r.length - 1].date.slice(8, 10) + "/" + r[r.length - 1].date.slice(5, 7) : "καμία ημέρα σε αυτό το διάστημα";
   const after = r.map(x => x.after == null ? null : Math.round(x.after * 100) / 100);
   const afterB = r.map(x => x.afterB == null ? null : Math.round(x.afterB * 100) / 100);
+  const keep = new Set(r.map(x => x.date));
+  const rollOf = key => {
+    const vals = allShown.map(x => x[key] == null ? null : Math.round(x[key] * 100) / 100);
+    const roll = insRollingMethod(vals, 7);
+    return allShown.map((x, i) => keep.has(x.date) ? roll[i] : undefined).filter(v => v !== undefined);
+  };
   const floor = r.map(x => salaryFloorFor(x.date));
   const ds = [
     { type: "bar", label: "Μέθοδος Α, μετά ΦΠΑ", data: after, backgroundColor: after.map(v => v != null && v >= 0 ? "#6eaa7d" : "#e58a82") },
     { type: "bar", label: "Μέθοδος Β, μετά ΦΠΑ", data: afterB, backgroundColor: afterB.map(v => v != null && v >= 0 ? "#4f83c2" : "#d99a4e") },
-    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Α", data: insRollingMethod(after, 7), borderColor: "#2f6b3f", backgroundColor: "#2f6b3f", tension: .25, pointRadius: 2, spanGaps: true },
-    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Β", data: insRollingMethod(afterB, 7), borderColor: "#1f5fbf", backgroundColor: "#1f5fbf", tension: .25, pointRadius: 2, spanGaps: true }
+    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Α", data: rollOf("after"), borderColor: "#2f6b3f", backgroundColor: "#2f6b3f", tension: .25, pointRadius: 2, spanGaps: true },
+    { type: "line", label: "Μέσος 7 ημερών, Μέθοδος Β", data: rollOf("afterB"), borderColor: "#1f5fbf", backgroundColor: "#1f5fbf", tension: .25, pointRadius: 2, spanGaps: true }
   ];
   if (floor.some(v => v != null)) ds.push({ type: "line", label: "Μισθός (κατώτατο)", data: floor, borderColor: "#b42318", borderDash: [6, 4], pointRadius: 0 });
   insCharts[canvasId] = new Chart(cv, { data: { labels: r.map(x => x.date.slice(8, 10) + "/" + x.date.slice(5, 7)), datasets: ds },
@@ -998,7 +1084,8 @@ function goalRenderSuggest(hist, mix, wd, floor){
 /*-------------------
 Purpose: Note under the trend chart: rolling mean, trend slope and the latest days vs the salary,
          computed from Method B (profitB_after), which covers the days after 21/11 (18/12/2026).
-         If no day has Method B, it falls back to Method A.
+         If no day has Method B, it falls back to Method A. Only the days inside the date range
+         chosen above this chart are used.
 On Input: none.
 On Output: none.
 ---------------------*/
@@ -1007,7 +1094,7 @@ function goalRenderTrendNote(){
   if (!box) return;
   const all = insAllDayStats();
   const useB = all.some(r => r.afterB != null);
-  const rows = all.filter(r => (useB ? r.afterB : r.after) != null).map(r => ({ date: r.date, after: useB ? r.afterB : r.after }));
+  const rows = insRowsInRange("goalTrendChart", all).filter(r => (useB ? r.afterB : r.after) != null).map(r => ({ date: r.date, after: useB ? r.afterB : r.after }));
   const method = useB ? "Μεθόδου Β" : "Μεθόδου Α";
   const dm = d => d.slice(8, 10) + "/" + d.slice(5, 7);
   const last = rows.slice(-7);
