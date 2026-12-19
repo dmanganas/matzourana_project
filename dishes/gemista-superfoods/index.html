@@ -113,6 +113,25 @@
       }
       @media (prefers-reduced-motion: reduce) { body.mz-xmas header::before, body.mz-xmas header::after { animation: none; opacity: .92; } }
 
+      /* ===== Dish header logo + Christmas trees (19/12/2026) ===== */
+      header .dh-logo-row { --dh-h: 130px; display: flex; justify-content: center; align-items: flex-end; gap: 28px; margin: 10px auto 0; position: relative; z-index: 1; }
+      header .dh-logo { display: block; line-height: 0; }
+      header .dh-logo img { height: var(--dh-h); width: auto; display: block; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,.3); filter: drop-shadow(0 0 5px rgba(0,0,0,.2)); }
+      header .dh-logo .dh-logo-xmas { display: none; }
+      body.mz-xmas header .dh-logo .dh-logo-xmas { display: block; }
+      body.mz-xmas header .dh-logo .dh-logo-plain { display: none; }
+      header .dh-trees { display: none; align-items: flex-end; gap: 10px; pointer-events: none; }
+      body.mz-xmas header .dh-trees { display: flex; }
+      header .dh-trees-right { transform: scaleX(-1); }
+      header .dh-tree { display: block; line-height: 0; }
+      header .dh-tree img { display: block; width: auto; opacity: .94; }
+      header .dh-tree-spruce img { height: calc(var(--dh-h) * .985); }
+      header .dh-tree-ribbon img { height: calc(var(--dh-h) * .808); }
+      header .dh-tree-tiers img { height: calc(var(--dh-h) * .709); }
+      @media (min-width: 769px) and (max-width: 1200px) { header .dh-logo-row { --dh-h: 110px; gap: 18px; } header .dh-trees { gap: 8px; } }
+      @media (max-width: 768px) { header .dh-logo-row { --dh-h: 84px; gap: 8px; margin-top: 8px; } header .dh-trees { gap: 4px; } header .dh-tree-spruce img { height: calc(var(--dh-h) * .66); } header .dh-tree-ribbon img { height: calc(var(--dh-h) * .54); } header .dh-tree-tiers img { height: calc(var(--dh-h) * .475); } }
+      @media (max-width: 360px) { header .dh-tree-tiers { display: none; } }
+
       #mz-cookie-banner {
           display: none;
           position: fixed;
@@ -321,10 +340,10 @@
   ]
 }
   </script>
-  <script src="../../js/mz-consent.js?v=20261219a"></script>
+  <script src="../../js/mz-consent.js?v=20261219b"></script>
 </head>
 <body>
-  <header><a href="https://www.matzourana.gr/">Matzourana Eatery – Μαγειρείο Καλλιθέα</a></header>
+  <header><a href="https://www.matzourana.gr/">Matzourana Eatery – Μαγειρείο Καλλιθέα</a><div class="dh-logo-row"><div class="dh-trees dh-trees-left" aria-hidden="true"><picture class="dh-tree dh-tree-tiers"><source srcset="../../Logos/xmas/xmas-tree-tiers-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-tiers-art.png" alt="" width="199" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-spruce"><source srcset="../../Logos/xmas/xmas-tree-spruce-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-spruce-art.png" alt="" width="291" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-ribbon"><source srcset="../../Logos/xmas/xmas-tree-ribbon-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-ribbon-art.png" alt="" width="212" height="400" decoding="async"></picture></div><a class="dh-logo" href="https://www.matzourana.gr/" aria-label="Matzourana – Αρχική"><img class="dh-logo-xmas" src="../../MatzouranaImages/matzourana-xmas-movie-logo-poster.webp" alt="Matzourana" width="528" height="440" decoding="async"><img class="dh-logo-plain" src="../../MatzouranaImages/matzourana-autumn-october-movie-logo-poster.webp" alt="Matzourana" width="360" height="270" decoding="async"></a><div class="dh-trees dh-trees-right" aria-hidden="true"><picture class="dh-tree dh-tree-tiers"><source srcset="../../Logos/xmas/xmas-tree-tiers-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-tiers-art.png" alt="" width="199" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-spruce"><source srcset="../../Logos/xmas/xmas-tree-spruce-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-spruce-art.png" alt="" width="291" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-ribbon"><source srcset="../../Logos/xmas/xmas-tree-ribbon-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-ribbon-art.png" alt="" width="212" height="400" decoding="async"></picture></div></div></header>
   <main>
     <h1>Γεμιστά με superfoods στην Καλλιθέα – Matzourana</h1>
     <picture>
@@ -568,7 +587,7 @@
     if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   })({"db":"https://matzouranaeatery-ratings-default-rtdb.europe-west1.firebasedatabase.app","key":"gemista_superfoods","min":10,"font":"https://fonts.googleapis.com/css2?family=Mynerve&display=swap&text=0123456789.%CF%80%CF%81%CE%BF%CE%B2%CE%BF%CE%BB%CE%AD%CF%82"});
   </script>
-  <script defer src="../../js/mz-analytics.js?v=20261219a"></script>
-  <script defer src="../../js/mz-xmas.js?v=20261219a"></script>
+  <script defer src="../../js/mz-analytics.js?v=20261219b"></script>
+  <script defer src="../../js/mz-xmas.js?v=20261219b"></script>
 </body>
 </html>

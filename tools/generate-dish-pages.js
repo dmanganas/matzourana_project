@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261219a'; // bust caches when assets/titles change
+const ASSET_V = '20261219b'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -844,6 +844,58 @@ const XMAS_CSS = `/* ===== Christmas decor on dish pages (15/12/2026). Switch: M
       @media (prefers-reduced-motion: reduce) { body.mz-xmas header::before, body.mz-xmas header::after { animation: none; opacity: .92; } }
 `;
 
+/*-------------------
+Purpose: Header logo row of every dish page (19/12/2026, Dimitris: «in every dish Page on the header
+         put the matzourana logo bellow the Matzourana Eatery with XMas trees as in the main page»).
+         Under the «Matzourana Eatery – Μαγειρείο Καλλιθέα» link it shows the Matzourana logo, linked
+         to the home page, with the same three cream pencil-sketch trees (Logos/xmas/: tiers, spruce,
+         ribbon) on each side as partials/header.html; the right grove is mirrored like the main page.
+         Seasonal: the trees and the Christmas logo (first frame of the xmas logo video) show only while
+         js/mz-xmas.js sets body.mz-xmas; out of season the trees are hidden and the default autumn
+         logo poster (the main page's no-JS fallback) is shown instead. All paths are relative
+         (../../) so they work from /dishes/<slug>/index.html. Trees are decorative (aria-hidden).
+On Input: none (constant).
+On Output: String, HTML placed inside <header> right after the site link.
+---------------------*/
+const DISH_HEADER_LOGO_HTML = '<div class="dh-logo-row">'
+  + '<div class="dh-trees dh-trees-left" aria-hidden="true"><picture class="dh-tree dh-tree-tiers"><source srcset="../../Logos/xmas/xmas-tree-tiers-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-tiers-art.png" alt="" width="199" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-spruce"><source srcset="../../Logos/xmas/xmas-tree-spruce-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-spruce-art.png" alt="" width="291" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-ribbon"><source srcset="../../Logos/xmas/xmas-tree-ribbon-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-ribbon-art.png" alt="" width="212" height="400" decoding="async"></picture></div>'
+  + '<a class="dh-logo" href="https://www.matzourana.gr/" aria-label="Matzourana – Αρχική">'
+  + '<img class="dh-logo-xmas" src="../../MatzouranaImages/matzourana-xmas-movie-logo-poster.webp" alt="Matzourana" width="528" height="440" decoding="async">'
+  + '<img class="dh-logo-plain" src="../../MatzouranaImages/matzourana-autumn-october-movie-logo-poster.webp" alt="Matzourana" width="360" height="270" decoding="async">'
+  + '</a>'
+  + '<div class="dh-trees dh-trees-right" aria-hidden="true"><picture class="dh-tree dh-tree-tiers"><source srcset="../../Logos/xmas/xmas-tree-tiers-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-tiers-art.png" alt="" width="199" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-spruce"><source srcset="../../Logos/xmas/xmas-tree-spruce-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-spruce-art.png" alt="" width="291" height="400" decoding="async"></picture><picture class="dh-tree dh-tree-ribbon"><source srcset="../../Logos/xmas/xmas-tree-ribbon-art.webp" type="image/webp"><img src="../../Logos/xmas/xmas-tree-ribbon-art.png" alt="" width="212" height="400" decoding="async"></picture></div>'
+  + '</div>';
+
+/*-------------------
+Purpose: CSS of the dish page header logo row (DISH_HEADER_LOGO_HTML). The logo sits centred under
+         the site link with the same soft shadow and rounding as .logo-video on the main page; the tree
+         groves stand beside it, bottoms lined up with the logo, keeping the main page height ratios
+         (spruce 98.5%, ribbon 80.8%, tiers 70.9% of the logo height). Compact sizes: logo 130px high
+         on desktop, 110px on tablets / iPad (769–1200px), 84px on phones (≤768px, smaller groves).
+         Gated by body.mz-xmas: the trees and the Christmas logo only while the season is on.
+On Input: none (constant).
+On Output: String, CSS rules, inserted into the <style> of every dish page after XMAS_CSS.
+---------------------*/
+const DISH_HEADER_CSS = `/* ===== Dish header logo + Christmas trees (19/12/2026) ===== */
+      header .dh-logo-row { --dh-h: 130px; display: flex; justify-content: center; align-items: flex-end; gap: 28px; margin: 10px auto 0; position: relative; z-index: 1; }
+      header .dh-logo { display: block; line-height: 0; }
+      header .dh-logo img { height: var(--dh-h); width: auto; display: block; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,.3); filter: drop-shadow(0 0 5px rgba(0,0,0,.2)); }
+      header .dh-logo .dh-logo-xmas { display: none; }
+      body.mz-xmas header .dh-logo .dh-logo-xmas { display: block; }
+      body.mz-xmas header .dh-logo .dh-logo-plain { display: none; }
+      header .dh-trees { display: none; align-items: flex-end; gap: 10px; pointer-events: none; }
+      body.mz-xmas header .dh-trees { display: flex; }
+      header .dh-trees-right { transform: scaleX(-1); }
+      header .dh-tree { display: block; line-height: 0; }
+      header .dh-tree img { display: block; width: auto; opacity: .94; }
+      header .dh-tree-spruce img { height: calc(var(--dh-h) * .985); }
+      header .dh-tree-ribbon img { height: calc(var(--dh-h) * .808); }
+      header .dh-tree-tiers img { height: calc(var(--dh-h) * .709); }
+      @media (min-width: 769px) and (max-width: 1200px) { header .dh-logo-row { --dh-h: 110px; gap: 18px; } header .dh-trees { gap: 8px; } }
+      @media (max-width: 768px) { header .dh-logo-row { --dh-h: 84px; gap: 8px; margin-top: 8px; } header .dh-trees { gap: 4px; } header .dh-tree-spruce img { height: calc(var(--dh-h) * .66); } header .dh-tree-ribbon img { height: calc(var(--dh-h) * .54); } header .dh-tree-tiers img { height: calc(var(--dh-h) * .475); } }
+      @media (max-width: 360px) { header .dh-tree-tiers { display: none; } }
+`;
+
 function page(key, allKeys) {
   const d = DISHES[key];
   const img = photoOf(key);
@@ -971,6 +1023,7 @@ function page(key, allKeys) {
     .cookie-links a { color: #4A5D4A; }
       /* ===== Cookie consent banner (MMB-57) ===== */
       ${XMAS_CSS}
+      ${DISH_HEADER_CSS}
       #mz-cookie-banner {
           display: none;
           position: fixed;
@@ -1058,7 +1111,7 @@ ${JSON.stringify(ld, null, 2)}
   <script src="../../js/mz-consent.js?v=${ASSET_V}"></script>
 </head>
 <body>
-  <header><a href="${SITE}">Matzourana Eatery – Μαγειρείο Καλλιθέα</a></header>
+  <header><a href="${SITE}">Matzourana Eatery – Μαγειρείο Καλλιθέα</a>${DISH_HEADER_LOGO_HTML}</header>
   <main>
     <h1>${esc(el.name)} στην Καλλιθέα – Matzourana</h1>
     ${picture}
