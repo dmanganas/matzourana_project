@@ -17,20 +17,21 @@
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
     "moschari_kokkinisto",
-    "psarosoupa",
-    "patsas_anamiktos",
+    "kreatosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
+    "kokoras_hilopites",
+    "patsas_anamiktos",
+    "papoutsakia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "keftedakia_saltsa",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "giantes",
-    "arakas_lemonatos",
+    "melitzanes_imam",
     "spanakorizo",
+    "arakas_lemonatos",
     "revithia",
     "fasolada"
 ];
@@ -39,19 +40,21 @@ const currentDailyMenu = [
 const currentHighlights = [
     "line",
     "moschari_kokkinisto",
-    "psarosoupa",
+    "kreatosoupa",
     "bifteki_moscharisia",
-    "kokoras_krasatos",
+    "kokoras_hilopites",
+    "patsas_anamiktos",
+    "papoutsakia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "keftedakia_saltsa",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "giantes",
-    "arakas_lemonatos",
+    "melitzanes_imam",
     "spanakorizo",
+    "arakas_lemonatos",
     "revithia",
     "fasolada"
 ];
@@ -453,7 +456,8 @@ const dishImageMap = {
 // When a real photo is added to dishImageMap, remove the key from here.
 const dishPagesNoPhoto = [
     "moscharaki_noua_with_rice",  // greek-dish-32 was a copy of 28 (no rice) - removed 2026-10-20
-    "choirines_brizoles"          // greek-dish-13 is the grilled chop - moved to brizola_choirini 2026-10-29
+    "choirines_brizoles",         // greek-dish-13 is the grilled chop - moved to brizola_choirini 2026-10-29
+    "patsas_anamiktos"            // Πατσάς ανάμικτος - page linked 2026-12-19, photo to follow
 ];
 
 // ==================== DISH PAGE / PHOTO ALIASES ====================
@@ -968,6 +972,11 @@ const highlightsCatalog = {
         icons: ["dish/meat.png", "dish/girl-soup-tight.png"],
         el: "Πατσάς <br> βραστός",
         en: "Boiled <br> Tripe Soup"
+    },
+    "patsas_anamiktos": {
+        icons: ["dish/meat.png", "dish/girl-soup-tight.png"],
+        el: "Πατσάς <br> ανάμικτος",
+        en: "Mixed <br> Tripe Soup"
     },
     "magiritsa": {
         icons: ["dish/meat.png", "dish/girl-soup-tight.png"],
