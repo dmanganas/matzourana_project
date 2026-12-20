@@ -1196,23 +1196,52 @@ function applySeasonalDecor() {
 // ===== HOME =====
 
 /*-------------------
-Purpose: Monday Christmas treat inside the notebook: the sleeping Matzourana video
+Purpose: Seasonal YouTube Shorts for the Monday notebook: which Short plays inline after
+         the sleeping Matzourana video (Videos/Matzourana_Monday.mp4), per live logo theme.
+On Input: none (constant table, keyed by theme id from matzourana_messages.js).
+On Output: Object - themeId -> { id: YouTube video id, el: Greek title, en: English title }.
+          theme_xmas (12-15..01-06) -> "Let Christmas Ride On!" (i0nDRwIKk6w);
+          theme_winter_december (12-01..12-31) and theme_winter_january (01-01..02-29)
+          -> "Winter Hero Matzourana" (Y2sTOF5MLqk).
+Used by: getMondayShort().
+---------------------*/
+const MONDAY_SHORTS = {
+    theme_xmas: { id: 'i0nDRwIKk6w', el: 'Ας έρθουν τα Χριστούγεννα! 🎄', en: 'Let Christmas Ride On! 🎄' },
+    theme_winter_december: { id: 'Y2sTOF5MLqk', el: 'Η Χειμερινή Ηρωίδα ❄️', en: 'Winter Hero Matzourana ❄️' },
+    theme_winter_january: { id: 'Y2sTOF5MLqk', el: 'Η Χειμερινή Ηρωίδα ❄️', en: 'Winter Hero Matzourana ❄️' }
+};
+
+/*-------------------
+Purpose: Find the Monday notebook Short for the live logo theme.
+On Input: none. Uses getLiveLogoTheme() (matzourana_messages.js themes, ?testDate aware).
+On Output: Object { id, el, en } from MONDAY_SHORTS, or null when the live theme has
+          no Monday Short (the normal looping Monday video then stays).
+Used by: initMondayXmasShort(), startMondayXmasShort().
+---------------------*/
+function getMondayShort() {
+    const theme = (typeof getLiveLogoTheme === 'function') ? getLiveLogoTheme() : null;
+    return (theme && MONDAY_SHORTS[theme.id]) || null;
+}
+
+/*-------------------
+Purpose: Monday seasonal treat inside the notebook: the sleeping Matzourana video
          (Videos/Matzourana_Monday.mp4) plays ONCE, then the same .nb-monday-video frame
-         switches to the YouTube Short "Let Christmas Ride On!" (i0nDRwIKk6w), played
-         inline from YouTube without leaving the site.
+         switches to the seasonal YouTube Short from getMondayShort() - Christmas:
+         "Let Christmas Ride On!" (i0nDRwIKk6w); Winter: "Winter Hero Matzourana"
+         (Y2sTOF5MLqk) - played inline from YouTube without leaving the site.
 On Input: wrap - the .nb-monday-video element built by renderDailyHighlights;
           lang - 'el' | 'en'.
-On Output: Boolean - true when the Christmas mode was set up (the caller then leaves
+On Output: Boolean - true when the seasonal Short mode was set up (the caller then leaves
           the video without loop), false to keep the normal looping Monday video.
-Side effects: only while theme_xmas is the live logo theme and the visitor does not ask
+Side effects: only while the live logo theme has a Monday Short (theme_xmas,
+          theme_winter_december, theme_winter_january) and the visitor does not ask
           for reduced motion. Remembers the first pointerdown / keydown on the page
           (window.mzUserGesture) so sound may start unmuted; on 'ended' of the Monday
           video calls startMondayXmasShort().
 Used by: renderDailyHighlights() (Mondays only).
 ---------------------*/
 function initMondayXmasShort(wrap, lang) {
-    const theme = (typeof getLiveLogoTheme === 'function') ? getLiveLogoTheme() : null;
-    if (!theme || theme.id !== 'theme_xmas') return false;
+    if (!getMondayShort()) return false;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (!window.mzGestureHooked) {
         window.mzGestureHooked = true;
@@ -1227,7 +1256,8 @@ function initMondayXmasShort(wrap, lang) {
 
 /*-------------------
 Purpose: Replace the ended Monday video with an inline YouTube IFrame API player for
-         i0nDRwIKk6w in the SAME 9:16 notebook frame, with title, sound and replay controls.
+         the seasonal Short from getMondayShort() (i0nDRwIKk6w Christmas / Y2sTOF5MLqk
+         Winter) in the SAME 9:16 notebook frame, with title, sound and replay controls.
 On Input: wrap - the .nb-monday-video element; lang - 'el' | 'en'.
 On Output: none.
 Side effects: adds .nb-xmas to wrap, builds title + .nb-xs-frame + controls, loads
@@ -1240,7 +1270,9 @@ Used by: initMondayXmasShort().
 function startMondayXmasShort(wrap, lang) {
     if (!wrap.isConnected || wrap.classList.contains('nb-xmas')) return;
     const en = lang === 'en';
-    const titleEl = 'Ας έρθουν τα Χριστούγεννα! 🎄', titleEn = 'Let Christmas Ride On! 🎄';
+    const short = getMondayShort();
+    if (!short) return;
+    const titleEl = short.el, titleEn = short.en;
     const id = 'nb-xs-player-' + Date.now();
     wrap.classList.add('nb-xmas');
     wrap.innerHTML =
@@ -1264,7 +1296,7 @@ function startMondayXmasShort(wrap, lang) {
     const build = () => {
         if (!document.getElementById(id)) return;
         player = new YT.Player(id, {
-            videoId: 'i0nDRwIKk6w', width: '100%', height: '100%',
+            videoId: short.id, width: '100%', height: '100%',
             playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
             events: {
                 onReady: e => {
@@ -1318,8 +1350,8 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           Does nothing if that element is not on the page. Then asks
           scheduleMusicStoriesFit() to re-fit the Music Stories (the notebook height
           may have changed).
-          On Mondays during theme_xmas the sleeping Matzourana video plays once and then
-          initMondayXmasShort() swaps the frame to the "Let Christmas Ride On!" Short.
+          On Mondays during theme_xmas / winter themes the sleeping Matzourana video plays
+          once and then initMondayXmasShort() swaps the frame to the seasonal Short.
 Used by: initPage('home') and the 'languageChange' event.
 ---------------------*/
 function renderDailyHighlights() {
