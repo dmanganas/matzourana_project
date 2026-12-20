@@ -1196,6 +1196,96 @@ function applySeasonalDecor() {
 // ===== HOME =====
 
 /*-------------------
+Purpose: Monday Christmas treat inside the notebook: the sleeping Matzourana video
+         (Videos/Matzourana_Monday.mp4) plays ONCE, then the same .nb-monday-video frame
+         switches to the YouTube Short "Let Christmas Ride On!" (i0nDRwIKk6w), played
+         inline from YouTube without leaving the site.
+On Input: wrap - the .nb-monday-video element built by renderDailyHighlights;
+          lang - 'el' | 'en'.
+On Output: Boolean - true when the Christmas mode was set up (the caller then leaves
+          the video without loop), false to keep the normal looping Monday video.
+Side effects: only while theme_xmas is the live logo theme and the visitor does not ask
+          for reduced motion. Remembers the first pointerdown / keydown on the page
+          (window.mzUserGesture) so sound may start unmuted; on 'ended' of the Monday
+          video calls startMondayXmasShort().
+Used by: renderDailyHighlights() (Mondays only).
+---------------------*/
+function initMondayXmasShort(wrap, lang) {
+    const theme = (typeof getLiveLogoTheme === 'function') ? getLiveLogoTheme() : null;
+    if (!theme || theme.id !== 'theme_xmas') return false;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (!window.mzGestureHooked) {
+        window.mzGestureHooked = true;
+        const mark = () => { window.mzUserGesture = true; };
+        ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, mark, { once: true, passive: true }));
+    }
+    const video = wrap.querySelector('video');
+    if (!video) return false;
+    video.addEventListener('ended', () => startMondayXmasShort(wrap, lang), { once: true });
+    return true;
+}
+
+/*-------------------
+Purpose: Replace the ended Monday video with an inline YouTube IFrame API player for
+         i0nDRwIKk6w in the SAME 9:16 notebook frame, with title, sound and replay controls.
+On Input: wrap - the .nb-monday-video element; lang - 'el' | 'en'.
+On Output: none.
+Side effects: adds .nb-xmas to wrap, builds title + .nb-xs-frame + controls, loads
+          https://www.youtube.com/iframe_api once. Player: autoplay=1, mute=1, playsinline=1,
+          rel=0, enablejsapi=1. If the visitor already tapped / pressed a key it calls
+          unMute + setVolume(100) + playVideo; whenever the player is still muted the
+          "🔊 Ήχος / Sound" button shows and unmutes on one tap (then hides). ↻ replays.
+Used by: initMondayXmasShort().
+---------------------*/
+function startMondayXmasShort(wrap, lang) {
+    if (!wrap.isConnected || wrap.classList.contains('nb-xmas')) return;
+    const en = lang === 'en';
+    const titleEl = 'Ας έρθουν τα Χριστούγεννα! 🎄', titleEn = 'Let Christmas Ride On! 🎄';
+    const id = 'nb-xs-player-' + Date.now();
+    wrap.classList.add('nb-xmas');
+    wrap.innerHTML =
+        '<p class="nb-xs-title lang" data-el="' + titleEl + '" data-en="' + titleEn + '">' + (en ? titleEn : titleEl) + '</p>' +
+        '<div class="nb-xs-frame"><div id="' + id + '"></div></div>' +
+        '<div class="nb-xs-bar">' +
+        '<button type="button" class="nb-xs-sound lang" data-el="🔊 Ήχος" data-en="🔊 Sound">' + (en ? '🔊 Sound' : '🔊 Ήχος') + '</button>' +
+        '<button type="button" class="nb-xs-replay" aria-label="' + (en ? 'Replay' : 'Ξανά') + '" title="' + (en ? 'Replay' : 'Ξανά') + '">↻</button>' +
+        '</div>';
+    const soundBtn = wrap.querySelector('.nb-xs-sound');
+    let player = null;
+    soundBtn.addEventListener('click', () => {
+        if (!player) return;
+        player.unMute(); player.setVolume(100); player.playVideo();
+        soundBtn.hidden = true;
+    });
+    wrap.querySelector('.nb-xs-replay').addEventListener('click', () => {
+        if (!player) return;
+        player.seekTo(0, true); player.playVideo();
+    });
+    const build = () => {
+        if (!document.getElementById(id)) return;
+        player = new YT.Player(id, {
+            videoId: 'i0nDRwIKk6w', width: '100%', height: '100%',
+            playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
+            events: {
+                onReady: e => {
+                    if (window.mzUserGesture) { e.target.unMute(); e.target.setVolume(100); }
+                    e.target.playVideo();
+                    setTimeout(() => { soundBtn.hidden = !e.target.isMuted(); }, 600);
+                }
+            }
+        });
+    };
+    if (window.YT && window.YT.Player) { build(); return; }
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); build(); };
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(s);
+    }
+}
+
+/*-------------------
 Purpose: Flatten a highlight label: drop forced <br> so the name can wrap naturally,
          and remove a soft hyphen immediately before a <br> ("Λαχανο- <br> ντολμάδες"
          becomes "Λαχανοντολμάδες", not "Λαχανο- ντολμάδες").
@@ -1228,6 +1318,8 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           Does nothing if that element is not on the page. Then asks
           scheduleMusicStoriesFit() to re-fit the Music Stories (the notebook height
           may have changed).
+          On Mondays during theme_xmas the sleeping Matzourana video plays once and then
+          initMondayXmasShort() swaps the frame to the "Let Christmas Ride On!" Short.
 Used by: initPage('home') and the 'languageChange' event.
 ---------------------*/
 function renderDailyHighlights() {
@@ -1298,6 +1390,11 @@ function renderDailyHighlights() {
         videoWrap.innerHTML = '<video src="Videos/Matzourana_Monday.mp4" poster="Videos/matzourana-monday-poster.jpg" autoplay muted loop playsinline preload="metadata" ' +
             'aria-label="' + aria + '"></video>';
         body.appendChild(videoWrap);
+        // Christmas: play the sleeping Matzourana once, then the YouTube Short in the same frame.
+        if (initMondayXmasShort(videoWrap, lang)) {
+            const mv = videoWrap.querySelector('video');
+            mv.loop = false; mv.removeAttribute('loop');
+        }
     } else if (isClosed) {
         const texts = closedInfo.texts;
         const closed = document.createElement('p');
