@@ -16,47 +16,44 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
-    "moschari_kokkinisto",
+    "moschari_giouvesti",
+    "moschari_lemonato",
     "kreatosoupa",
-    "bifteki_moscharisia",
     "kokoras_hilopites",
-    "patsas_anamiktos",
-    "papoutsakia",
+    "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
     "soutzoukakia",
+    "kolokythakia_gemista",
     "lachanontolmades",
     "giouvarlakia",
+    "gavros_lemonatos",
     "kotosoupa",
-    "melitzanes_imam",
-    "spanakorizo",
-    "arakas_lemonatos",
-    "revithia",
-    "fasolada"
+    "briam",
+    "fasolada",
+    "fakes"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
-    "moschari_kokkinisto",
+    "moschari_giouvesti",
+    "moschari_lemonato",
     "kreatosoupa",
-    "bifteki_moscharisia",
     "kokoras_hilopites",
-    "patsas_anamiktos",
-    "papoutsakia",
+    "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
     "soutzoukakia",
+    "kolokythakia_gemista",
     "lachanontolmades",
     "giouvarlakia",
     "kotosoupa",
-    "melitzanes_imam",
-    "spanakorizo",
-    "arakas_lemonatos",
-    "revithia",
-    "fasolada"
+    "briam",
+    "fasolada",
+    "fakes"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
