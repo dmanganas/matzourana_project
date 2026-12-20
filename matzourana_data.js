@@ -50,6 +50,7 @@ const currentHighlights = [
     "kolokythakia_gemista",
     "lachanontolmades",
     "giouvarlakia",
+    "gavros_lemonatos",
     "kotosoupa",
     "briam",
     "fasolada",
@@ -1126,6 +1127,11 @@ const highlightsCatalog = {
         icons: ["dish/fish.png", "dish/oven.png"],
         el: "Φιλέτο <br> λαβράκι <br> στο φούρνο",
         en: "Sea Bass Fillet <br> in the Oven"
+    },
+    "gavros_lemonatos": {
+        icons: ["dish/fish.png", "dish/oven.png"],
+        el: "Γαύρος φρέσκος <br> λεμονάτος",
+        en: "Fresh Anchovies <br> with Lemon"
     },
 
 };
