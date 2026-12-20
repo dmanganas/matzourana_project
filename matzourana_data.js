@@ -184,6 +184,7 @@ const menuCatalog = {
     "ksifias_lemonatos": { category: "seafood", el: "Ξιφίας λεμονάτος <br><br> (Τρυφερός ξιφίας μαγειρεμένος με λεμόνι, ελαιόλαδο και αρωματικά, προσφέροντας μια δροσερή και ισορροπημένη γεύση)", en: "Swordfish in Lemon Sauce <br><br> (Tender swordfish cooked with lemon, olive oil, and aromatic herbs, offering a fresh and well-balanced flavor)", price: "€15.50" },
     "ksifias_fournou_patates": { category: "seafood", el: "Ξιφίας στο φούρνο με πατάτες <br><br> (Τρυφερός ξιφίας ψημένος στο φούρνο με πατάτες, ελαιόλαδο και μυρωδικά)", en: "Oven-baked swordfish with potatoes <br><br> (Tender swordfish baked in the oven with potatoes, olive oil and herbs)", price: "€13.50" },
     "gavros_lemonatos": { category: "seafood", el: "Γαύρος φρέσκος λεμονάτος <br><br> (Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά!)", en: "Fresh Anchovies with Lemon <br><br> (With fresh lemon, olive oil, and herbs)", price: "€9.00" },
+    "gavros_tiganitos": { category: "seafood", el: "Γαύρος φρέσκος τηγανητός <br><br> (Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι!)", en: "Fresh Fried Anchovies <br><br> (Crispy fresh anchovies served with fresh lemon)", price: "€9.00" },
     "perka_plaki": { category: "seafood", el: "Πέρκα πλακί <br><br> (Με φρέσκια ντομάτα και μυρωδικά, στη γάστρα για έξτρα νοστιμιά!)", en: "Baked Perch <br><br> (With fresh tomato and herbs, baked in a clay pot for extra deliciousness)", price: "€10.00" },
     "perka_lemonati": { category: "seafood", el: "Πέρκα Λεμονάτη <br><br> (Με φρέσκο λεμόνι και μυρωδικά, στη γάστρα για έξτρα νοστιμιά!)", en: "Lemon Perch <br><br> (With fresh lemon and herbs, baked in a clay pot for extra deliciousness)", price: "€12.50" },
     "perka_fournou": { category: "seafood", el: "Πέρκα στο φούρνο <br><br> (Με ελαιόλαδο, φρέσκο λεμόνι και μυρωδικά, ψημένη στο φούρνο)", en: "Baked Perch in the Oven <br><br> (With olive oil, fresh lemon and herbs, baked in the oven)", price: "€13.50" },
@@ -359,6 +360,10 @@ const dishImageMap = {
     "gavros_lemonatos": {
         file: "web/greek-dish-66.webp",
         alt: "Γαύρος φρέσκος λεμονάτος - Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά, Matzourana Καλλιθέα | Fresh Anchovies with Lemon - With fresh lemon, olive oil and herbs, Matzourana Kallithea"
+    },
+    "gavros_tiganitos": {
+        file: "web/greek-dish-94.webp",
+        alt: "Γαύρος φρέσκος τηγανητός - Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι, Matzourana Καλλιθέα | Fresh Fried Anchovies - Crispy fresh anchovies served with fresh lemon, Matzourana Kallithea"
     },
     "ksifias_lemonatos": {
         file: "web/greek-dish-38.webp",
@@ -1133,6 +1138,11 @@ const highlightsCatalog = {
         el: "Γαύρος φρέσκος <br> λεμονάτος",
         en: "Fresh Anchovies <br> with Lemon"
     },
+    "gavros_tiganitos": {
+        icons: ["dish/fish.png", "dish/pan.png"],
+        el: "Γαύρος φρέσκος <br> τηγανητός",
+        en: "Fresh Fried <br> Anchovies"
+    },
 
 };
 
@@ -1164,7 +1174,7 @@ const imageList = [
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
     'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp',
-    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp'
+    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp', 'DishImages/web/greek-dish-94.webp'
 ];
 
 const dishAlts = {
@@ -1233,6 +1243,7 @@ const dishAlts = {
     'DishImages/web/greek-dish-64.webp': "Χωριάτικη σαλάτα - (Ντομάτα, αγγούρι, πράσινη πιπεριά, κρεμμύδι, ελιές, φέτα και ρίγανη) Matzourana Καλλιθέα | Greek Village Salad - (Tomato, cucumber, green pepper, onion, olives, feta and oregano) Matzourana Kallithea",
     'DishImages/web/greek-dish-65.webp': "Τυροκροκέτες με 4 τυριά - (Χειροποίητες τραγανές κροκέτες με 4 τυριά και σως μαντζουράνα) Matzourana Καλλιθέα | Four-Cheese Croquettes - (Handmade crispy croquettes with four cheeses and marjoram sauce) Matzourana Kallithea",
     'DishImages/web/greek-dish-66.webp': "Γαύρος φρέσκος λεμονάτος - (Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά) Matzourana Καλλιθέα | Fresh Anchovies with Lemon - (With fresh lemon, olive oil and herbs) Matzourana Kallithea",
+    'DishImages/web/greek-dish-94.webp': "Γαύρος φρέσκος τηγανητός - (Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι) Matzourana Καλλιθέα | Fresh Fried Anchovies - (Crispy fresh anchovies served with fresh lemon) Matzourana Kallithea",
     'DishImages/web/greek-dish-67.webp': "Χοιρινό φρικασέ - (Χοιρινό φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο) Matzourana Καλλιθέα | Pork Fricassee - (Pork fricassee with fresh lettuce and wild greens in egg-lemon sauce) Matzourana Kallithea",
     'DishImages/web/greek-dish-68.webp': "Τζατζίκι χειροποίητο - (Με ελαιόλαδο, μια ελιά και άνηθο) Matzourana Καλλιθέα | Homemade Tzatziki - (With olive oil, an olive and dill) Matzourana Kallithea",
     'DishImages/web/greek-dish-69.webp': "Αντίδια - (Βραστά αντίδια με ελαιόλαδο και λεμόνι) Matzourana Καλλιθέα | Endive Greens - (Boiled endive greens with olive oil and lemon) Matzourana Kallithea",
