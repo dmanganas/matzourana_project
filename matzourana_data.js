@@ -361,6 +361,10 @@ const dishImageMap = {
         file: "web/greek-dish-66.webp",
         alt: "Γαύρος φρέσκος λεμονάτος - Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά, Matzourana Καλλιθέα | Fresh Anchovies with Lemon - With fresh lemon, olive oil and herbs, Matzourana Kallithea"
     },
+    "patsas_anamiktos": {
+        file: "web/greek-dish-95.webp",
+        alt: "Πατσάς ανάμικτος - Με μοσχάρι και αρνί, λεμονάτος, Matzourana Καλλιθέα | Mixed Tripe Soup - With beef and lamb, with lemon, Matzourana Kallithea"
+    },
     "gavros_tiganitos": {
         file: "web/greek-dish-94.webp",
         alt: "Γαύρος φρέσκος τηγανητός - Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι, Matzourana Καλλιθέα | Fresh Fried Anchovies - Crispy fresh anchovies served with fresh lemon, Matzourana Kallithea"
@@ -459,8 +463,7 @@ const dishImageMap = {
 // When a real photo is added to dishImageMap, remove the key from here.
 const dishPagesNoPhoto = [
     "moscharaki_noua_with_rice",  // greek-dish-32 was a copy of 28 (no rice) - removed 2026-10-20
-    "choirines_brizoles",         // greek-dish-13 is the grilled chop - moved to brizola_choirini 2026-10-29
-    "patsas_anamiktos"            // Πατσάς ανάμικτος - page linked 2026-12-19, photo to follow
+    "choirines_brizoles"          // greek-dish-13 is the grilled chop - moved to brizola_choirini 2026-10-29
 ];
 
 // ==================== DISH PAGE / PHOTO ALIASES ====================
@@ -1174,7 +1177,7 @@ const imageList = [
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
     'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp',
-    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp', 'DishImages/web/greek-dish-94.webp'
+    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp', 'DishImages/web/greek-dish-94.webp', 'DishImages/web/greek-dish-95.webp'
 ];
 
 const dishAlts = {
@@ -1244,6 +1247,7 @@ const dishAlts = {
     'DishImages/web/greek-dish-65.webp': "Τυροκροκέτες με 4 τυριά - (Χειροποίητες τραγανές κροκέτες με 4 τυριά και σως μαντζουράνα) Matzourana Καλλιθέα | Four-Cheese Croquettes - (Handmade crispy croquettes with four cheeses and marjoram sauce) Matzourana Kallithea",
     'DishImages/web/greek-dish-66.webp': "Γαύρος φρέσκος λεμονάτος - (Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά) Matzourana Καλλιθέα | Fresh Anchovies with Lemon - (With fresh lemon, olive oil and herbs) Matzourana Kallithea",
     'DishImages/web/greek-dish-94.webp': "Γαύρος φρέσκος τηγανητός - (Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι) Matzourana Καλλιθέα | Fresh Fried Anchovies - (Crispy fresh anchovies served with fresh lemon) Matzourana Kallithea",
+    'DishImages/web/greek-dish-95.webp': "Πατσάς ανάμικτος - Με μοσχάρι και αρνί, λεμονάτος, Matzourana Καλλιθέα | Mixed Tripe Soup - With beef and lamb, with lemon, Matzourana Kallithea",
     'DishImages/web/greek-dish-67.webp': "Χοιρινό φρικασέ - (Χοιρινό φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο) Matzourana Καλλιθέα | Pork Fricassee - (Pork fricassee with fresh lettuce and wild greens in egg-lemon sauce) Matzourana Kallithea",
     'DishImages/web/greek-dish-68.webp': "Τζατζίκι χειροποίητο - (Με ελαιόλαδο, μια ελιά και άνηθο) Matzourana Καλλιθέα | Homemade Tzatziki - (With olive oil, an olive and dill) Matzourana Kallithea",
     'DishImages/web/greek-dish-69.webp': "Αντίδια - (Βραστά αντίδια με ελαιόλαδο και λεμόνι) Matzourana Καλλιθέα | Endive Greens - (Boiled endive greens with olive oil and lemon) Matzourana Kallithea",
