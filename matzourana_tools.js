@@ -1203,7 +1203,7 @@ On Output: Object - themeId -> { id: YouTube video id, el: Greek title, en: Engl
           theme_xmas (12-15..01-06) -> "Let Christmas Ride On!" (i0nDRwIKk6w);
           theme_winter_december (12-01..12-31) and theme_winter_january (01-01..02-29)
           -> "Winter Hero Matzourana" (Y2sTOF5MLqk).
-Used by: getMondayShort().
+Used by: getMondayShorts().
 ---------------------*/
 const MONDAY_SHORTS = {
     theme_xmas: { id: 'i0nDRwIKk6w', el: 'Ας έρθουν τα Χριστούγεννα! 🎄', en: 'Let Christmas Ride On! 🎄' },
@@ -1212,21 +1212,24 @@ const MONDAY_SHORTS = {
 };
 
 /*-------------------
-Purpose: Find the Monday notebook Short for the live logo theme.
-On Input: none. Uses getLiveLogoTheme() (matzourana_messages.js themes, ?testDate aware).
-On Output: Object { id, el, en } from MONDAY_SHORTS, or null when the live theme has
-          no Monday Short (the normal looping Monday video then stays).
+Purpose: List the Monday notebook Shorts to play, in order, after the sleeping Matzourana.
+On Input: none. Uses getAthensToday() (Athens day, ?testDate aware) and getLiveLogoTheme().
+On Output: Array of { id, el, en } - ONLY on 2026-12-21: [Winter Hero (Y2sTOF5MLqk),
+          Let Christmas Ride On (i0nDRwIKk6w)]; on other days the one-item array from
+          MONDAY_SHORTS for the live theme, or [] when that theme has no Monday Short.
 Used by: initMondayXmasShort(), startMondayXmasShort().
 ---------------------*/
-function getMondayShort() {
+function getMondayShorts() {
+    const day = (typeof getAthensToday === 'function' && typeof toIsoDay === 'function') ? toIsoDay(getAthensToday()) : '';
+    if (day === '2026-12-21') return [MONDAY_SHORTS.theme_winter_december, MONDAY_SHORTS.theme_xmas];
     const theme = (typeof getLiveLogoTheme === 'function') ? getLiveLogoTheme() : null;
-    return (theme && MONDAY_SHORTS[theme.id]) || null;
+    return (theme && MONDAY_SHORTS[theme.id]) ? [MONDAY_SHORTS[theme.id]] : [];
 }
 
 /*-------------------
 Purpose: Monday seasonal treat inside the notebook: the sleeping Matzourana video
          (Videos/Matzourana_Monday.mp4) plays ONCE, then the same .nb-monday-video frame
-         switches to the seasonal YouTube Short from getMondayShort() - Christmas:
+         switches to the seasonal YouTube Short(s) from getMondayShorts() - Christmas:
          "Let Christmas Ride On!" (i0nDRwIKk6w); Winter: "Winter Hero Matzourana"
          (Y2sTOF5MLqk) - played inline from YouTube without leaving the site.
 On Input: wrap - the .nb-monday-video element built by renderDailyHighlights;
@@ -1241,7 +1244,7 @@ Side effects: only while the live logo theme has a Monday Short (theme_xmas,
 Used by: renderDailyHighlights() (Mondays only).
 ---------------------*/
 function initMondayXmasShort(wrap, lang) {
-    if (!getMondayShort()) return false;
+    if (!getMondayShorts().length) return false;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (!window.mzGestureHooked) {
         window.mzGestureHooked = true;
@@ -1255,35 +1258,64 @@ function initMondayXmasShort(wrap, lang) {
 }
 
 /*-------------------
-Purpose: Replace the ended Monday video with an inline YouTube IFrame API player for
-         the seasonal Short from getMondayShort() (i0nDRwIKk6w Christmas / Y2sTOF5MLqk
-         Winter) in the SAME 9:16 notebook frame, with title, sound and replay controls.
+Purpose: Replace the ended Monday video with an inline YouTube IFrame API player that
+         plays the Shorts from getMondayShorts() one after the other (21/12/2026: Winter
+         Hero Y2sTOF5MLqk then Let Christmas Ride On i0nDRwIKk6w; otherwise one Short) in
+         the SAME 9:16 notebook frame, with title, sound and replay controls.
 On Input: wrap - the .nb-monday-video element; lang - 'el' | 'en'.
 On Output: none.
 Side effects: adds .nb-xmas to wrap, builds title + .nb-xs-frame + controls, loads
           https://www.youtube.com/iframe_api once. Player: autoplay=1, mute=1, playsinline=1,
           rel=0, enablejsapi=1. If the visitor already tapped / pressed a key it calls
           unMute + setVolume(100) + playVideo; whenever the player is still muted the
-          "🔊 Ήχος / Sound" button shows and unmutes on one tap (then hides). ↻ replays.
+          "🔊 Ήχος / Sound" button shows and unmutes on one tap (then hides). On ENDED it
+          (or when a Short silently loops back to its start, checked every 400 ms) loads the
+          next Short and updates the title, keeping the sound state; ↻ restarts from the
+          first Short.
 Used by: initMondayXmasShort().
 ---------------------*/
 function startMondayXmasShort(wrap, lang) {
     if (!wrap.isConnected || wrap.classList.contains('nb-xmas')) return;
     const en = lang === 'en';
-    const short = getMondayShort();
-    if (!short) return;
-    const titleEl = short.el, titleEn = short.en;
+    const list = getMondayShorts();
+    if (!list.length) return;
+    let currentIndex = 0;
     const id = 'nb-xs-player-' + Date.now();
     wrap.classList.add('nb-xmas');
     wrap.innerHTML =
-        '<p class="nb-xs-title lang" data-el="' + titleEl + '" data-en="' + titleEn + '">' + (en ? titleEn : titleEl) + '</p>' +
+        '<p class="nb-xs-title lang"></p>' +
         '<div class="nb-xs-frame"><div id="' + id + '"></div></div>' +
         '<div class="nb-xs-bar">' +
         '<button type="button" class="nb-xs-sound lang" data-el="🔊 Ήχος" data-en="🔊 Sound">' + (en ? '🔊 Sound' : '🔊 Ήχος') + '</button>' +
         '<button type="button" class="nb-xs-replay" aria-label="' + (en ? 'Replay' : 'Ξανά') + '" title="' + (en ? 'Replay' : 'Ξανά') + '">↻</button>' +
         '</div>';
+    const titleP = wrap.querySelector('.nb-xs-title');
     const soundBtn = wrap.querySelector('.nb-xs-sound');
     let player = null;
+    /*-------------------
+    Purpose: Show list[i]'s Greek / English title above the frame.
+    On Input: i - Number, index into list.
+    On Output: none (sets data-el / data-en and the visible text of the title).
+    ---------------------*/
+    const setTitle = i => {
+        titleP.dataset.el = list[i].el; titleP.dataset.en = list[i].en;
+        titleP.textContent = en ? list[i].en : list[i].el;
+    };
+    /*-------------------
+    Purpose: Load list[i] into the player and keep the current sound state.
+    On Input: i - Number, index into list.
+    On Output: none (updates currentIndex + title, loadVideoById; re-unmutes when the
+              player was unmuted, otherwise stays muted with the sound button shown).
+    ---------------------*/
+    const playAt = i => {
+        if (!player) return;
+        const muted = player.isMuted();
+        currentIndex = i; setTitle(i);
+        player.loadVideoById(list[i].id);
+        if (!muted) { player.unMute(); player.setVolume(100); }
+        soundBtn.hidden = !muted;
+    };
+    setTitle(0);
     soundBtn.addEventListener('click', () => {
         if (!player) return;
         player.unMute(); player.setVolume(100); player.playVideo();
@@ -1291,21 +1323,35 @@ function startMondayXmasShort(wrap, lang) {
     });
     wrap.querySelector('.nb-xs-replay').addEventListener('click', () => {
         if (!player) return;
-        player.seekTo(0, true); player.playVideo();
+        if (list.length > 1 || currentIndex !== 0) playAt(0);
+        else { player.seekTo(0, true); player.playVideo(); }
     });
     const build = () => {
         if (!document.getElementById(id)) return;
         player = new YT.Player(id, {
-            videoId: short.id, width: '100%', height: '100%',
+            videoId: list[0].id, width: '100%', height: '100%',
             playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
             events: {
                 onReady: e => {
                     if (window.mzUserGesture) { e.target.unMute(); e.target.setVolume(100); }
                     e.target.playVideo();
                     setTimeout(() => { soundBtn.hidden = !e.target.isMuted(); }, 600);
+                },
+                onStateChange: e => {
+                    if (e.data === YT.PlayerState.ENDED && currentIndex + 1 < list.length) playAt(currentIndex + 1);
                 }
             }
         });
+        // Some browsers loop a Short without ever firing ENDED: treat a jump from the
+        // last ~1.5 s back to the start as the end of the current Short.
+        let lastT = 0;
+        const loopWatch = setInterval(() => {
+            if (!wrap.isConnected) { clearInterval(loopWatch); return; }
+            if (!player || typeof player.getCurrentTime !== 'function') return;
+            const t = player.getCurrentTime(), d = player.getDuration();
+            if (currentIndex + 1 < list.length && d > 0 && lastT > d - 1.5 && t < lastT - 2) { lastT = 0; playAt(currentIndex + 1); return; }
+            lastT = t;
+        }, 400);
     };
     if (window.YT && window.YT.Player) { build(); return; }
     const prev = window.onYouTubeIframeAPIReady;
