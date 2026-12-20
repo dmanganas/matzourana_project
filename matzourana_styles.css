@@ -3418,3 +3418,6 @@ body.mz-xmas header::after { right: 1.5%; background-image: url("data:image/svg+
 .nb-monday-video .nb-xs-bar .nb-xs-replay { background: #2f5d3a; padding: 9px 12px; }
 .nb-monday-video .nb-xs-bar [hidden] { display: none; }
 @keyframes nbXsIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Christmas evening player above the dishes: breathing room before the list */
+.nb-monday-video.nb-xmas + .nb-dishes { margin-top: 14px; }

@@ -1212,18 +1212,84 @@ const MONDAY_SHORTS = {
 };
 
 /*-------------------
-Purpose: List the Monday notebook Shorts to play, in order, after the sleeping Matzourana.
-On Input: none. Uses getAthensToday() (Athens day, ?testDate aware) and getLiveLogoTheme().
-On Output: Array of { id, el, en } - ONLY on 2026-12-21: [Winter Hero (Y2sTOF5MLqk),
-          Let Christmas Ride On (i0nDRwIKk6w)]; on other days the one-item array from
-          MONDAY_SHORTS for the live theme, or [] when that theme has no Monday Short.
+Purpose: Current hour of the day in Greek time (Europe/Athens), for the Christmas
+         evening video window; ?testHour=HH (0..23) overrides it for previews.
+On Input: none (reads the clock, or ?testHour= in the URL).
+On Output: Number 0..23 - the Athens hour.
+Used by: isXmasVideoTime().
+---------------------*/
+function getAthensHour() {
+    const m = /[?&]testHour=(\d{1,2})(?:&|$)/.exec(location.search);
+    if (m && Number(m[1]) <= 23) return Number(m[1]);
+    const h = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+    return parseInt(h, 10) % 24;
+}
+
+/*-------------------
+Purpose: Is the Christmas video ("Let Christmas Ride On!") on in the notebook right now?
+         Christmas days are Athens dates 2026-12-15..2026-12-30: on closed days (Mondays,
+         closesShop holidays) all day; on open days only 20:00-05:59 Athens time. On
+         2026-12-31 00:00-05:59 the overnight slot of 30/12 also counts.
+On Input: isClosed - Boolean, true when the shop is closed today (isShopClosedToday()).
+          Date getAthensToday() (?testDate=), hour getAthensHour() (?testHour=).
+On Output: Boolean - true when the notebook should show the inline Christmas player.
+Used by: renderDailyHighlights().
+---------------------*/
+function isXmasVideoTime(isClosed) {
+    const day = toIsoDay(getAthensToday());
+    const hour = getAthensHour();
+    if (day === '2026-12-31') return hour < 6;
+    if (day < '2026-12-15' || day > '2026-12-30') return false;
+    return !!isClosed || hour >= 20 || hour < 6;
+}
+
+/*-------------------
+Purpose: Playlist for the Christmas notebook player (cycled continuously).
+On Input: none. Date getAthensToday() (?testDate=).
+On Output: Array of { id, el, en } - on 2026-12-21: [Let Christmas Ride On (i0nDRwIKk6w),
+          Winter Hero (Y2sTOF5MLqk)]; on the other Christmas days: [Let Christmas Ride On].
+Used by: renderDailyHighlights().
+---------------------*/
+function getXmasShorts() {
+    if (toIsoDay(getAthensToday()) === '2026-12-21') return [MONDAY_SHORTS.theme_xmas, MONDAY_SHORTS.theme_winter_december];
+    return [MONDAY_SHORTS.theme_xmas];
+}
+
+/*-------------------
+Purpose: List the Monday notebook Shorts to play, in order, after the sleeping Matzourana
+         (Mondays outside the Christmas days, e.g. 4/1 and the winter Mondays to 29/2).
+On Input: none. Uses getLiveLogoTheme() (Athens day, ?testDate aware).
+On Output: Array of { id, el, en } - the one-item array from MONDAY_SHORTS for the live
+          theme, or [] when that theme has no Monday Short.
 Used by: initMondayXmasShort(), startMondayXmasShort().
 ---------------------*/
 function getMondayShorts() {
-    const day = (typeof getAthensToday === 'function' && typeof toIsoDay === 'function') ? toIsoDay(getAthensToday()) : '';
-    if (day === '2026-12-21') return [MONDAY_SHORTS.theme_winter_december, MONDAY_SHORTS.theme_xmas];
     const theme = (typeof getLiveLogoTheme === 'function') ? getLiveLogoTheme() : null;
     return (theme && MONDAY_SHORTS[theme.id]) ? [MONDAY_SHORTS[theme.id]] : [];
+}
+
+/*-------------------
+Purpose: Remember the visitor's first tap / key press (window.mzUserGesture) so the
+         inline player may start with sound.
+On Input: none.
+On Output: none (adds one-time pointerdown / keydown listeners, only once per page).
+Used by: initMondayXmasShort(), renderDailyHighlights().
+---------------------*/
+function hookUserGesture() {
+    if (window.mzGestureHooked) return;
+    window.mzGestureHooked = true;
+    const mark = () => { window.mzUserGesture = true; };
+    ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, mark, { once: true, passive: true }));
+}
+
+/*-------------------
+Purpose: Is the visitor asking for reduced motion (then no autoplaying Shorts)?
+On Input: none.
+On Output: Boolean.
+Used by: initMondayXmasShort(), renderDailyHighlights().
+---------------------*/
+function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
 /*-------------------
@@ -1245,12 +1311,8 @@ Used by: renderDailyHighlights() (Mondays only).
 ---------------------*/
 function initMondayXmasShort(wrap, lang) {
     if (!getMondayShorts().length) return false;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    if (!window.mzGestureHooked) {
-        window.mzGestureHooked = true;
-        const mark = () => { window.mzUserGesture = true; };
-        ['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, mark, { once: true, passive: true }));
-    }
+    if (prefersReducedMotion()) return false;
+    hookUserGesture();
     const video = wrap.querySelector('video');
     if (!video) return false;
     video.addEventListener('ended', () => startMondayXmasShort(wrap, lang), { once: true });
@@ -1258,11 +1320,13 @@ function initMondayXmasShort(wrap, lang) {
 }
 
 /*-------------------
-Purpose: Replace the ended Monday video with an inline YouTube IFrame API player that
-         plays the Shorts from getMondayShorts() one after the other (21/12/2026: Winter
-         Hero Y2sTOF5MLqk then Let Christmas Ride On i0nDRwIKk6w; otherwise one Short) in
-         the SAME 9:16 notebook frame, with title, sound and replay controls.
-On Input: wrap - the .nb-monday-video element; lang - 'el' | 'en'.
+Purpose: Fill the .nb-monday-video frame with an inline YouTube IFrame API player that
+         plays the given Shorts one after the other and cycles back to the first
+         ((currentIndex + 1) % list.length) - e.g. 21/12/2026: Let Christmas Ride On
+         i0nDRwIKk6w -> Winter Hero Y2sTOF5MLqk -> Christmas ...; one Short just loops -
+         in the SAME 9:16 notebook frame, with title, sound and replay controls.
+On Input: wrap - the .nb-monday-video element; lang - 'el' | 'en';
+          shorts - optional Array of { id, el, en } (default getMondayShorts()).
 On Output: none.
 Side effects: adds .nb-xmas to wrap, builds title + .nb-xs-frame + controls, loads
           https://www.youtube.com/iframe_api once. Player: autoplay=1, mute=1, playsinline=1,
@@ -1274,10 +1338,10 @@ Side effects: adds .nb-xmas to wrap, builds title + .nb-xs-frame + controls, loa
           first Short.
 Used by: initMondayXmasShort().
 ---------------------*/
-function startMondayXmasShort(wrap, lang) {
-    if (!wrap.isConnected || wrap.classList.contains('nb-xmas')) return;
+function startMondayXmasShort(wrap, lang, shorts) {
+    if (wrap.classList.contains('nb-xmas')) return;
     const en = lang === 'en';
-    const list = getMondayShorts();
+    const list = (shorts && shorts.length) ? shorts : getMondayShorts();
     if (!list.length) return;
     let currentIndex = 0;
     const id = 'nb-xs-player-' + Date.now();
@@ -1327,7 +1391,7 @@ function startMondayXmasShort(wrap, lang) {
         else { player.seekTo(0, true); player.playVideo(); }
     });
     const build = () => {
-        if (!document.getElementById(id)) return;
+        if (!document.getElementById(id) || !wrap.isConnected) return;
         player = new YT.Player(id, {
             videoId: list[0].id, width: '100%', height: '100%',
             playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: location.origin },
@@ -1338,7 +1402,7 @@ function startMondayXmasShort(wrap, lang) {
                     setTimeout(() => { soundBtn.hidden = !e.target.isMuted(); }, 600);
                 },
                 onStateChange: e => {
-                    if (e.data === YT.PlayerState.ENDED && currentIndex + 1 < list.length) playAt(currentIndex + 1);
+                    if (e.data === YT.PlayerState.ENDED) playAt((currentIndex + 1) % list.length);
                 }
             }
         });
@@ -1349,7 +1413,7 @@ function startMondayXmasShort(wrap, lang) {
             if (!wrap.isConnected) { clearInterval(loopWatch); return; }
             if (!player || typeof player.getCurrentTime !== 'function') return;
             const t = player.getCurrentTime(), d = player.getDuration();
-            if (currentIndex + 1 < list.length && d > 0 && lastT > d - 1.5 && t < lastT - 2) { lastT = 0; playAt(currentIndex + 1); return; }
+            if (list.length > 1 && d > 0 && lastT > d - 1.5 && t < lastT - 2) { lastT = 0; playAt((currentIndex + 1) % list.length); return; }
             lastT = t;
         }, 400);
     };
@@ -1396,8 +1460,11 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           Does nothing if that element is not on the page. Then asks
           scheduleMusicStoriesFit() to re-fit the Music Stories (the notebook height
           may have changed).
-          On Mondays during theme_xmas / winter themes the sleeping Matzourana video plays
-          once and then initMondayXmasShort() swaps the frame to the seasonal Short.
+          Christmas days (isXmasVideoTime(): 15/12-30/12 all day when closed, 20:00-05:59
+          Athens on open days, plus 31/12 before 06:00): no sleeping Matzourana; the inline
+          Christmas player (getXmasShorts(), via addXmasPlayer) goes under the closed
+          message, or above the dishes on open evenings. Other winter Mondays: the
+          sleeping Matzourana plays once, then initMondayXmasShort() swaps to the Short.
 Used by: initPage('home') and the 'languageChange' event.
 ---------------------*/
 function renderDailyHighlights() {
@@ -1413,6 +1480,19 @@ function renderDailyHighlights() {
     const isMonday = closedInfo.reason === 'monday';
     const dayEl = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'][dayIndex];
     const dayEn = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][dayIndex];
+    const xmasNow = isXmasVideoTime(isClosed) && !prefersReducedMotion();
+    /*-------------------
+    Purpose: Append the inline Christmas player frame to the notebook body.
+    On Input: none (uses body, lang from renderDailyHighlights).
+    On Output: none (appends a .nb-monday-video and starts getXmasShorts() in it).
+    ---------------------*/
+    const addXmasPlayer = () => {
+        hookUserGesture();
+        const wrap = document.createElement('div');
+        wrap.className = 'nb-monday-video';
+        body.appendChild(wrap);
+        startMondayXmasShort(wrap, lang, getXmasShorts());
+    };
     const dayLabelEl = '🗓️ ' + dayEl;
     const dayLabelEn = '🗓️ ' + dayEn;
 
@@ -1460,6 +1540,8 @@ function renderDailyHighlights() {
         closed.setAttribute('data-en', closedEn);
         closed.textContent = (lang === 'en' ? closedEn : closedEl);
         body.appendChild(closed);
+        if (xmasNow) addXmasPlayer();
+        else {
         const videoWrap = document.createElement('div');
         videoWrap.className = 'nb-monday-video';
         const aria = (lang === 'en')
@@ -1473,6 +1555,7 @@ function renderDailyHighlights() {
             const mv = videoWrap.querySelector('video');
             mv.loop = false; mv.removeAttribute('loop');
         }
+        }
     } else if (isClosed) {
         const texts = closedInfo.texts;
         const closed = document.createElement('p');
@@ -1481,7 +1564,9 @@ function renderDailyHighlights() {
         closed.setAttribute('data-en', texts.en);
         closed.textContent = (lang === 'en' ? texts.en : texts.el);
         body.appendChild(closed);
+        if (xmasNow) addXmasPlayer();
     } else {
+        if (xmasNow) addXmasPlayer();
         const grid = document.createElement('div');
         grid.className = 'nb-dishes';
         currentHighlights.forEach(key => {
