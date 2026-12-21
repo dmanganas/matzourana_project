@@ -1380,6 +1380,17 @@ function startMondayXmasShort(wrap, lang, shorts) {
         soundBtn.hidden = !muted;
     };
     setTitle(0);
+    /*-------------------
+    Purpose: Keep every click / tap inside the player frame (sound, replay, video) from
+             reaching the parent notebook <button onclick="goToPage(...)">, which would
+             otherwise navigate to the menu.
+    On Input: e - the click Event bubbling up to wrap.
+    On Output: none (calls stopPropagation; preventDefault for button clicks).
+    ---------------------*/
+    wrap.addEventListener('click', e => {
+        e.stopPropagation();
+        if (e.target.closest('button')) e.preventDefault();
+    });
     soundBtn.addEventListener('click', () => {
         if (!player) return;
         player.unMute(); player.setVolume(100); player.playVideo();
