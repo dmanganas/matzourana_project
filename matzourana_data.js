@@ -16,45 +16,50 @@
 
 // ★★★★★ ONLY EDIT THIS ARRAY ★★★★★  (daily dishes table: keys of menuCatalog)
 const currentDailyMenu = [
-    "moschari_kokkinisto",
+    "arni_frikase",
+    "moschari_giouvesti",
+    "moschari_lemonato",
     "kreatosoupa",
-    "kokoras_hilopites",
+    "patsas_anamiktos",
     "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
-    "keftedakia_tiganita",
     "lachanontolmades",
     "giouvarlakia",
+    "keftedakia_saltsa",
     "kotosoupa",
     "gemista_superfoods",
-    "bamies_fournou",
+    "giantes",
+    "revithia_frikase",
     "spanakorizo",
-    "revithia",
-    "fasolada"
+    "arakas_lemonatos",
+    "fasolada",
+    "fakes"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
 const currentHighlights = [
     "line",
-    "moschari_kokkinisto",
+    "arni_frikase",
+    "moschari_giouvesti",
+    "moschari_lemonato",
     "kreatosoupa",
-    "kokoras_hilopites",
+    "patsas_anamiktos",
     "bifteki_moscharisia",
     "kotopoulo_bouti",
     "pastitsio",
     "makaronia_kima",
-    "soutzoukakia",
-    "keftedakia_tiganita",
     "lachanontolmades",
     "giouvarlakia",
+    "keftedakia_saltsa",
     "kotosoupa",
     "gemista_superfoods",
-    "bamies_fournou",
+    "giantes",
     "spanakorizo",
-    "revithia",
-    "fasolada"
+    "arakas_lemonatos",
+    "fasolada",
+    "fakes"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
@@ -72,7 +77,7 @@ const menuCatalog = {
     "kokoretsi": { category: "meat-cooked", el: "Κοκορέτσι χειροποίητο <br><br> (Παραδοσιακό κοκορέτσι φτιαγμένο στο χέρι, ψημένο αργά)", en: "Handmade Kokoretsi <br><br> (Traditional hand-prepared kokoretsi, slow-roasted)", price: "€15.50" },
     "katsikaki_frikase": { category: "meat-cooked", el: "Κατσικάκι φρικασέ <br><br> (Πεντανόστιμο κατσικάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα)", en: "Kid Goat Fricassee <br><br> (Delicious kid goat fricassee with fresh lettuce and wild greens)", price: "€16.00" },
     "arni_kotsi_frikase": { category: "meat-cooked", el: "Αρνί κότσι φρικασέ <br><br> (Τρυφερό αρνίσιο κότσι με φρέσκα μαρούλια και άγρια χόρτα)", en: "Lamb Shank Fricassee <br><br> (Tender lamb shank with fresh lettuce and seasonal wild greens)", price: "€16.00" },
-    "arni_frikase": { category: "meat-cooked", el: "Αρνάκι φρικασέ <br><br> (Τρυφερό αρνάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο)", en: "Lamb Fricassee <br><br> (Tender lamb fricassee with fresh lettuce and wild greens in egg-lemon sauce)", price: "€13.00" },
+    "arni_frikase": { category: "meat-cooked", el: "Αρνάκι φρικασέ <br><br> (Τρυφερό αρνάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο)", en: "Lamb Fricassee <br><br> (Tender lamb fricassee with fresh lettuce and wild greens in egg-lemon sauce)", price: "€16.00" },
     "arnaki_galaktos": { category: "meat-cooked", el: "Αρνάκι γάλακτος μακαρονάδα <br><br> (Τρυφερό αρνάκι γάλακτος σιγομαγειρεμένο με πλούσια σάλτσα)", en: "Milk-Fed Lamb Pasta <br><br> (Tender milk-fed lamb slowly cooked with rich sauce and pasta)", price: "€16.50" },
     "arni_paidaki": { category: "meat-cooked", el: "Αρνί παϊδάκι στο φούρνο <br><br> (Λεμονάτο αρνίσιο παιδάκι με μελωμένες πατάτες φούρνου)", en: "Roast Lamb Ribs <br><br> (Lemony lamb ribs with tender oven-baked potatoes)", price: "€15.50" },
     "choirino_selino": { category: "meat-cooked", el: "Χοιρινό με Σέλινο <br><br> (Αργομαγειρεμένο χοιρινό με τρυφερό σέλινο και πλούσια σάλτσα)", en: "Pork with Celery <br><br> (Slow-cooked pork with tender celery and rich warm sauce)", price: "€10.00" },
@@ -134,7 +139,7 @@ const menuCatalog = {
     "gemista_superfoods": { category: "veg-cooked", el: "Γεμιστά με superfoods <br><br> (Σταφίδες, κουκουνάρι, κράνμπερι, καρύδια)", en: "Stuffed Vegetables with Superfoods <br><br> (Raisins, pine nuts, cranberries, walnuts)", price: "€8.00" },
     "anginares_polita": { category: "veg-cooked", el: "Αγγινάρες φρέσκιες αλά πολίτα <br><br> (Με φρέσκιες αγγινάρες και λεμονάτες πατάτες)", en: "Fresh Artichokes à la Polita <br><br> (With fresh artichokes and lemony potatoes)", price: "€9.00" },
     "manitaria_frikase": { category: "veg-cooked", el: "Μανιτάρια Φρικασέ <br><br> (Έκρηξη γεύσης με αρωματικά χόρτα)", en: "Mushroom Fricassee <br><br> (An explosion of flavor with aromatic herbs)", price: "€8.50" },
-    "revithia_frikase": { category: "veg-cooked", el: "Ρεβύθια Φρικασέ <br><br> (Vegan συνταγή, εύκολη και πολύ υγιεινή)", en: "Chickpea Fricassee <br><br> (Vegan recipe, easy and very healthy)", price: "€7.50" },
+    "revithia_frikase": { category: "veg-cooked", el: "Ρεβύθια Φρικασέ <br><br> (Vegan συνταγή, εύκολη και πολύ υγιεινή)", en: "Chickpea Fricassee <br><br> (Vegan recipe, easy and very healthy)", price: "€8.00" },
     "arakas_lemonatos": { category: "veg-cooked", el: "Αρακάς λεμονάτος <br><br> (Με πατάτες, καρότο και άνιθο)", en: "Lemony Peas <br><br> (With potatoes, carrot and dill)", price: "€6.50" },
     "fasolakia": { category: "veg-cooked", el: "Φρέσκα Φασολάκια λαδερά <br><br> (Με ντοματούλα και πατάτες)", en: "Fresh Green Beans in Olive Oil <br><br> (With tomato and potatoes)", price: "€7.00" },
     "ampelofasoula": { category: "veg-cooked", el: "Αμπελοφάσουλα γιαχνί <br><br> (Μαγειρεμένα με ντομάτα και πατάτες)", en: "Yard-long Beans in tomato sauce (giachni) <br><br> (Cooked with tomato and potatoes)", price: "€7.00" },
