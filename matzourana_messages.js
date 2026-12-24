@@ -101,10 +101,13 @@ const seasonalMessages = [
       rule: { type: 'once', from: '2025-12-14', to: '2025-12-14' }, closesShop: true, theme: 'notice', emoji: '🌿', image: null, youtube: [],
       el: 'Η Matzourana σήμερα, Κυριακή {from}, εκτάκτως θα παραμείνει κλειστή. Ανυπομονούμε να σας εξυπηρετήσουμε από την Τρίτη! 🌿',
       en: 'Matzourana will be exceptionally closed today, Sunday {from}. We look forward to serving you from Tuesday! 🌿' },
-    { id: 'christmas_closure', occasion: 'Christmas closure', enabled: false, forceOn: false, slot: 'notice', priority: 100,
-      rule: { type: 'fixed', from: '12-25', to: '12-26', showBefore: 5 }, closesShop: true, theme: 'notice', emoji: '🎄', image: null, youtube: [],
-      el: '🌿 Η Matzourana θα παραμείνει κλειστή από {from} έως {to}. Καλά Χριστούγεννα και καλή ξεκούραση! Ανυπομονούμε να σας εξυπηρετήσουμε από τις {reopen}! 🎄✨',
-      en: '🌿 Matzourana will be closed from {from} to {to}. Merry Christmas and enjoy a well-deserved rest! We look forward to welcoming you from {reopen}! 🎄✨' },
+    // XMAS 2026 (24/12, Dimitris): closed Friday 25/12 and Saturday 26/12/2026, open again Sunday 27/12.
+    // No early announcement (showBefore removed) so Thursday 24/12 stays as it is. On 25-26/12 the home notebook
+    // shows only the Christmas video under a short "Καλά Χριστούγεννα" line (see renderDailyHighlights).
+    { id: 'christmas_closure', occasion: 'Christmas closure', enabled: true, forceOn: false, slot: 'notice', priority: 100,
+      rule: { type: 'fixed', from: '12-25', to: '12-26' }, closesShop: true, theme: 'notice', emoji: '🎄', image: null, youtube: [],
+      el: '🌿 Η Matzourana θα παραμείνει κλειστή από {from} έως {to}. Καλά Χριστούγεννα και καλή ξεκούραση! Ανυπομονούμε να σας εξυπηρετήσουμε ξανά την Κυριακή {reopen}! 🎄✨',
+      en: '🌿 Matzourana will be closed from {from} to {to}. Merry Christmas and enjoy a well-deserved rest! We look forward to welcoming you again on Sunday {reopen}! 🎄✨' },
     { id: 'easter_closure', occasion: 'Easter closure (Good Friday → Easter Monday)', enabled: false, forceOn: false, slot: 'notice', priority: 100,
       rule: { type: 'easter', from: -2, to: 1, showBefore: 5 }, closesShop: true, theme: 'urgent', emoji: '🐣', image: null, youtube: [],
       el: '🌿 Η Matzourana θα παραμείνει κλειστή από {from} έως {to} για το Πάσχα. Σας ευχόμαστε καλό Πάσχα και καλή ξεκούραση! Ανυπομονούμε να σας εξυπηρετήσουμε από τις {reopen}! 🐣✨',

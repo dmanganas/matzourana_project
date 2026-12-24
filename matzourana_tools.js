@@ -1474,7 +1474,11 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           Christmas days (isXmasVideoTime(): 15/12-30/12 all day when closed, 20:00-05:59
           Athens on open days, plus 31/12 before 06:00): no sleeping Matzourana; the inline
           Christmas player (getXmasShorts(), via addXmasPlayer) goes under the closed
-          message, or above the dishes on open evenings. Other winter Mondays: the
+          message, or above the dishes on open evenings.
+          Christmas closure (closedInfo.message.id === 'christmas_closure', 25-26/12):
+          the closed line in the notebook is the short wish "🎄 Καλά Χριστούγεννα από τη
+          Matzourana! 🎄" / "🎄 Merry Christmas from Matzourana! 🎄" instead of repeating
+          the full closure notice. Other winter Mondays: the
           sleeping Matzourana plays once, then initMondayXmasShort() swaps to the Short.
 Used by: initPage('home') and the 'languageChange' event.
 ---------------------*/
@@ -1568,7 +1572,12 @@ function renderDailyHighlights() {
         }
         }
     } else if (isClosed) {
-        const texts = closedInfo.texts;
+        // Christmas closure: the notebook keeps a short Christmas wish above the video,
+        // the full closure notice stays above the notebook (#seasonal-notice).
+        const xmasClosure = !!closedInfo.message && closedInfo.message.id === 'christmas_closure';
+        const texts = xmasClosure
+            ? { el: '🎄 Καλά Χριστούγεννα από τη Matzourana! 🎄', en: '🎄 Merry Christmas from Matzourana! 🎄' }
+            : closedInfo.texts;
         const closed = document.createElement('p');
         closed.className = 'nb-closed lang';
         closed.setAttribute('data-el', texts.el);
