@@ -19,21 +19,16 @@ const currentDailyMenu = [
     "arni_frikase",
     "moschari_giouvesti",
     "moschari_lemonato",
+    "choirino_selino",
     "kreatosoupa",
-    "patsas_anamiktos",
     "bifteki_moscharisia",
-    "kotopoulo_bouti",
     "pastitsio",
-    "makaronia_kima",
     "lachanontolmades",
     "giouvarlakia",
-    "keftedakia_saltsa",
+    "makaronia_kima",
     "kotosoupa",
-    "gemista_superfoods",
     "giantes",
-    "revithia_frikase",
-    "spanakorizo",
-    "arakas_lemonatos",
+    "revithia",
     "fasolada",
     "fakes"
 ];
@@ -45,19 +40,14 @@ const currentHighlights = [
     "moschari_giouvesti",
     "moschari_lemonato",
     "kreatosoupa",
-    "patsas_anamiktos",
     "bifteki_moscharisia",
-    "kotopoulo_bouti",
     "pastitsio",
-    "makaronia_kima",
     "lachanontolmades",
     "giouvarlakia",
-    "keftedakia_saltsa",
+    "makaronia_kima",
     "kotosoupa",
-    "gemista_superfoods",
     "giantes",
-    "spanakorizo",
-    "arakas_lemonatos",
+    "revithia",
     "fasolada",
     "fakes"
 ];
@@ -80,7 +70,7 @@ const menuCatalog = {
     "arni_frikase": { category: "meat-cooked", el: "Αρνάκι φρικασέ <br><br> (Τρυφερό αρνάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο)", en: "Lamb Fricassee <br><br> (Tender lamb fricassee with fresh lettuce and wild greens in egg-lemon sauce)", price: "€16.00" },
     "arnaki_galaktos": { category: "meat-cooked", el: "Αρνάκι γάλακτος μακαρονάδα <br><br> (Τρυφερό αρνάκι γάλακτος σιγομαγειρεμένο με πλούσια σάλτσα)", en: "Milk-Fed Lamb Pasta <br><br> (Tender milk-fed lamb slowly cooked with rich sauce and pasta)", price: "€16.50" },
     "arni_paidaki": { category: "meat-cooked", el: "Αρνί παϊδάκι στο φούρνο <br><br> (Λεμονάτο αρνίσιο παιδάκι με μελωμένες πατάτες φούρνου)", en: "Roast Lamb Ribs <br><br> (Lemony lamb ribs with tender oven-baked potatoes)", price: "€15.50" },
-    "choirino_selino": { category: "meat-cooked", el: "Χοιρινό με Σέλινο <br><br> (Αργομαγειρεμένο χοιρινό με τρυφερό σέλινο και πλούσια σάλτσα)", en: "Pork with Celery <br><br> (Slow-cooked pork with tender celery and rich warm sauce)", price: "€10.00" },
+    "choirino_selino": { category: "meat-cooked", el: "Χοιρινό με Σέλινο <br><br> (Αργομαγειρεμένο χοιρινό με τρυφερό σέλινο και πλούσια σάλτσα)", en: "Pork with Celery <br><br> (Slow-cooked pork with tender celery and rich warm sauce)", price: "€11.50" },
     "choirino_lemonato": { category: "meat-cooked", el: "Χοιρινό λεμονάτο <br><br> (Τρυφερό χοιρινό λεμονάτο)", en: "Lemony Pork Stew <br><br> (Tender lemony pork)", price: "€8.50" },
     "gida_vrasti": { category: "meat-cooked", el: "Γίδα βραστή <br><br> (Μια απλή, δυνατή γεύση με άρωμα βουνού)", en: "Boiled Goat <br><br> (A simple, robust flavor with a mountain aroma)", price: "€9.00" },
     "pastitsio": { category: "meat-cooked", el: "Παστίτσιο <br><br> (Με χειροποίητη μπεσαμέλ, 100% μοσχαρίσιο κιμά και ριγκατόνι)", en: "Pastitsio <br><br> (With handmade béchamel, 100% beef mince and rigatoni)", price: "€9.00" },
@@ -478,7 +468,8 @@ const dishPagesNoPhoto = [
 // The generator writes no page for alias keys.
 const dishPageAlias = {
     "kokoras_hilopites": "kokoras_krasatos",   // Κόκορας με χωριάτικες χυλοπίτες -> κόκορας κρασάτος photo/page (2026-11-04)
-    "ksifias_fournou_patates": "ksifias_lemonatos"   // Ξιφίας στο φούρνο με πατάτες -> ξιφίας λεμονάτος photo/page (2026-11-27)
+    "ksifias_fournou_patates": "ksifias_lemonatos",  // Ξιφίας στο φούρνο με πατάτες -> ξιφίας λεμονάτος photo/page (2026-11-27)
+    "arni_frikase": "choirino_frikase"   // Αρνάκι φρικασέ -> χοιρινό φρικασέ photo/page (2026-12-24, Dimitris)
 };
 
 // ==================== HIDDEN DISHES ====================

@@ -167,6 +167,12 @@ const seasonalMessages = [
       rule: { type: 'manual' }, closesShop: false, theme: 'urgent', emoji: '🌹', image: null, youtube: [],
       el: '🌹🍽️✨ Καλή Κυριακή! <br><br> 🎬 Δείτε παρακάτω το νέο YouTube Short για την νέα καλλιτεχνική φιγούρα της Matzourana για τον ερχομό της Άνοιξης. <br> Σύντομα και στον φυσικό χώρο!',
       en: '🌹🍽️✨ Happy Sunday! <br><br> 🎬 Check out the YouTube Short below featuring the new Matzourana Spring artwork. <br> Soon also in the physical space!' },
+    // Christmas Eve 24/12/2026 (Dimitris): festive menu note just above the home highlights notebook, today only.
+    { id: 'christmas_eve_menu_2026', occasion: 'Christmas Eve 2026 festive menu', enabled: true, forceOn: false, slot: 'specials', priority: 60,
+      rule: { type: 'once', from: '2026-12-24', to: '2026-12-24' }, closesShop: false, theme: 'urgent', emoji: '🎄', image: null, youtube: [],
+      el: '🎄✨ Παραμονή Χριστουγέννων στη Matzourana: <br><br> Σήμερα σας περιμένει το γιορτινό μας μενού, με αρνάκι φρικασέ, αγαπημένα σπιτικά μαγειρευτά και ζεστές σούπες, για να υποδεχτούμε μαζί τα Χριστούγεννα. Καλά Χριστούγεννα σε όλους! 🎅🎁',
+      en: '🎄✨ Christmas Eve at Matzourana: <br><br> Today our festive menu awaits you, with lamb fricassee, beloved home-cooked dishes and warm soups, as we welcome Christmas together. Merry Christmas to all! 🎅🎁' },
+
     { id: 'sunday_greeting', occasion: 'Every Sunday', enabled: true, forceOn: false, slot: 'specials', priority: 5,
       rule: { type: 'weekly', weekdays: [0] }, closesShop: false, theme: 'urgent', emoji: '🌹', image: null, youtube: [],
       el: '🌹🍽️✨ Καλή Κυριακή!',
