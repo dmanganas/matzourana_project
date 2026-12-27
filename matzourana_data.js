@@ -19,18 +19,18 @@ const currentDailyMenu = [
     "arni_frikase",
     "moschari_giouvesti",
     "moschari_lemonato",
-    "choirino_selino",
     "kreatosoupa",
     "bifteki_moscharisia",
+    "kokoras_krasatos",
+    "kotopoulo_bouti",
     "pastitsio",
+    "makaronia_kima",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
-    "makaronia_kima",
     "kotosoupa",
-    "giantes",
-    "revithia",
-    "fasolada",
-    "fakes"
+    "spanakorizo",
+    "revithia"
 ];
 
 // ★★★★★ Change daily highlights here ★★★★★  (home notebook: keys of highlightsCatalog)
@@ -41,15 +41,16 @@ const currentHighlights = [
     "moschari_lemonato",
     "kreatosoupa",
     "bifteki_moscharisia",
+    "kokoras_krasatos",
+    "kotopoulo_bouti",
     "pastitsio",
+    "makaronia_kima",
+    "soutzoukakia",
     "lachanontolmades",
     "giouvarlakia",
-    "makaronia_kima",
     "kotosoupa",
-    "giantes",
-    "revithia",
-    "fasolada",
-    "fakes"
+    "spanakorizo",
+    "revithia"
 ];
 
 /* =============== END OF DAILY UPDATE ZONE =============== */
@@ -67,7 +68,7 @@ const menuCatalog = {
     "kokoretsi": { category: "meat-cooked", el: "Κοκορέτσι χειροποίητο <br><br> (Παραδοσιακό κοκορέτσι φτιαγμένο στο χέρι, ψημένο αργά)", en: "Handmade Kokoretsi <br><br> (Traditional hand-prepared kokoretsi, slow-roasted)", price: "€15.50" },
     "katsikaki_frikase": { category: "meat-cooked", el: "Κατσικάκι φρικασέ <br><br> (Πεντανόστιμο κατσικάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα)", en: "Kid Goat Fricassee <br><br> (Delicious kid goat fricassee with fresh lettuce and wild greens)", price: "€16.00" },
     "arni_kotsi_frikase": { category: "meat-cooked", el: "Αρνί κότσι φρικασέ <br><br> (Τρυφερό αρνίσιο κότσι με φρέσκα μαρούλια και άγρια χόρτα)", en: "Lamb Shank Fricassee <br><br> (Tender lamb shank with fresh lettuce and seasonal wild greens)", price: "€16.00" },
-    "arni_frikase": { category: "meat-cooked", el: "Αρνάκι φρικασέ <br><br> (Τρυφερό αρνάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο)", en: "Lamb Fricassee <br><br> (Tender lamb fricassee with fresh lettuce and wild greens in egg-lemon sauce)", price: "€16.00" },
+    "arni_frikase": { category: "meat-cooked", el: "Αρνάκι φρικασέ <br><br> (Τρυφερό αρνάκι φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο)", en: "Lamb Fricassee <br><br> (Tender lamb fricassee with fresh lettuce and wild greens in egg-lemon sauce)", price: "€14.00" },
     "arnaki_galaktos": { category: "meat-cooked", el: "Αρνάκι γάλακτος μακαρονάδα <br><br> (Τρυφερό αρνάκι γάλακτος σιγομαγειρεμένο με πλούσια σάλτσα)", en: "Milk-Fed Lamb Pasta <br><br> (Tender milk-fed lamb slowly cooked with rich sauce and pasta)", price: "€16.50" },
     "arni_paidaki": { category: "meat-cooked", el: "Αρνί παϊδάκι στο φούρνο <br><br> (Λεμονάτο αρνίσιο παιδάκι με μελωμένες πατάτες φούρνου)", en: "Roast Lamb Ribs <br><br> (Lemony lamb ribs with tender oven-baked potatoes)", price: "€15.50" },
     "choirino_selino": { category: "meat-cooked", el: "Χοιρινό με Σέλινο <br><br> (Αργομαγειρεμένο χοιρινό με τρυφερό σέλινο και πλούσια σάλτσα)", en: "Pork with Celery <br><br> (Slow-cooked pork with tender celery and rich warm sauce)", price: "€11.50" },
