@@ -1257,7 +1257,7 @@ Purpose: Start or resume a featured self-hosted video.
 On Input: player - HTMLVideoElement.
 On Output: none. Starts playback; if the browser blocks it, the video keeps showing
           its poster or current frame.
-Used by: startFeaturedSiteVideo() and its sound toggle; placeFeaturedDayVideosForWidth().
+Used by: renderFeaturedDayVideos() and the sound toggle in startFeaturedSiteVideo().
 ---------------------*/
 function playFeaturedSiteVideo(player) {
     const promise = player.play();
@@ -1352,9 +1352,9 @@ function stopFeaturedSiteVideos() {
 }
 
 /*-------------------
-Purpose: Put today's featured videos at the top of the home notebook's video area,
+Purpose: At every screen width, put today's featured videos at the top of the home notebook's video area,
          before any regular Monday or seasonal YouTube video and before the dishes.
-         On 2027-01-01 (Athens time), show the featured self-hosted video instead of the
+         On 2027-01-01 (Athens time), show the featured self-hosted video inside the highlights panel instead of the
          highlighted dishes. Other days keep their normal dish list.
 On Input: body - the .nb-body Element of the notebook, attached to the page;
           lang - 'el' | 'en'. Date: getAthensToday() (?testDate aware).
@@ -1391,96 +1391,10 @@ function renderFeaturedDayVideos(body, lang) {
             dishes.style.display = 'none';
         }
     }
-    placeFeaturedDayVideosForWidth();
-    watchFeaturedDayVideoWidth();
     const players = document.querySelectorAll('.nb-featured-site-video video');
     for (let i = 0; i < players.length; i++) {
         if (players[i].paused) playFeaturedSiteVideo(players[i]);
     }
-}
-
-/*-------------------
-Purpose: On narrow screens (max-width 600px), move the featured video out of the
-         narrow highlights column so it can use the full usable width of the home page.
-         On wider screens, put it back in its original place in the notebook.
-         The notebook clips overflow, so a CSS breakout alone cannot show the full video.
-         Paused self-hosted videos are resumed after moving.
-On Input: none. Reads the featured .nb-featured-video blocks and the viewport width.
-On Output: none. On narrow screens, inserts a .nb-featured-day-slot as the first child of
-          the home .section-container and moves the featured videos into it, leaving a
-          hidden .nb-featured-home marker where each video came from. On wider screens,
-          moves each video back after its marker and removes the slot.
-Used by: renderFeaturedDayVideos(), watchFeaturedDayVideoWidth().
----------------------*/
-function placeFeaturedDayVideosForWidth() {
-    const narrow = window.matchMedia('(max-width: 600px)').matches;
-    const row = document.querySelector('#home .section-container');
-    if (!row) return;
-
-    if (narrow) {
-        const videos = [...document.querySelectorAll('.nb-body .nb-featured-video')];
-        if (!videos.length) return;
-        let slot = row.querySelector(':scope > .nb-featured-day-slot');
-        if (!slot) {
-            slot = document.createElement('div');
-            slot.className = 'nb-featured-day-slot';
-            row.insertBefore(slot, row.firstChild);
-        }
-        /*-------------------
-        Purpose: Move one featured video from the notebook into the full-width slot.
-        On Input: video - the .nb-featured-video Element still inside .nb-body.
-        On Output: none. Leaves a hidden marker in the notebook and appends the video to the slot.
-        ---------------------*/
-        videos.forEach(function moveFeaturedDayVideoToSlot(video) {
-            const marker = document.createElement('span');
-            marker.className = 'nb-featured-home';
-            marker.hidden = true;
-            video.parentNode.insertBefore(marker, video);
-            slot.appendChild(video);
-            const player = video.querySelector('video');
-            if (player && video.classList.contains('nb-featured-site-video')) playFeaturedSiteVideo(player);
-        });
-        return;
-    }
-
-    /*-------------------
-    Purpose: Put one featured video back where its marker was left in the notebook.
-    On Input: marker - the hidden .nb-featured-home Element.
-    On Output: none. Moves the matching video after the marker, then removes the marker.
-    ---------------------*/
-    document.querySelectorAll('.nb-featured-home').forEach(function restoreFeaturedDayVideo(marker) {
-        const slot = row.querySelector(':scope > .nb-featured-day-slot');
-        const video = slot && slot.querySelector('.nb-featured-video');
-        if (video) {
-            marker.insertAdjacentElement('afterend', video);
-            const player = video.querySelector('video');
-            if (player && video.classList.contains('nb-featured-site-video')) playFeaturedSiteVideo(player);
-        }
-        marker.remove();
-    });
-    const slot = row.querySelector(':scope > .nb-featured-day-slot');
-    if (slot) slot.remove();
-}
-
-/*-------------------
-Purpose: Keep the featured Reel placement in sync when the viewport crosses 600px,
-         for example when a phone is rotated. Registers the listener only once.
-On Input: none.
-On Output: none. Calls placeFeaturedDayVideosForWidth() when the narrow-screen match changes.
-Used by: renderFeaturedDayVideos().
----------------------*/
-function watchFeaturedDayVideoWidth() {
-    if (watchFeaturedDayVideoWidth.bound) return;
-    watchFeaturedDayVideoWidth.bound = true;
-    const mq = window.matchMedia('(max-width: 600px)');
-    /*-------------------
-    Purpose: React to the viewport crossing the 600px breakpoint.
-    On Input: none.
-    On Output: none. Re-runs the featured video placement.
-    ---------------------*/
-    const onFeaturedDayVideoWidthChange = () => placeFeaturedDayVideosForWidth();
-    if (typeof mq.addEventListener === 'function') mq.addEventListener('change', onFeaturedDayVideoWidthChange);
-    else if (typeof mq.addListener === 'function') mq.addListener(onFeaturedDayVideoWidthChange);
 }
 
 /*-------------------
@@ -1753,7 +1667,7 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           the full closure notice. Other winter Mondays: the
           sleeping Matzourana plays once, then initMondayXmasShort() swaps to the Short.
           Featured day videos (FEATURED_DAY_VIDEOS): on their Athens dates, the featured
-          videos are placed first, above any regular video or dishes, via
+          videos are placed inside the notebook at every screen width, above any regular video or dishes, via
           renderFeaturedDayVideos(). On 2027-01-01 this is the self-hosted Matzourana New Year video, shown instead of
           the highlighted dishes.
 Used by: initPage('home') and the 'languageChange' event.
@@ -1791,7 +1705,6 @@ function renderDailyHighlights() {
     panel.classList.add('nb-redesign');
     panel.setAttribute('lang', lang === 'en' ? 'en' : 'el');
     panel.querySelectorAll('.nb-art, .nb-body').forEach(el => el.remove());
-    document.querySelectorAll('.nb-featured-day-slot').forEach(el => el.remove());
     tbody.innerHTML = '';
 
     const art = document.createElement('div');
