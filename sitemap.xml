@@ -113,6 +113,7 @@
   <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-93.webp</image:loc></image:image>
   <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-94.webp</image:loc></image:image>
   <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-95.webp</image:loc></image:image>
+  <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-96.webp</image:loc></image:image>
 </url>
 <url>
   <loc>https://www.matzourana.gr/matzourana_gallery.html</loc>
@@ -220,6 +221,12 @@
   <loc>https://www.matzourana.gr/dishes/moscharaki-noua-with-rice/</loc>
   <lastmod>2026-10-19</lastmod>
   <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://www.matzourana.gr/dishes/noua-chylopites/</loc>
+  <lastmod>2027-01-01</lastmod>
+  <priority>0.8</priority>
+  <image:image><image:loc>https://www.matzourana.gr/DishImages/web/greek-dish-96.jpg</image:loc></image:image>
 </url>
 <url>
   <loc>https://www.matzourana.gr/dishes/keftedakia-saltsa/</loc>

@@ -1225,6 +1225,8 @@ const menuCatalog = {
   moscharaki_noua:     { category:"freshly-cooked", type:"beef", el:"Μοσχαράκι νουά", en:"Beef Tenderloin Roast", price:"€12.50" },
   moscharaki_noua_with_fried_potatoes: { category:"freshly-cooked", type:"beef", el:"Μοσχαράκι νουά με τηγανητές πατάτες", en:"Beef Tenderloin with Fried Potatoes", price:"€12.50" },
   moscharaki_noua_with_rice: { category:"freshly-cooked", type:"beef", el:"Μοσχαράκι νουά με ρύζι", en:"Beef Tenderloin with Rice", price:"€12.50" },
+  noua_chylopites:     { category:"freshly-cooked", type:"beef", el:"Νουά με χυλοπίτες", en:"Beef round with Greek hilopites pasta", price:"€14.00" },
+  noua_chylopites_manitaria: { category:"freshly-cooked", type:"beef", el:"Νουά με χυλοπίτες και σως μανιταριών", en:"Beef round with Greek hilopites pasta and mushroom sauce", price:"€16.00" },
   rolo_moscharisio:    { category:"freshly-cooked", type:"beef", el:"Ρολό μοσχαρίσιου κιμά", en:"Beef Roll", price:"€11.00" },
   gioulmpasi:          { category:"freshly-cooked", type:"beef", el:"Γιούλμπασι στην λαδόκολλα", en:"Gioulbasi in Parchment", price:"€12.00" },
   bifteki_moscharisia: { category:"freshly-cooked", type:"beef", el:"Μπιφτέκια Μοσχαρίσια", en:"Oven Beef Patties", price:"€10.00" },
@@ -6259,6 +6261,10 @@ const MAPS_ALIASES = {
   "μοσχαρι γιουβετσι": "moschari_giouvesti",
   "μοσχαρι στιφαδο": "moschari_stifado",
   "μοσχαρακι νουα": "moscharaki_noua",
+  "νουα με χυλοπιτες": "noua_chylopites",
+  "μοσχαρακι νουα με χυλοπιτες": "noua_chylopites",
+  "νουα με χυλοπιτες και σως μανιταριων": "noua_chylopites_manitaria",
+  "μοσχαρακι νουα με χυλοπιτες και σως μανιταριων": "noua_chylopites_manitaria",
   "κοκορας κρασατος": "kokoras_krasatos",
   "κοκορας με χωριατικες χυλοπιτες": "kokoras_hilopites",
   "γιουβαρλακια αυγολεμονο": "giouvarlakia",
@@ -6369,6 +6375,7 @@ function findCatalogKey(name){
   if (n.includes("λεμονατ") && n.includes("μοσχαρ")) return "moschari_lemonato";
   if (n.includes("γιουβετσ") && n.includes("μοσχαρ")) return "moschari_giouvesti";
   if (n.includes("στιφαδ") && n.includes("μοσχαρ")) return "moschari_stifado";
+  if (n.includes("χυλοπιτ") && n.includes("νουα")) return n.includes("μανιταρ") ? "noua_chylopites_manitaria" : "noua_chylopites";
   if (n.includes("χυλοπιτ")) return "kokoras_hilopites";
   if (n.includes("μπολονεζ") || n.includes("bolognese") && n.includes("μακαρον")) return "makaronia_kima";
   if (n.includes("κεφτεδακ") && n.includes("σαλτσ")) return "keftedakia_saltsa";

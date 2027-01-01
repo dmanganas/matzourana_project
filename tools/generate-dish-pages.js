@@ -27,7 +27,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://www.matzourana.gr/';
 const DATA_FILE = 'matzourana_data.js';
-const ASSET_V = '20261220d'; // bust caches when assets/titles change
+const ASSET_V = '20270102a'; // bust caches when assets/titles change
 const html = fs.readFileSync(path.join(ROOT, DATA_FILE), 'utf8');
 
 /*-------------------
@@ -377,6 +377,7 @@ const DISH_FAQ = {
   moscharaki_noua:                     { q: 'καλό μοσχαράκι νουά',                 review: /νουά|noua\b/i },
   moscharaki_noua_with_fried_potatoes: { q: 'καλό μοσχαράκι νουά με τηγανητές πατάτες', review: /νουά|noua\b/i },
   moscharaki_noua_with_rice:           { q: 'καλό μοσχαράκι νουά με ρύζι',         review: /νουά|noua\b/i },
+  noua_chylopites:                     { q: 'καλό νουά με χυλοπίτες',              review: /νουά|noua\b/i },
   keftedakia_tiganita:                 { q: 'καλά κεφτεδάκια',                     review: /κεφτεδ|keftedak|keftede|meatballs/i },
   keftedakia_saltsa:                   { q: 'καλά κεφτεδάκια με σάλτσα',           review: /κεφτεδάκια με σάλτσα|κεφτεδακια με σαλτσα|keftedakia me saltsa|meatballs in (tomato )?sauce/i },
   kotopoulo_bouti:                     { q: 'καλό κοτόπουλο φούρνου με πατάτες',    review: /κοτόπουλ|κοτοπουλ|kotopoul|chicken/i },
@@ -498,7 +499,7 @@ function dishFaq(key, el, en) {
     faq.push({
       lang: 'el',
       q: `Πού θα φάω ${f.q} στην Καλλιθέα;`,
-      a: `Στη Matzourana Καλλιθέα (μαγειρείο Ματζουράνα), Δημοσθένους 48, 176 71 Καλλιθέα. ` +
+      a: `Στη Matzourana Καλλιθέα (μαγειρείο ${key === 'noua_chylopites' ? 'Matzourana' : 'Ματζουράνα'}), Δημοσθένους 48, 176 71 Καλλιθέα. ` +
          (el.desc ? `${el.name} – τι κάνει το πιάτο ξεχωριστό: ${endSentence(el.desc)} ` : '') +
          (fx ? `Είναι ${fx.menuEl} του σταθερού μας μενού, κάθε μέρα που είμαστε ανοιχτά: `
              : `Το πιάτο σερβίρεται όταν υπάρχει στο μενού ημέρας: `) +
@@ -564,6 +565,8 @@ On Input: none (static table keyed by menuCatalog key).
 On Output: Object { [key]: Array<[el, en]> }.
 ---------------------*/
 const PUBLIC_INGREDIENTS = {
+  noua_chylopites: [['Μοσχαρίσιο νουά', 'Beef round'], ['Χυλοπίτες', 'Greek hilopites pasta'], ['Τριμμένο τυρί', 'Grated cheese'],
+    ['Καρότα', 'Carrots'], ['Κολοκυθάκια', 'Zucchini'], ['Σως μανιταριών (προαιρετικά)', 'Mushroom sauce (optional)']],
   soupies_yiahni: [['Φρέσκες σουπιές', 'Fresh cuttlefish'], ['Σάλτσα ντομάτας', 'Tomato sauce'], ['Πατάτες ή πλιγούρι/ρύζι', 'Potatoes or bulgur/rice']],
   kolokythokeftedes: [['Φρέσκο κολοκύθι', 'Fresh zucchini'], ['Μυρωδικά', 'Herbs'], ['Φέτα', 'Feta'],
     ['Σως γιαουρτιού με άνηθο', 'Yogurt-dill dip'], ['Φύλλα πράσινης σαλάτας', 'Green salad leaves']],
@@ -729,7 +732,7 @@ On Output: String HTML ('' when there are no other dishes).
 function relatedHtml(key, allKeys) {
   const one = g =>
     `<div class="link-group">\n          <h3>${esc(g.el)} <span class="en" lang="en">/ ${esc(g.en)}</span></h3>\n          <ul>\n            ` +
-    g.keys.map(k => `<li><a href="../${slugOf(k)}/">${esc(dishNames(k).el.name)}</a></li>`).join('\n            ') +
+    g.keys.map(k => `<li><a href="../${slugOf(k)}/">${esc(key === 'noua_chylopites' ? dishNames(k).el.name.replace(/Ματζουράνα/g, 'Matzourana') : dishNames(k).el.name)}</a></li>`).join('\n            ') +
     `\n          </ul>\n        </div>`;
   const groups = groupKeys(allKeys.filter(k => k !== key));
   if (!groups.length) return '';
@@ -905,6 +908,11 @@ function page(key, allKeys) {
   if (fx && el.desc) el.desc = el.desc.charAt(0).toUpperCase() + el.desc.slice(1);
   if (fx && en.desc) en.desc = en.desc.charAt(0).toUpperCase() + en.desc.slice(1);
   const price = priceNum(d.price);
+  // Two priced menu entries for the same dish, shown on this one shared page.
+  const sharedOptions = key === 'noua_chylopites'
+    ? [key, 'noua_chylopites_manitaria'].map(k => ({ ...dishNames(k), price: priceNum(DISHES[k].price) }))
+    : [];
+  const optionOffers = sharedOptions.map(o => ({ '@type': 'Offer', name: o.el.name, price: o.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '#restaurant' } }));
   const slug = slugOf(key);
   const url = SITE + 'dishes/' + slug + '/';
   const urls = dishImageUrls(img ? img.file : null);
@@ -953,7 +961,7 @@ function page(key, allKeys) {
         '@type': 'MenuItem', '@id': url + '#dish', name: el.name, alternateName: en.name,
         description: (el.desc ? el.desc + '. ' : '') + el.name + ' Matzourana Καλλιθέα, Δημοσθένους 48.',
         image: urls.webpAbs || urls.jpgAbs
-      }, price ? { offers: { '@type': 'Offer', price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '#restaurant' } } } : {}),
+      }, price ? { offers: optionOffers.length ? optionOffers : { '@type': 'Offer', price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', seller: { '@id': SITE + '#restaurant' } } } : {}),
       {
         '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Matzourana', item: SITE },
@@ -968,6 +976,14 @@ function page(key, allKeys) {
     ]
   };
 
+  let sharedPriceHtml = '';
+  for (const o of sharedOptions) {
+    sharedPriceHtml += '<p class="price" style="font-size: 1.15rem; line-height: 1.35;">'
+      + esc(o.el.name) + ': €' + o.price.replace('.', ',')
+      + '<br><span class="en" lang="en" style="font-size: 0.95rem; font-weight: normal;">'
+      + esc(o.en.name) + ': €' + o.price + '</span></p>';
+  }
+  sharedPriceHtml += '<p class="note">Στη φωτογραφία: νουά με χυλοπίτες και σως μανιταριών.<br><span class="en" lang="en">Pictured: beef round with Greek hilopites pasta and mushroom sauce.</span></p>';
   const others = relatedHtml(key, allKeys);
 
   const picture = !img ? ''
@@ -1117,12 +1133,12 @@ ${JSON.stringify(ld, null, 2)}
     <h1>${esc(el.name)} στην Καλλιθέα – Matzourana</h1>
     ${picture}
     ${el.desc ? `<p>${esc(el.desc)}.</p>` : ''}
-    <p>${esc(el.name)} από το μαγειρείο <strong>Ματζουράνα</strong> στην Καλλιθέα (${esc(catEl)}): ${fx ? 'από τον σταθερό κατάλογο του μενού μας, με φρέσκα, προσεκτικά επιλεγμένα υλικά' : 'σπιτικό φαγητό, μαγειρεμένο καθημερινά με φρέσκα, προσεκτικά επιλεγμένα υλικά'}. Αναζητάτε <strong>${esc(el.name)} Matzourana Καλλιθέα</strong>; Παραγγείλτε τηλεφωνικά ή μέσω efood / Wolt.</p>
+    <p>${esc(el.name)} από το μαγειρείο <strong>${key === 'noua_chylopites' ? 'Matzourana' : 'Ματζουράνα'}</strong> στην Καλλιθέα (${esc(catEl)}): ${fx ? 'από τον σταθερό κατάλογο του μενού μας, με φρέσκα, προσεκτικά επιλεγμένα υλικά' : 'σπιτικό φαγητό, μαγειρεμένο καθημερινά με φρέσκα, προσεκτικά επιλεγμένα υλικά'}. Αναζητάτε <strong>${esc(el.name)} Matzourana Καλλιθέα</strong>; Παραγγείλτε τηλεφωνικά ή μέσω efood / Wolt.</p>
 ${isLadera ? `    <p class="dish-category">Λαδερά <span class="en" lang="en">/ Greek olive-oil dishes</span></p>
     <p>Για λαδερά στην Αθήνα, δοκιμάστε ${esc(el.name)} στη Matzourana στην Καλλιθέα, όταν υπάρχει στο μενού ημέρας.</p>
     <p class="en" lang="en">For Greek olive-oil dishes in Athens, try ${esc(en.name)} at Matzourana in Kallithea, when available on the daily menu.</p>
 ` : ''}    <p class="en" lang="en">${esc(en.name)}${en.desc ? ' – ' + esc(en.desc) : ''}. Home-style Greek ${esc(catEn).toLowerCase()} at Matzourana Eatery, Dimosthenous 48, Kallithea${fx ? ', on our fixed menu every opening day' : ''}. Order for delivery across the wider Kallithea area.</p>
-    ${price ? `<p class="price">€${price.replace('.', ',')}</p>` : ''}
+    ${sharedOptions.length ? sharedPriceHtml : (price ? `<p class="price">€${price.replace('.', ',')}</p>` : '')}
     <p class="views-note" id="dish-views" hidden><img src="../../Logos/dish/views-note.webp" alt="" width="360" height="256" decoding="async"><span class="vn-text"><span class="vn-num"></span> <span class="vn-word">προβολές</span></span></p>
 ${fx ? `    <p class="note">Είναι ${fx.menuEl} του σταθερού μας μενού, κάθε μέρα που είμαστε ανοιχτά (Τρίτη–Κυριακή 12:00–19:30). Για απορίες, καλέστε μας.</p>
     <a class="cta" href="${SITE}matzourana_menu.html#${fx.hash}">${fx.ctaEl}</a>` : `    <p class="note">Το πιάτο σερβίρεται όταν υπάρχει στο μενού ημέρας. Δείτε το σημερινό μενού ή καλέστε μας.</p>
@@ -1183,7 +1199,7 @@ ${DISH_PRESS[key] ? `
            Διανομή: Τρίτη–Κυριακή 12:00–19:30 · Δευτέρα κλειστά</p>
       </div>
     </section>
-    ${others ? `<section class="related" aria-labelledby="related-title"><h2 id="related-title">Άλλα πιάτα της Ματζουράνας <span class="en" lang="en">/ More dishes</span></h2>\n        ${others}\n    </section>` : ''}
+    ${others ? `<section class="related" aria-labelledby="related-title"><h2 id="related-title">Άλλα πιάτα της ${key === 'noua_chylopites' ? 'Matzourana' : 'Ματζουράνας'} <span class="en" lang="en">/ More dishes</span></h2>\n        ${others}\n    </section>` : ''}
     <p class="privacy-note">Μετράμε ανώνυμα τις επισκέψεις, χωρίς cookies και προσωπικά στοιχεία <span class="en" lang="en">/ We count visits anonymously, without cookies or personal data</span></p>
     <p class="privacy-note cookie-links"><a href="#" data-cookie-settings>Ρυθμίσεις cookies</a> · <a href="../../matzourana_contact.html#politiki-cookies">Πολιτική cookies</a></p>
   </main>

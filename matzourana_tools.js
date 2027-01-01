@@ -320,6 +320,8 @@ function showMenu(menuId, silent) {
         const imgInfo = dishPhotoOf(key);
         if (imgInfo) {
             const fullPath = `DishImages/${imgInfo.file}`;
+            // The two nouá with hilopites options share one photo: show that photo only once.
+            if (fullPath === 'DishImages/web/greek-dish-96.webp' && prioritizedImages.includes(fullPath)) return;
             if (imageList.includes(fullPath)) {
                 prioritizedImages.push(fullPath);
                 remainingImages = remainingImages.filter(img => img !== fullPath);

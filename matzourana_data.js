@@ -95,6 +95,8 @@ const menuCatalog = {
     "moscharaki_noua": { category: "meat-cooked", el: "Μοσχαράκι νουά <br><br> (Ζουμερό μοσχαράκι νουά σιγοψημένο με κολοκύθια και καρότα)", en: "Beef Tenderloin Roast <br><br> (Juicy beef tenderloin slow-roasted with zucchini and carrots)", price: "€12.50" },
     "moscharaki_noua_with_fried_potatoes": { category: "meat-cooked", el: "Μοσχαράκι νουά με τηγανητές πατάτες <br><br> (Ζουμερό μοσχαράκι νουά σιγοψημένο με τηγανητές πατάτες)", en: "Beef Tenderloin Roast with Fried Potatoes <br><br> (Juicy beef tenderloin slow-roasted with fried potatoes)", price: "€12.50" },
     "moscharaki_noua_with_rice": { category: "meat-cooked", el: "Μοσχαράκι νουά με ρύζι <br><br> (Ζουμερό μοσχαράκι νουά σιγοψημένο με ρύζι)", en: "Beef Tenderloin Roast with Rice <br><br> (Juicy beef tenderloin slow-roasted with rice)", price: "€12.50" },
+    "noua_chylopites": { category: "meat-cooked", el: "Νουά με χυλοπίτες <br><br> (Τρυφερό μοσχαρίσιο νουά σιγομαγειρεμένο, σερβιρισμένο με χυλοπίτες και τριμμένο τυρί – διατίθεται και με σως μανιταριών)", en: "Beef round with Greek hilopites pasta <br><br> (Tender slow-cooked beef round served with hilopites pasta and grated cheese – also available with mushroom sauce)", price: "€14.00" },
+    "noua_chylopites_manitaria": { category: "meat-cooked", el: "Νουά με χυλοπίτες και σως μανιταριών <br><br> (Τρυφερό μοσχαρίσιο νουά σιγομαγειρεμένο, σερβιρισμένο με χυλοπίτες και τριμμένο τυρί)", en: "Beef round with Greek hilopites pasta and mushroom sauce <br><br> (Tender slow-cooked beef round served with hilopites pasta and grated cheese)", price: "€16.00" },
     "choirino_damaskina": { category: "meat-cooked", el: "Χοιρινό με δαμάσκηνα <br><br> (Ζουμερό χοιρινό με πιπεριές, γλυκοπατάτες και γλυκά δαμάσκηνα)", en: "Pork with Prunes <br><br> (Juicy pork with peppers, sweet potatoes and sweet prunes)", price: "€11.00" },
     "keftedakia_saltsa": { category: "meat-cooked", el: "Κεφτεδάκια με σάλτσα <br><br> (Μυρωδάτα τηγανητά κεφτεδάκια σε σπιτική σάλτσα ντομάτας)", en: "Meatballs in Tomato Sauce <br><br> (Fragrant fried meatballs slow-cooked in homemade tomato sauce)", price: "€9.00" },
     "keftedakia_tiganita": { category: "meat-cooked", el: "Κεφτεδάκια τηγανιτά <br><br> (Τα μυρωδάτα κεφτεδάκια της μαμάς)", en: "Fried Meatballs <br><br> (Mom’s fragrant meatballs, fried fresh upon order)", price: "€9.00" },
@@ -306,6 +308,11 @@ const dishImageMap = {
         alt: "Μοσχαράκι νουά με τηγανητές πατάτες - Ζουμερό μοσχαράκι νουά σιγοψημένο με τηγανητές πατάτες | Beef Tenderloin Roast with Fried Potatoes - Juicy beef tenderloin slow-roasted with fried potatoes"
     },
 
+    "noua_chylopites": {
+        file: "web/greek-dish-96.webp",
+        alt: "Νουά με χυλοπίτες και σως μανιταριών - Τρυφερό μοσχαρίσιο νουά σιγομαγειρεμένο με χυλοπίτες, τριμμένο τυρί και σως μανιταριών, Matzourana Καλλιθέα | Beef round with Greek hilopites pasta and mushroom sauce - Tender slow-cooked beef round with hilopites, grated cheese and mushroom sauce, Matzourana Kallithea"
+    },
+
     "arakas_lemonatos": {
         file: "web/greek-dish-33.webp",
         alt: "Αρακάς λεμονάτος - Με πατάτες, καρότο και άνιθο | Lemony Peas - With potatoes, carrot and dill"
@@ -469,6 +476,7 @@ const dishPagesNoPhoto = [
 // key -> target key (the target must have a dishImageMap entry or be in dishPagesNoPhoto).
 // The generator writes no page for alias keys.
 const dishPageAlias = {
+    "noua_chylopites_manitaria": "noua_chylopites",   // same page and photo; the page lists both options (2027-01-01)
     "kokoras_hilopites": "kokoras_krasatos",   // Κόκορας με χωριάτικες χυλοπίτες -> κόκορας κρασάτος photo/page (2026-11-04)
     "ksifias_fournou_patates": "ksifias_lemonatos",  // Ξιφίας στο φούρνο με πατάτες -> ξιφίας λεμονάτος photo/page (2026-11-27)
     "arni_frikase": "choirino_frikase"   // Αρνάκι φρικασέ -> χοιρινό φρικασέ photo/page (2026-12-24, Dimitris)
@@ -826,6 +834,16 @@ const highlightsCatalog = {
         el: "Μοσχαράκι <br> νουά",
         en: "Beef  <br> Tenderloin <br> Roast"
     },
+    "noua_chylopites": {
+        icons: ["dish/meat.png", "dish/macaroni.png"],
+        el: "Νουά <br> με χυλοπίτες",
+        en: "Beef round <br> with Greek <br> hilopites pasta"
+    },
+    "noua_chylopites_manitaria": {
+        icons: ["dish/meat.png", "dish/macaroni.png"],
+        el: "Νουά <br> με χυλοπίτες <br> και σως μανιταριών",
+        en: "Beef round <br> with Greek <br> hilopites pasta <br> and mushroom sauce"
+    },
     "choirino_lemonato": {
         icons: ["dish/meat.png", "dish/lemon.png"],
         el: "Χοιρινό <br> Λεμονάτο",
@@ -1175,7 +1193,7 @@ const imageList = [
     'DishImages/web/greek-dish-65.webp', 'DishImages/web/greek-dish-66.webp',
     'DishImages/web/greek-dish-67.webp', 'DishImages/web/greek-dish-68.webp',
     'DishImages/web/greek-dish-69.webp', 'DishImages/web/greek-dish-70.webp', 'DishImages/web/greek-dish-71.webp', 'DishImages/web/greek-dish-72.webp', 'DishImages/web/greek-dish-73.webp', 'DishImages/web/greek-dish-74.webp', 'DishImages/web/greek-dish-75.webp', 'DishImages/web/greek-dish-77.webp', 'DishImages/web/greek-dish-78.webp', 'DishImages/web/greek-dish-79.webp', 'DishImages/web/greek-dish-80.webp', 'DishImages/web/greek-dish-81.webp', 'DishImages/web/greek-dish-82.webp', 'DishImages/web/greek-dish-83.webp', 'DishImages/web/greek-dish-84.webp', 'DishImages/web/greek-dish-85.webp', 'DishImages/web/greek-dish-86.webp', 'DishImages/web/greek-dish-87.webp', 'DishImages/web/greek-dish-88.webp', 'DishImages/web/greek-dish-89.webp',
-    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp', 'DishImages/web/greek-dish-94.webp', 'DishImages/web/greek-dish-95.webp'
+    'DishImages/web/greek-dish-90.webp', 'DishImages/web/greek-dish-91.webp', 'DishImages/web/greek-dish-92.webp', 'DishImages/web/greek-dish-93.webp', 'DishImages/web/greek-dish-94.webp', 'DishImages/web/greek-dish-95.webp', 'DishImages/web/greek-dish-96.webp'
 ];
 
 const dishAlts = {
@@ -1246,6 +1264,7 @@ const dishAlts = {
     'DishImages/web/greek-dish-66.webp': "Γαύρος φρέσκος λεμονάτος - (Με φρέσκο λεμόνι, ελαιόλαδο και μυρωδικά) Matzourana Καλλιθέα | Fresh Anchovies with Lemon - (With fresh lemon, olive oil and herbs) Matzourana Kallithea",
     'DishImages/web/greek-dish-94.webp': "Γαύρος φρέσκος τηγανητός - (Τραγανός φρέσκος γαύρος με φρέσκο λεμόνι) Matzourana Καλλιθέα | Fresh Fried Anchovies - (Crispy fresh anchovies served with fresh lemon) Matzourana Kallithea",
     'DishImages/web/greek-dish-95.webp': "Πατσάς ανάμικτος - Με μοσχάρι και αρνί, λεμονάτος, Matzourana Καλλιθέα | Mixed Tripe Soup - With beef and lamb, with lemon, Matzourana Kallithea",
+    'DishImages/web/greek-dish-96.webp': "Νουά με χυλοπίτες και σως μανιταριών - Τρυφερό μοσχαρίσιο νουά σιγομαγειρεμένο με χυλοπίτες, τριμμένο τυρί και σως μανιταριών Matzourana Καλλιθέα | Beef round with Greek hilopites pasta and mushroom sauce - Tender slow-cooked beef round with hilopites, grated cheese and mushroom sauce Matzourana Kallithea",
     'DishImages/web/greek-dish-67.webp': "Χοιρινό φρικασέ - (Χοιρινό φρικασέ με φρέσκα μαρούλια και άγρια χόρτα, σε σάλτσα αυγολέμονο) Matzourana Καλλιθέα | Pork Fricassee - (Pork fricassee with fresh lettuce and wild greens in egg-lemon sauce) Matzourana Kallithea",
     'DishImages/web/greek-dish-68.webp': "Τζατζίκι χειροποίητο - (Με ελαιόλαδο, μια ελιά και άνηθο) Matzourana Καλλιθέα | Homemade Tzatziki - (With olive oil, an olive and dill) Matzourana Kallithea",
     'DishImages/web/greek-dish-69.webp': "Αντίδια - (Βραστά αντίδια με ελαιόλαδο και λεμόνι) Matzourana Καλλιθέα | Endive Greens - (Boiled endive greens with olive oil and lemon) Matzourana Kallithea",
