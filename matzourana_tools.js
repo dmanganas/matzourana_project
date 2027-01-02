@@ -1221,6 +1221,7 @@ On Output: Array of video objects.
           type: 'video'   -> src (self-hosted video), poster, hasAudio;
           type: 'youtube' -> id (YouTube video id).
           from / to: inclusive Athens dates 'YYYY-MM-DD'; el / en: titles.
+          subheading (optional): { el, en } line shown directly under a self-hosted video's title.
 Used by: renderFeaturedDayVideos().
 ---------------------*/
 const FEATURED_DAY_VIDEOS = [
@@ -1233,6 +1234,20 @@ const FEATURED_DAY_VIDEOS = [
         to: '2027-01-01',
         el: 'Matzourana 2027 – Καλή Χρονιά!',
         en: 'Happy New Year 2027!'
+    },
+    {
+        type: 'video',
+        src: 'Videos/newyear-2027-song.mp4?v=20270102b',
+        poster: 'Videos/newyear-2027-song-poster.jpg?v=20270102b',
+        hasAudio: true,
+        from: '2027-01-02',
+        to: '2027-01-02',
+        el: 'Το τραγούδι της Matzourana για το 2027!',
+        en: 'The Matzourana song for 2027!',
+        subheading: {
+            el: 'Από αύριο και πάλι μαζί!',
+            en: 'Together again from tomorrow!'
+        }
     }
 ];
 
@@ -1269,12 +1284,14 @@ function playFeaturedSiteVideo(player) {
 }
 
 /*-------------------
-Purpose: Build a self-hosted, muted, looping featured video with its title and, if it has
+Purpose: Build a self-hosted, muted, looping featured video with its title, optional subheading and, if it has
          audio, a small sound on/off button.
 On Input: wrap - Element already attached to the page;
           lang - 'el' | 'en';
-          video - FEATURED_DAY_VIDEOS entry with src, poster, hasAudio, el and en.
-On Output: none. Adds the title, HTML5 video and optional sound button, and starts autoplay.
+          video - FEATURED_DAY_VIDEOS entry with src, poster, hasAudio, el and en;
+          optional subheading - { el, en } bilingual text for the line under the title.
+On Output: none. Adds the title, optional subheading, HTML5 video and optional sound button,
+          and starts autoplay.
 Used by: renderFeaturedDayVideos().
 ---------------------*/
 function startFeaturedSiteVideo(wrap, lang, video) {
@@ -1285,6 +1302,19 @@ function startFeaturedSiteVideo(wrap, lang, video) {
     title.setAttribute('data-en', video.en);
     title.textContent = lang === 'en' ? video.en : video.el;
     wrap.appendChild(title);
+
+    if (video.subheading) {
+        const subheadingEl = video.subheading.el || '';
+        const subheadingEn = video.subheading.en || subheadingEl;
+        if (subheadingEl || subheadingEn) {
+            const subheading = document.createElement('p');
+            subheading.className = 'nb-featured-subheading lang';
+            subheading.setAttribute('data-el', subheadingEl);
+            subheading.setAttribute('data-en', subheadingEn);
+            subheading.textContent = lang === 'en' ? subheadingEn : subheadingEl;
+            wrap.appendChild(subheading);
+        }
+    }
 
     const player = document.createElement('video');
     player.setAttribute('autoplay', '');
@@ -1356,13 +1386,13 @@ function stopFeaturedSiteVideos() {
 /*-------------------
 Purpose: At every screen width, put today's featured videos at the top of the home notebook's video area,
          before any regular Monday or seasonal YouTube video and before the dishes.
-         On 2027-01-01 (Athens time), show the featured self-hosted video inside the highlights panel instead of the
-         highlighted dishes. Other days keep their normal dish list.
+         On 2027-01-01 and 2027-01-02 (Athens time), show that day's featured self-hosted video inside the highlights
+         panel instead of the highlighted dishes. Other days keep their normal dish list.
 On Input: body - the .nb-body Element of the notebook, attached to the page;
           lang - 'el' | 'en'. Date: getAthensToday() (?testDate aware).
 On Output: none. Inserts the active FEATURED_DAY_VIDEOS after the closed message (if any)
           or after the weekday line. Does nothing on dates without a featured video.
-          On 2027-01-01, hides the rendered .nb-dishes list without changing menu data.
+          On 2027-01-01 and 2027-01-02, hides the rendered .nb-dishes list without changing menu data.
 Used by: renderDailyHighlights().
 ---------------------*/
 function renderFeaturedDayVideos(body, lang) {
@@ -1386,7 +1416,7 @@ function renderFeaturedDayVideos(body, lang) {
         else if (v.type === 'youtube') startMondayXmasShort(wrap, lang, [v]);
     }
     videos.forEach(renderFeaturedDayVideo);
-    if (day === '2027-01-01') {
+    if (day === '2027-01-01' || day === '2027-01-02') {
         const dishes = body.querySelector(':scope > .nb-dishes');
         if (dishes) {
             dishes.hidden = true;
@@ -1670,8 +1700,8 @@ Side effects: builds .nb-art / .nb-body on the .daily-highlights panel (adds .nb
           sleeping Matzourana plays once, then initMondayXmasShort() swaps to the Short.
           Featured day videos (FEATURED_DAY_VIDEOS): on their Athens dates, the featured
           videos are placed inside the notebook at every screen width, above any regular video or dishes, via
-          renderFeaturedDayVideos(). On 2027-01-01 this is the self-hosted Matzourana New Year video, shown instead of
-          the highlighted dishes.
+          renderFeaturedDayVideos(). On 2027-01-01 this is the self-hosted Matzourana New Year video, and on
+          2027-01-02 the Matzourana New Year song video, both shown instead of the highlighted dishes.
 Used by: initPage('home') and the 'languageChange' event.
 ---------------------*/
 function renderDailyHighlights() {
